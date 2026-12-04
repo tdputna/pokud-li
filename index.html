@@ -382,8 +382,6 @@ body:not([data-view=sim]) main{grid-template-columns:minmax(0,1fr)}
 #quickSystems [aria-pressed=true]:before{background:var(--accent);box-shadow:inset 0 0 0 2px var(--card);border-color:var(--accent)}
 #quickSystems button:disabled{opacity:.45}
 #impact{font:500 clamp(20px,2.5vw,30px)/1.22 Georgia,serif;margin:12px 0}
-#seatList{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0;font-size:14px}
-#seatList span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--party);margin-right:5px}
 #settingsSummary{margin-top:12px}summary{cursor:pointer}#resCard #mzShow{float:right}
 #ruleDialog{width:min(660px,96vw);max-height:88dvh;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:0 14px 14px}
 #ruleDialog::backdrop{background:#121c22aa}
@@ -403,10 +401,22 @@ main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
 #quickSystems{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:8px}#quickSystems button{display:block;font-size:13px;padding:8px}#quickSystems button:before{display:block;margin-bottom:5px}
 }
 }
-@media print{#sections,#quick,#statHead,#ruleDialog,#openCoal,.project>summary{display:none!important}}
+@media print{#sections,#quick,#statHead,#ruleDialog,.project>summary{display:none!important}}
 .quickTools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.quickTools:has(>button[hidden]+button[hidden]){display:none}
-#ruleDialog .card{scroll-margin-block-start:64px}.results{min-width:0}#seatList small{color:var(--muted)}
+#ruleDialog .card{scroll-margin-block-start:64px}.results{min-width:0}
 body[data-view=sim] #ruleDialog #yearCard{display:none}
+#featured{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}
+#featuredCountries,#featuredScenarios{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#legend button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+#legend small{color:var(--muted)}
+@media screen and (min-width:1050px){
+body[data-view=sim] main{max-width:1480px;grid-template-columns:minmax(205px,.66fr) minmax(0,1.35fr) minmax(0,1.5fr);gap:14px}
+body[data-view=sim] .results{display:contents}
+body[data-view=sim] #mapCard{grid-column:3;grid-row:1}
+body[data-view=sim] #resCard{grid-column:2;grid-row:1}
+body[data-view=sim] #quick,body[data-view=sim] #resCard{padding:18px}
+}
+@media screen and (max-width:760px){#sections{flex-wrap:wrap}#featured{margin-top:10px;padding-top:10px}#featured h2{font-size:15px}}
 </style></head>
 <body>
 <script>try{var t=localStorage.getItem('sim-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
@@ -426,13 +436,14 @@ body[data-view=sim] #ruleDialog #yearCard{display:none}
   </div>
 </header>
 <nav id="sections" aria-label="Hlavní navigace">
-<button data-page="sim">Simulátor</button><button data-page="stats">Statistiky</button><button data-page="compare">Porovnat systémy</button><button data-page="lessons">Lekce</button></nav>
+<button data-page="sim">Simulátor</button><button id="jumpMap">Mapa</button><button data-page="stats">Statistiky</button><button data-page="compare">Porovnat systémy</button><button data-page="lessons">Lekce</button></nav>
 <main>
 <section id="quick" class="card">
 <label for="quickYear">Volby</label><select id="quickYear"></select>
 <h2>Jak rozdělit mandáty?</h2>
 <div id="quickSystems"><button data-system="actual">Podle skutečných pravidel</button><button data-system="pr">Podle podílu hlasů</button><button data-system="fptp">V každém obvodu vyhrává první</button></div>
-<button class="chip" id="editRules">Další systémy a pravidla</button></section>
+<button class="chip" id="editRules">Další systémy a pravidla</button>
+<section id="featured"><h2>Pravidla podle země</h2><div id="featuredCountries"></div><h2>Vzorové scénáře</h2><div id="featuredScenarios"></div><button class="chip" id="allExamples">Všechny země a scénáře</button></section></section>
 <section class="card" id="statHead"><h2>Statistiky</h2><p id="statContext"></p><label for="statPick">Zobrazit </label><select id="statPick"><option value="parties">Strany a mandáty</option><option value="map">Mapa a obvody</option><option value="coal">Koalice a většina</option><option value="models">Srovnání a modely</option><option value="export">Export a metodika</option></select></section>
   <div class="mini" id="mini" style="grid-column:1/-1" aria-hidden="true"></div>
   <section class="results">
@@ -448,7 +459,7 @@ body[data-view=sim] #ruleDialog #yearCard{display:none}
         <svg class="hemi" id="hemi" viewBox="0 0 600 320" role="img" aria-label="Rozložení mandátů ve sněmovně"></svg>
         
       </div>
-      <div id="seatList"></div><button class="chip" id="openCoal">Sestavit koalici</button><details id="settingsSummary"><summary>Použitá pravidla</summary></details><div class="legendline" id="legend" role="group" aria-label="Strany ve sněmovně; klepnutím stranu přidáš do koalice nebo ji z ní odebereš"></div>
+      <details id="settingsSummary"><summary>Použitá pravidla</summary></details><div class="legendline" id="legend" role="group" aria-label="Strany ve sněmovně; klepnutím stranu přidáš do koalice nebo ji z ní odebereš"></div>
       <div id="coalBar" aria-live="polite"></div>
       <details class="more-d" id="postMore"><summary>Možné koalice a síla stran</summary>
         <h3>Nejmenší možné většinové koalice</h3>
@@ -461,7 +472,7 @@ body[data-view=sim] #ruleDialog #yearCard{display:none}
       <details class="more-d" id="allocMore"><summary>Jak se mandáty rozdělily</summary><div id="allocBody"></div></details>
     </div>
     <div class="metrics" id="metrics"></div>
-    <div class="card" id="coalPanel"><h2>Sestavit koalici</h2></div><div class="card" id="mapCard">
+    <div class="card" id="mapCard">
       <h2>Mapa</h2>
       <div class="maprow"><div class="seg" id="mapMode"><button data-v="win">Vítěz v území</button><button data-v="share">Podíl strany</button><button data-v="dist">Obvody</button><button data-v="change">Změna</button><button data-v="carto" title="Každý obvod (mandát) jako stejně velký šestiúhelník">Kartogram</button></div>
 <div class="seg hidden" id="mapPart"><button data-v="maj">Většinová část</button><button data-v="pr">Poměrná část</button></div></div>
@@ -5839,23 +5850,18 @@ function renderCore(pre){
 const quickTools = document.createElement('div');
 quickTools.className = 'quickTools';
 quickTools.innerHTML = '<button class="chip" id="editThreshold">Hranice pro vstup stran</button><button class="chip" id="quickUndo">Vrátit změnu</button>';
-$('quick').append(quickTools);
+$('featured').before(quickTools);
 $('editThreshold').onclick = () => goTo('thrCard');
 $('quickUndo').onclick = () => histGo(-1);
-$('hemi').addEventListener('click', e => {
-  if (view === 'sim' && e.target.closest('circle')) {
-    $('statPick').value='coal'; setPage('stats');
-  }
-});
 const resultsPane = document.querySelector('.results');
 const statsGroups = {
   parties: [$('tbl').closest('.card'), $('metrics')],
   map: [$('mapCard'), $('unitsCard'), $('compCard')],
-  coal: [$('coalPanel')],
+  coal: [$('resCard')],
   models: [$('cmpCard'), $('yearsCard'), $('svCard'), $('mcCard')],
   export: [$('exportCard'), document.querySelector('.method').closest('.card')]
 };
-$('coalPanel').append($('legend'), $('coalBar'), $('postMore'));
+$('resCard').append($('settingsSummary'));
 $('settingsSummary').append($('resSum'));
 statsGroups.parties[0].append($('allocMore'));
 const compareCoal = document.createElement('button');
@@ -5866,6 +5872,20 @@ const examples = document.createElement('details');
 examples.innerHTML = '<summary>Země a ukázkové scénáře</summary>';
 examples.append(...Array.from($('presetCard').children).slice(1));
 $('presetCard').replaceChildren(examples);
+// Use the original controls so shortcuts share their rules and availability.
+function addShortcut(container, original){
+  const shortcut = original.cloneNode(true);
+  shortcut.onclick = () => original.click();
+  container.append(shortcut);
+  return {shortcut, original};
+}
+const countryShortcuts = ['hu','fr','nl'].map(id =>
+  addShortcut($('featuredCountries'), $('presets').querySelector('[data-p="' + id + '"]'))
+);
+for (const index of [1,2]) {
+  addShortcut($('featuredScenarios'), $('scen').querySelector('[data-i="' + index + '"]'));
+}
+$('allExamples').onclick = () => openRules('presetCard');
 const exportMenu = document.createElement('details');
 exportMenu.innerHTML = '<summary>Stáhnout výsledek</summary>';
 exportMenu.append(...Array.from($('exportCard').children).slice(1));
@@ -5924,21 +5944,27 @@ function setPage(next){
 }
 function updateSections(){
   document.body.dataset.view = view;
-  document.querySelectorAll('#sections button').forEach(b => {
+  document.querySelectorAll('#sections [data-page]').forEach(b => {
     if (b.dataset.page === view) b.setAttribute('aria-current','page');
     else b.removeAttribute('aria-current');
   });
   const lesson = view === 'lessons', activeLesson = lesson && !!state.les;
   const group = $('statPick').value;
-  const shown = new Set(view === 'sim' ? [$('resCard')] : view === 'compare' ? [$('bwCard')] :
-    lesson ? [ $('lesCard'), ...(activeLesson ? [$('resCard'),$('mapCard'),$('coalPanel'),$('mcCard'),$('svCard')] : []) ] : statsGroups[group]);
+  const shown = new Set(view === 'sim' ? [$('resCard'), $('mapCard')] : view === 'compare' ? [$('bwCard')] :
+    lesson ? [ $('lesCard'), ...(activeLesson ? [$('resCard'),$('mapCard'),$('mcCard'),$('svCard')] : []) ] : statsGroups[group]);
   Array.from(resultsPane.children).forEach(el => el.classList.toggle('offview',!shown.has(el)));
   $('quick').hidden = view !== 'sim'; $('statHead').hidden = view !== 'stats';
-  $('openCoal').hidden = lesson;
+
 }
 $('sections').onclick = e => { const b=e.target.closest('[data-page]'); if(b) setPage(b.dataset.page); };
 $('statPick').onchange = updateSections;
-$('openCoal').onclick = () => { $('statPick').value='coal'; setPage('stats'); };
+$('jumpMap').onclick = () => {
+  if (view !== 'sim') { $('statPick').value='map'; setPage('stats'); }
+  const heading = $('mapCard').querySelector('h2');
+  heading.tabIndex = -1;
+  heading.focus({preventScroll:true});
+  $('mapCard').scrollIntoView({block:'start'});
+};
 function refreshWorkspace(){
   $('quickUndo').hidden = HIST.i <= 0;
   $('editThreshold').hidden = !['pr','mmm','mmp'].includes(state.system);
@@ -5962,17 +5988,20 @@ function refreshWorkspace(){
     impact = 'Největší změny proti skutečnosti v mandátech: '+parts.join(', ')+'.';
   }
   $('impact').textContent = impact;
-  const delta = p => (seats[p] || 0) - (actual[p] || 0);
-  const hasChanges = comparable && shifts.some(([,d]) => d !== 0);
-  const listed = hasChanges ? [...ranked,...Object.keys(actual).filter(p => !ranked.includes(p) && actual[p])] : ranked;
-  $('seatList').replaceChildren(...listed.map(p => {
-    const el = document.createElement('span'); el.style.setProperty('--party',col(p)); el.textContent = p+' '+(seats[p] || 0);
-    if (hasChanges && delta(p)) {
-      const diff = document.createElement('small'); diff.textContent = ' (' + (delta(p)>0?'+':'−') + Math.abs(delta(p)) + ')';
-      diff.title = 'Změna počtu mandátů proti skutečnosti'; el.append(diff);
-    }
-    return el;
-  }));
+  const legendButtons = $('legend').querySelectorAll('button[data-p]');
+  if (comparable) for (const button of legendButtons) {
+    const party = button.dataset.p;
+    const change = seats[party] - (actual[party] || 0);
+    if (!change) continue;
+    const diff = document.createElement('small');
+    diff.textContent = ' (' + (change > 0 ? '+' : '−') + Math.abs(change) + ')';
+    diff.title = 'Změna mandátů proti skutečnosti';
+    button.append(diff);
+  }
+  for (const {shortcut, original} of countryShortcuts) {
+    shortcut.disabled = original.disabled;
+    shortcut.setAttribute('aria-pressed', original.getAttribute('aria-pressed'));
+  }
   $('statContext').textContent = $('resTitle').textContent;
   $('compareYear').textContent = isCustomYear(state.year) ? 'Vlastní výsledek' : 'Volby '+state.year;
   updateSections();
