@@ -409,13 +409,12 @@ body[data-view=sim] #ruleDialog #yearCard{display:none}
 #featuredCountries,#featuredScenarios{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 #legend button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
 #legend small{color:var(--muted)}
-@media screen and (min-width:1050px){
-body[data-view=sim] main{max-width:1480px;grid-template-columns:minmax(205px,.66fr) minmax(0,1.35fr) minmax(0,1.5fr);gap:14px}
-body[data-view=sim] .results{display:contents}
-body[data-view=sim] #mapCard{grid-column:3;grid-row:1}
-body[data-view=sim] #resCard{grid-column:2;grid-row:1}
-body[data-view=sim] #quick,body[data-view=sim] #resCard{padding:18px}
-}
+#sections{flex-wrap:wrap;justify-content:flex-start}
+#sections button{font-size:14px;padding:8px 11px}
+#sections [data-page=compare]{margin-left:0}
+body[data-view=sim] #landCard,body[data-view=sim] #allocMore{display:none}
+body[data-view=coal] #postMore>summary{display:none}
+body[data-view=coal] #postMore{border:0}
 @media screen and (max-width:760px){#sections{flex-wrap:wrap}#featured{margin-top:10px;padding-top:10px}#featured h2{font-size:15px}}
 </style></head>
 <body>
@@ -436,7 +435,7 @@ body[data-view=sim] #quick,body[data-view=sim] #resCard{padding:18px}
   </div>
 </header>
 <nav id="sections" aria-label="Hlavní navigace">
-<button data-page="sim">Simulátor</button><button id="jumpMap">Mapa</button><button data-page="stats">Statistiky</button><button data-page="compare">Porovnat systémy</button><button data-page="lessons">Lekce</button></nav>
+<button data-page="sim">Laboratoř</button><button data-page="map">Mapa</button><button data-page="coal">Koalice</button><button data-page="parties">Strany a mandáty</button><button data-page="comparison">Srovnání</button><button data-page="years">Napříč volbami</button><button data-page="votes">Hlasy a mandáty</button><button data-page="uncertainty">Nejistota výsledku</button><button data-page="export">Export a metodika</button><button data-page="compare">Porovnat systémy</button><button data-page="lessons">Lekce</button></nav>
 <main>
 <section id="quick" class="card">
 <label for="quickYear">Volby</label><select id="quickYear"></select>
@@ -444,7 +443,7 @@ body[data-view=sim] #quick,body[data-view=sim] #resCard{padding:18px}
 <div id="quickSystems"><button data-system="actual">Podle skutečných pravidel</button><button data-system="pr">Podle podílu hlasů</button><button data-system="fptp">V každém obvodu vyhrává první</button></div>
 <button class="chip" id="editRules">Další systémy a pravidla</button>
 <section id="featured"><h2>Pravidla podle země</h2><div id="featuredCountries"></div><h2>Vzorové scénáře</h2><div id="featuredScenarios"></div><button class="chip" id="allExamples">Všechny země a scénáře</button></section></section>
-<section class="card" id="statHead"><h2>Statistiky</h2><p id="statContext"></p><label for="statPick">Zobrazit </label><select id="statPick"><option value="parties">Strany a mandáty</option><option value="map">Mapa a obvody</option><option value="coal">Koalice a většina</option><option value="models">Srovnání a modely</option><option value="export">Export a metodika</option></select></section>
+<section class="card" id="statHead"><h2 id="pageTitle"></h2><p id="statContext"></p></section>
   <div class="mini" id="mini" style="grid-column:1/-1" aria-hidden="true"></div>
   <section class="results">
     <div class="card" id="lesCard" aria-label="Lekce"></div>
@@ -454,7 +453,7 @@ body[data-view=sim] #quick,body[data-view=sim] #resCard{padding:18px}
         <span class="note" id="resSub"></span>
       </div>
       <div class="sumline" id="resSum" aria-label="Co se právě počítá; klepnutím přejdeš k nastavení"></div>
-      <button class="chip" id="mzShow" style="margin:6px 0 0" title="Prezentace výsledku na celou obrazovku">Přehrát prezentaci</button>
+      <button class="chip" id="mzShow" style="margin:6px 0 0" title="Prezentace výsledku na celou obrazovku">▶ Marcela</button>
       <p id="impact"></p><div class="hemi-wrap">
         <svg class="hemi" id="hemi" viewBox="0 0 600 320" role="img" aria-label="Rozložení mandátů ve sněmovně"></svg>
         
@@ -488,7 +487,7 @@ body[data-view=sim] #quick,body[data-view=sim] #resCard{padding:18px}
       <details class="howto" style="margin-top:8px"><summary class="note">Jak číst mapu</summary><p class="note" id="mapNote" style="margin:4px 0 0"></p></details>
     </div>
     <div class="card">
-      <h2>Strany a mandáty</h2>
+      <h2>Celkové výsledky stran</h2>
       <div class="tablewrap"><table id="tbl"></table></div>
       <p class="note" id="tblNote"></p>
       <details class="more-d" id="landCard"><summary>Výsledky v Čechách, na Moravě a ve Slezsku</summary>
@@ -4479,7 +4478,7 @@ function drawBW(){
   const f1 = x => x.toLocaleString('cs-CZ', { maximumFractionDigits: 1 }), name = grp.length > 1 ? 'koalici ' + grp.join(' + ') : 'stranu ' + grp[0];
   const vs = rows.map(val), best = Math.max(...vs), worst = Math.min(...vs);
   const tr = x => { const v = val(x), cls = v === best ? 'background:var(--accent-soft)' : v === worst ? 'background:rgba(200,60,60,.12)' : '';
-    return `<tr style="${cls}"><td>${x.n}</td><td><b>${x.g}</b> z ${x.tot} (${f1(100 * x.sh)} %)</td><td>${dAct(x)}</td><td>${x.m >= 0 ? `většina (+${x.m})` : `chybí ${-x.m}`}</td><td>${f1(100 * x.pow)} %</td><td>${f1(x.gal)}</td><td><button class="chip" data-bw="${x.i}">Otevřít v simulátoru</button></td></tr>`; };
+    return `<tr style="${cls}"><td>${x.n}</td><td><b>${x.g}</b> z ${x.tot} (${f1(100 * x.sh)} %)</td><td>${dAct(x)}</td><td>${x.m >= 0 ? `většina (+${x.m})` : `chybí ${-x.m}`}</td><td>${f1(100 * x.pow)} %</td><td>${f1(x.gal)}</td><td><button class="chip" data-bw="${x.i}">Otevřít v laboratoři</button></td></tr>`; };
   const bestN = rows.filter(x => val(x) === best).map(x => x.n), worstN = rows.filter(x => val(x) === worst).map(x => x.n);
   const act = rows.find(x => K[x.i].set.system === 'actual'), r0 = out[0], vsh = r0 && r0.votes ? 100 * grp.reduce((a, p) => a + (r0.votes[p] || 0), 0) / (r0.T || 1) : null;
   const dAct = x => !act || x === act ? '' : (x.g - act.g > 0 ? `+${x.g - act.g}` : x.g - act.g === 0 ? '0' : `−${act.g - x.g}`);
@@ -5854,20 +5853,34 @@ $('featured').before(quickTools);
 $('editThreshold').onclick = () => goTo('thrCard');
 $('quickUndo').onclick = () => histGo(-1);
 const resultsPane = document.querySelector('.results');
-const statsGroups = {
-  parties: [$('tbl').closest('.card'), $('metrics')],
-  map: [$('mapCard'), $('unitsCard'), $('compCard')],
-  coal: [$('resCard')],
-  models: [$('cmpCard'), $('yearsCard'), $('svCard'), $('mcCard')],
-  export: [$('exportCard'), document.querySelector('.method').closest('.card')]
-};
-$('resCard').append($('settingsSummary'));
+const partyResults = $('tbl').closest('.card');
+const coalitionAnalysis = document.createElement('section');
+coalitionAnalysis.className = 'card';
+coalitionAnalysis.append($('postMore'));
+resultsPane.append(coalitionAnalysis);
+const coalitionLink = document.createElement('button');
+coalitionLink.className = 'chip';
+coalitionLink.textContent = 'Podrobný rozbor koalic →';
+coalitionLink.onclick = () => setPage('coal');
+$('resCard').append(coalitionLink, $('settingsSummary'));
 $('settingsSummary').append($('resSum'));
-statsGroups.parties[0].append($('allocMore'));
+partyResults.append($('allocMore'));
+const pageCards = {
+  sim: [$('resCard'), partyResults],
+  parties: [partyResults, $('metrics')],
+  map: [$('mapCard'), $('unitsCard'), $('compCard')],
+  coal: [coalitionAnalysis],
+  comparison: [$('cmpCard')],
+  years: [$('yearsCard')],
+  votes: [$('svCard')],
+  uncertainty: [$('mcCard')],
+  export: [$('exportCard'), document.querySelector('.method').closest('.card')],
+  compare: [$('bwCard')]
+};
 const compareCoal = document.createElement('button');
 compareCoal.className='chip'; compareCoal.textContent='Vybrat koalici';
 $('bwT').closest('.svsel').after(compareCoal);
-compareCoal.onclick=()=>{ $('statPick').value='coal'; setPage('stats'); };
+compareCoal.onclick = () => setPage('coal');
 const examples = document.createElement('details');
 examples.innerHTML = '<summary>Země a ukázkové scénáře</summary>';
 examples.append(...Array.from($('presetCard').children).slice(1));
@@ -5911,6 +5924,12 @@ $('editRules').onclick = () => openRules('sysCard');
 $('doneRules').onclick = () => $('ruleDialog').close();
 $('ruleDialog').addEventListener('close', () => { if (view === 'sim') $('editRules').focus({preventScroll:true}); });
 let view = state.les ? 'lessons' : 'sim';
+function requestedPage(){
+  const page = new URLSearchParams(location.search).get('stranka');
+  return page === 'lessons' || Object.hasOwn(pageCards,page) ? page : 'sim';
+}
+if (!state.les) view = requestedPage();
+if (view === 'lessons' && !state.les) LES.open = true;
 let simSession = null, lessonSession = null;
 const copySession = v => JSON.parse(JSON.stringify(v));
 function captureSession(){
@@ -5922,7 +5941,7 @@ function resumeSession(snapshot){
   post = snapshot.post.slice(); picked = snapshot.picked.slice(); mapSel = snapshot.mapSel;
   Object.assign(HIST, copySession(snapshot.hist)); Object.assign(UI, snapshot.ui);
 }
-function setPage(next){
+function setPage(next, record = true){
   if (next !== view) {
     if (view === 'lessons') {
       lessonSession = captureSession();
@@ -5937,6 +5956,12 @@ function setPage(next){
       render();
     }
     view = next;
+    if (record) {
+      const url = new URL(location.href);
+      if (next === 'sim') url.searchParams.delete('stranka');
+      else url.searchParams.set('stranka', next);
+      try { history.pushState(null, '', url.href); } catch {}
+    }
   }
   updateSections();
   if (view === 'compare') { bwTargets(); if (post.length>1) $('bwT').value='coal:'+post.join('|'); }
@@ -5949,22 +5974,22 @@ function updateSections(){
     else b.removeAttribute('aria-current');
   });
   const lesson = view === 'lessons', activeLesson = lesson && !!state.les;
-  const group = $('statPick').value;
-  const shown = new Set(view === 'sim' ? [$('resCard'), $('mapCard')] : view === 'compare' ? [$('bwCard')] :
-    lesson ? [ $('lesCard'), ...(activeLesson ? [$('resCard'),$('mapCard'),$('mcCard'),$('svCard')] : []) ] : statsGroups[group]);
-  Array.from(resultsPane.children).forEach(el => el.classList.toggle('offview',!shown.has(el)));
-  $('quick').hidden = view !== 'sim'; $('statHead').hidden = view !== 'stats';
-
+  const shown = new Set(lesson ? [$('lesCard'), ...(activeLesson
+    ? [$('resCard'),$('mapCard'),coalitionAnalysis,$('mcCard'),$('svCard')] : [])] : pageCards[view]);
+  const legendHost = view === 'coal' ? coalitionAnalysis : $('resCard');
+  if ($('legend').parentNode !== legendHost) {
+    const before = view === 'coal' ? $('postMore') : coalitionLink;
+    before.before($('legend'), $('coalBar'));
+  }
+  if (view === 'coal') $('postMore').open = true;
+  coalitionLink.hidden = lesson;
+  for (const card of resultsPane.children) card.classList.toggle('offview',!shown.has(card));
+  $('quick').hidden = view !== 'sim';
+  $('statHead').hidden = lesson || view === 'sim' || view === 'compare';
+  $('pageTitle').textContent = document.querySelector('#sections [aria-current="page"]').textContent;
 }
 $('sections').onclick = e => { const b=e.target.closest('[data-page]'); if(b) setPage(b.dataset.page); };
-$('statPick').onchange = updateSections;
-$('jumpMap').onclick = () => {
-  if (view !== 'sim') { $('statPick').value='map'; setPage('stats'); }
-  const heading = $('mapCard').querySelector('h2');
-  heading.tabIndex = -1;
-  heading.focus({preventScroll:true});
-  $('mapCard').scrollIntoView({block:'start'});
-};
+window.addEventListener('popstate', () => setPage(requestedPage(), false));
 function refreshWorkspace(){
   $('quickUndo').hidden = HIST.i <= 0;
   $('editThreshold').hidden = !['pr','mmm','mmp'].includes(state.system);
