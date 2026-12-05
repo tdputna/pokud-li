@@ -516,6 +516,75 @@ svg.map path.sel{stroke-width:2.5px;vector-effect:non-scaling-stroke}svg.map pat
 .lesson-experiment-disclosure{margin-block-start:12px}
 .lesson-experiment-disclosure>summary{min-height:44px;padding-block:11px;font-weight:650;color:var(--ink)}
 .lesson-experiment-disclosure>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#lesCard.reading{display:flow-root}
+#lesCard.reading>:is(.leshead,.lessteps,.lestext,.lesne,.lesq,.lesoff,.lescmp,.lesnav,.lesson-experiment-disclosure,.lessrc){max-width:70ch;margin-inline:auto}
+#lesCard .leshead{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px;align-items:center}
+#lesCard .leshead h2{margin-block:4px 0}
+#lesCard .lestext{margin-block:20px}
+#lesCard .lestext p+p{margin-top:.8em}
+#lesCard .lessteps .chip{min-height:40px}
+#lesCard .lesnav{margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+#lesCard .lesnav button,#lesCard .lesbtns button{min-height:44px}
+#lesCard .lesson-experiment-disclosure{margin-top:6px}
+#lesCard .lesmod{margin-block:10px;padding:0 12px;background:var(--card)}
+#lesCard .lesmod>summary{padding:12px 0;font-weight:650}
+#lesCard .leslist{gap:0;padding-bottom:8px}
+#lesCard .lesitem{border-radius:0;border:0;border-top:1px solid var(--line);background:var(--card);padding:12px 6px}
+#lesCard .lesitem:hover,#lesCard .lesitem:focus-visible{background:var(--accent-soft)}
+.lesson-experiment .lesson-actions{gap:8px}
+@media(max-width:640px){#lesCard .leshead{align-items:start;gap:8px}#lesCard .lessteps .chip{min-height:44px}.lesson-topics .chip{flex:0 1 auto;min-height:44px}}
+.lesson-experiment>.lesson-actions label{display:grid;gap:4px;flex:1 1 13rem;min-width:0}
+.lesson-experiment>.lesson-actions select{width:100%;min-width:0;margin:0;min-height:44px}
+.lesson-experiment .lesson-rule-links{margin-block:12px}
+.lesson-experiment .lesson-rule-links button:last-child{background:var(--ctl);color:var(--ink)}
+.lesson-seat-table{width:100%;margin:16px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lesson-seat-table caption{text-align:start;color:var(--ink);font:600 1.15rem Georgia,serif;padding-bottom:8px}
+.lesson-seat-table :is(td,th){padding:6px 4px;text-align:right;border-bottom:1px solid var(--line);white-space:normal}
+.lesson-seat-table th:first-child{text-align:start;overflow-wrap:anywhere}
+.lesson-seat-table th[scope=row]{font-weight:550;color:var(--ink)}
+.lesson-seat-table th i{display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-right:.5em;box-shadow:0 0 0 1px var(--line)}
+.lesson-seat-table tr.changed td:last-child{font-weight:750;color:var(--ink)}
+</style><style>.analysis-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.analysis-list li,.year-result{min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.analysis-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;overflow-wrap:anywhere}
+.analysis-row b,.analysis-row small{font-variant-numeric:tabular-nums}
+.analysis-row>b{flex:none}
+.analysis-track{display:block;position:relative;height:9px;background:var(--track);border-radius:6px;margin-block:7px;isolation:isolate}
+.analysis-track i{position:absolute;inset-block:0;left:var(--start);width:var(--size);background:var(--accent);border-radius:4px}
+.analysis-track.diverging::after,.year-result .analysis-track::after{content:'';position:absolute;inset-block:-2px;left:50%;border-left:1px solid var(--ink)}
+.analysis-track.interval b{position:absolute;left:var(--point);top:50%;width:13px;height:13px;transform:translate(-50%,-50%);background:var(--ink);border:2px solid var(--card);border-radius:50%}
+.analysis-details,.year-result{margin-block:8px}
+.analysis-details summary,.year-result summary{min-height:44px;padding-block:10px;font-weight:650}
+.year-result summary .analysis-row{display:inline-flex;width:94%;vertical-align:middle}
+.year-result .strip{display:flex;height:22px;position:relative;overflow:hidden;border-radius:4px}
+.year-result .strip div{min-width:0;text-align:center;overflow:hidden;font-size:12px}
+.year-result .strip .mid{position:absolute;left:50%;height:100%;border-left:2px solid var(--ink)}
+.analysis-warning{padding:8px 12px;border-inline-start:3px solid var(--bad);color:var(--ink);background:var(--soft)}
+.vote-chart{display:block;width:100%;max-width:680px;margin-inline:auto}
+.vote-chart text{font-size:14px;fill:var(--ink)}
+.vote-control{display:block;max-width:680px;margin-inline:auto}
+.vote-control input{width:100%;min-height:32px}
+#voteReadout{display:block;overflow-wrap:anywhere;text-align:center;font-variant-numeric:tabular-nums;padding:8px;background:var(--soft);border-radius:6px}
+:is(#cmpCard,#yearsCard,#bwCard,#svCard,#mcCard)>.years{flex-direction:row;flex-wrap:wrap;gap:6px}
+:is(#cmpCard,#yearsCard,#bwCard,#svCard,#mcCard)>.years button,.analysis-row button{min-height:44px}
+body:is([data-view=comparison],[data-view=years],[data-view=compare],[data-view=votes],[data-view=uncertainty]) :is(#cmpCard,#yearsCard,#bwCard,#svCard,#mcCard)>h2{display:none}
+#bwCard .svsel,#svCard .svsel{align-items:end}
+:is(#bwCard,#svCard,#yearsCard,#mcCard)>.years{margin-block:12px!important}
+:is(#bwOut,#svOut,#yrOut,#mcOut):empty{display:none}
+.analysis-list .analysis-row{gap:6px 12px}
+.analysis-list .analysis-row button{margin-inline-start:auto}
+#bwCard .svsel,#svCard .svsel{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bwCard select,#svCard select{min-width:0;width:100%;min-height:44px}
+#tbl td:first-child{width:clamp(10rem,30vw,18rem);min-width:clamp(10rem,30vw,18rem);max-width:clamp(10rem,30vw,18rem);white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
+#tbl .party-choice,#tbl .party-label{display:flex;align-items:baseline;gap:6px;max-width:100%;width:100%}
+#tbl .party-name{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#tbl :is(.party-choice,.party-label)>.sw{flex:none;margin:0}
+#tbl .party-choice:focus-visible,.analysis-details summary:focus-visible,.year-result summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:380px){#bwCard .svsel,#svCard .svsel{grid-template-columns:minmax(0,1fr)}}
+@media print{.analysis-row button,.vote-control{display:none}}
+.seat-share{display:block;color:var(--muted);font-size:.78rem;white-space:nowrap}
+#postPow .analysis-track{min-width:62px;margin-block:4px 0}
+#cmpBody{margin-block-start:12px}
 </style></head>
 <body>
 <script>try{var t=localStorage.getItem('sim-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
@@ -602,27 +671,26 @@ svg.map path.sel{stroke-width:2.5px;vector-effect:non-scaling-stroke}svg.map pat
     </div>
     <div class="card" id="cmpCard">
       <h2>Srovnání</h2>
-      <div id="cmpBody"></div>
-      <div class="years" style="margin-top:10px"><button class="chip" id="cmpSave">Uložit toto nastavení pro srovnání</button><button class="chip" id="cmpSwap">Přepnout na uložené</button><button class="chip" id="cmpClear">Zrušit srovnání</button></div>
+      <div class="years" style="margin-top:10px"><button class="chip" id="cmpSave">Uložit toto nastavení pro srovnání</button><button class="chip" id="cmpSwap">Přepnout na uložené</button><button class="chip" id="cmpClear">Zrušit srovnání</button></div><div id="cmpBody"></div>
     </div>
     <div class="card" id="yearsCard">
       <h2>Napříč volbami</h2>
-      <p class="note" style="margin:0 0 8px">Zvolená pravidla použitá na všechny volby stejného období, tedy 1996–2025, nebo 1920–1935 (koalice a přesun hlasů jen tam, kde jsou nastavené a kde ty strany kandidovaly). Ukáže, jestli systém vytváří většiny pravidelně, nebo jen výjimečně.</p>
-      <div class="years"><button class="chip act" id="yrRun">Spočítat pro všechny volby</button><button class="chip hidden" id="yrStop">Zastavit</button></div>
+      <p class="note" style="margin:0 0 8px">Rozsah výpočtu <b id="yearAnalysisRange"></b>. Použije se nastavení laboratoře.</p>
+      <div class="years"><button class="chip act" id="yrRun">Spočítat výsledky v období</button><button class="chip hidden" id="yrStop">Zastavit</button></div>
       <div class="prog hidden" id="yrProg"><i></i></div>
       <div id="yrOut"></div>
     </div>
     <div class="card" id="bwCard">
       <h2>Komu který systém pomáhá?</h2><p id="compareYear"></p>
       <p class="note" style="margin:0 0 8px">Porovnej, kolik mandátů získá stejná strana při různých pravidlech.</p>
-      <div class="svsel"><label class="row">Strana nebo koalice<select id="bwT"></select></label><label class="row">Podle<select id="bwC"><option value="seats">počtu mandátů</option><option value="maj">odstupu od většiny</option><option value="pow">síly při hledání většiny</option></select></label></div>
+      <div class="svsel"><label class="row">Strana nebo koalice<select id="bwT"></select></label><label class="row">Podle<select id="bwC"><option value="seats">počtu mandátů</option><option value="share">podílu mandátů</option><option value="maj">odstupu od většiny</option><option value="pow">síly při hledání většiny</option></select></label></div>
       <div class="years" style="margin-top:8px"><button class="chip act" id="bwRun">Porovnat systémy</button><button class="chip hidden" id="bwStop">Zastavit</button></div>
       <div class="prog hidden" id="bwProg"><i></i></div>
       <div id="bwOut"></div>
     </div>
     <div class="card" id="svCard">
       <h2>Hlasy a mandáty</h2>
-      <p class="note" style="margin:0 0 8px">Křivka ukazuje, kolik mandátů by strana získala, kdyby brala hlasy jiné straně (ve všech územích o stejný počet procentních bodů, od −10 do +10). Ze křivky jde odečíst zvýhodnění strany (bias) a citlivost systému (responsiveness).</p>
+      <p class="note">Přesun až 10 procentních bodů mezi dvěma stranami v každém území.</p>
       <div class="svsel"><label class="row">Strana<select id="svA"></select></label><label class="row">bere hlasy straně<select id="svB"></select></label></div>
       <div class="years" style="margin-top:8px"><button class="chip act" id="svRun">Spočítat křivku</button><button class="chip hidden" id="svStop">Zastavit</button></div>
       <div class="prog hidden" id="svProg"><i></i></div>
@@ -4320,21 +4388,100 @@ const stripHTML = (R, cls) => { const tot = Object.values(R).reduce((a, b) => a 
   return `<div class="strip ${cls || ''}" role="img" aria-label="${ps.map(p => p + ' ' + R[p]).join(', ')}">${ps.map(p => `<div aria-hidden="true" title="${p}: ${R[p]}" style="width:${100 * R[p] / tot}%;background:${col(p)};color:${txtOn(col(p))}">${R[p] >= tot / 14 ? R[p] : ''}</div>`).join('')}<span class="mid"></span></div>`; };
 let YR = null;
 $('yrRun').onclick = () => {
-  const ys = YEARS.filter(y => !isCustomYear(y) && isHist(y) === isHist(refYear(state.year))), base = JSON.parse(JSON.stringify(state));
+  const ys = yearRange(state.year), base = JSON.parse(JSON.stringify(state));
   const jobs = ys.map(y => { const st = Object.assign({}, base, { year: y, seats: base.seats === SEATS0(refYear(base.year)) ? SEATS0(y) : base.seats }); return jobFor(st, runFor(st, true), true); });
   anaUI('yr', true); const tok = ANA_TOKEN = { cancel: false }, key = anaKey(state);
   wkRun(jobs, anaProg('yr'), tok).then(out => { anaUI('yr', false); YR = { key, ys, out }; drawYears(); }, () => anaUI('yr', false));
 };
+const analysisText = value => String(value).replace(/[&<>"']/g, char =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const signedNumber = value => value > 0 ? '+' + value : value < 0 ? '−' + Math.abs(value) : '0';
+const analysisDetails = (label, content) =>
+  '<details class="analysis-details"><summary>' + label + '</summary>' + content + '</details>';
+function analysisBar(value, scale, diverging = false) {
+  const size = Math.abs(value) / Math.max(scale, Number.EPSILON) * (diverging ? 50 : 100);
+  const start = diverging ? 50 - (value < 0 ? size : 0) : 0;
+  return `<span aria-hidden="true" class="analysis-track${diverging ? ' diverging' : ''}"><i style="--start:${start}%;--size:${size}%"></i></span>`;
+}
+
+function systemRanking(rows, criterion, reference) {
+  const metrics = {
+    seats: ['Počet mandátů', row => row.g, value => String(value)],
+    share: ['Podíl mandátů', row => row.sh, value => fmtPct(value * 100)],
+    maj: ['Mandáty nad nebo pod hranicí většiny', row => row.m, signedNumber],
+    pow: ['Síla při hledání většiny', row => row.pow, value => fmtPct(value * 100)]
+  };
+  const [label, value, format] = metrics[criterion];
+  const scale = Math.max(...rows.map(row => Math.abs(value(row))), 0);
+  const preview = rows.slice(0, 6);
+  return `<h3>${label}</h3><ol class="analysis-list">${preview.map(row => {
+    const delta = reference && row !== reference ? signedNumber(row.g - reference.g) : '';
+    return `<li><div class="analysis-row"><span>${analysisText(row.n)}</span><b>${format(value(row))}</b></div>
+      ${analysisBar(value(row), scale, criterion === 'maj')}
+      <div class="analysis-row"><span class="note">${row === reference ? 'Dobová pravidla' : delta ? delta + ' mandátů vůči dobovým pravidlům' : ''}</span><button class="chip" data-bw="${row.i}">Otevřít v laboratoři</button></div></li>`;
+  }).join('')}</ol>`;
+}
+
+function seatDifferences(current, saved, parties) {
+  const changes = parties.map(party => [party, (current[party] || 0) - (saved[party] || 0)])
+    .filter(([, change]) => change).sort((a,b) => Math.abs(b[1]) - Math.abs(a[1]));
+  if (!changes.length) return '<p>Rozdělení mandátů je stejné.</p>';
+  const scale = Math.abs(changes[0][1]);
+  return `<h3>Změna mandátů vůči uložené variantě</h3><ul class="analysis-list">${changes.map(([party,change]) =>
+    `<li><div class="analysis-row"><span>${analysisText(party)} <small>${saved[party] || 0} → ${current[party] || 0}</small></span><b>${signedNumber(change)}</b></div>${analysisBar(change, scale, true)}</li>`
+  ).join('')}</ul>`;
+}
+
+function yearRange(year) {
+  return YEARS.filter(y => !isCustomYear(y) && isHist(y) === isHist(refYear(year)));
+}
+function yearTimeline() {
+  const rows = YR.ys.map((year, index) => {
+    const result = YR.out[index];
+    if (!result) return '';
+    const [party, seats] = Object.entries(result.R).sort((a,b) => b[1] - a[1])[0] || ['', 0];
+    const total = Object.values(result.R).reduce((sum,n) => sum + n, 0);
+    const share = total ? seats / total : 0;
+    return `<details class="year-result"><summary><span class="analysis-row"><b>${year}</b><span>${analysisText(party)} · ${fmtPct(share * 100)}${seats >= majOf(result.R) ? ' · většina' : ''}</span></span>${analysisBar(share, 1)}</summary>
+      ${stripHTML(result.R)}<p class="note">Nejvíc mandátů: ${seats} z ${total}. Gallagherův index ${result.gallagher.toLocaleString('cs-CZ',{maximumFractionDigits:1})}. Efektivní počet stran ${result.enp.toLocaleString('cs-CZ',{maximumFractionDigits:2})}.</p></details>`;
+  });
+  return '<h3>Podíl mandátů nejsilnější strany</h3><p class="note">Svislá čára ukazuje polovinu mandátů. Výsledek sněmovny otevřeš výběrem roku.</p><div class="year-timeline">' + rows.join('') + '</div>';
+}
+
+function voteExplorer(points, A, B) {
+  const out = $('svOut');
+  const input = out.querySelector('#votePoint');
+  const result = out.querySelector('#voteReadout');
+  const cursor = out.querySelector('#voteCursor');
+  const update = () => {
+    const point = points[Number(input.value)];
+    cursor.setAttribute('transform', 'translate(' + point.plotX + ' 0)');
+    const label = point.x === 0 ? 'Bez přesunu' : (point.x > 0 ? B + ' → ' + A : A + ' → ' + B) + ' · ' + Math.abs(point.x) + ' p. b.';
+    input.setAttribute('aria-valuetext', label);
+    result.textContent = label + ' | ' + A + ' · ' + fmtPct(point.va) + ' hlasů · ' + point.na + ' mandátů | ' + B + ' · ' + fmtPct(point.vb) + ' hlasů · ' + point.nb + ' mandátů';
+    applyOrtho(input);
+    applyOrtho(result);
+  };
+  input.addEventListener('input', update);
+  update();
+}
+
+function uncertaintyIntervals(rows) {
+  const scale = Math.max(1, ...rows.map(row => row.hi));
+  return `<h3>Rozpětí mandátů podle stran</h3><p class="note">Úsečka zahrnuje prostředních 90 % výsledků simulace. Bod označuje medián. Společná osa je od 0 do ${scale} mandátů.</p><ul class="analysis-list">${rows.map(row =>
+    `<li><div class="analysis-row"><span>${analysisText(row.p)}</span><b>${row.lo}–${row.hi} · medián ${row.med}</b></div>
+    <span class="analysis-track interval" aria-hidden="true"><i style="--start:${100 * row.lo / scale}%;--size:${100 * (row.hi-row.lo) / scale}%"></i><b style="--point:${100 * row.med / scale}%"></b></span></li>`
+  ).join('')}</ul>`;
+}
+
 function drawYears(){
   if (!YR) { $('yrOut').innerHTML = ''; return; }
   const stale = YR.key !== anaKey(state);
-  const f1 = x => x.toLocaleString('cs-CZ', { maximumFractionDigits: 1 });
-  let nmaj = 0;
-  const rows = YR.ys.map((y, i) => { const r = YR.out[i]; if (!r) return ''; const need = majOf(r.R), top = Object.keys(r.R).sort((a, b) => r.R[b] - r.R[a])[0], m = r.R[top] >= need; if (m) nmaj++;
-    return `<div class="yrrow${y === refYear(state.year) ? ' cur' : ''}"><span>${y}</span>${stripHTML(r.R)}<span class="yi note">${m ? `<b style="color:var(--ink)">${top} má většinu</b>` : `největší ${top} ${r.R[top]}`} · G ${f1(r.gallagher)} · ENP ${r.enp.toLocaleString('cs-CZ', { maximumFractionDigits: 2 })}</span></div>`; }).join('');
-  $('yrOut').innerHTML = (stale ? '<p class="note" style="margin:8px 0 0;color:var(--bad)">Nastavení se od výpočtu změnilo, výsledky platí pro předchozí nastavení. Klepni na „Spočítat“ znovu.</p>' : '') +
-    `<p style="margin:10px 0 4px">Jedna strana by získala většinu v <b>${nmaj} z ${YR.ys.length}</b> voleb.</p>` + rows +
-    '<p class="note" style="margin:6px 0 0">G = Gallagherův index nepoměrnosti, ENP = efektivní počet stran ve sněmovně. Svislá čára je polovina mandátů.' + (YR.ys.some(isHist) ? ' Systémy s obvody se v letech 1920–1935 počítají jen pro české země.' : '') + '</p>';
+  const nmaj = YR.out.filter(result => result && Object.values(result.R).some(n => n >= majOf(result.R))).length;
+  $('yrOut').innerHTML = (stale ? '<p class="analysis-warning">Výsledky patří předchozímu nastavení. Pro aktuální pravidla spusť výpočet znovu.</p>' : '') +
+    `<p>Jedna strana získala většinu v <b>${nmaj} z ${YR.out.filter(Boolean).length}</b> voleb.</p>` + yearTimeline() +
+    (YR.ys.some(isHist) ? '<p class="note">Systémy s obvody se v letech 1920–1935 počítají jen pro české země.</p>' : '');
+  applyOrtho($('yrOut'));
 }
 
 // ----- Prezentace na celou obrazovku („Marcela“): souhrn výsledku jako ve volebním studiu -----
@@ -4689,23 +4836,25 @@ $('bwRun').onclick = () => {
 };
 function drawBW(){
   if (!BW) { $('bwOut').innerHTML = ''; return; }
-  const { K, out, grp, crit } = BW, stale = BW.key !== anaKey(state) || BW.year !== state.year;
+  const { K, out, grp, crit } = BW;
+  const target = grp.length > 1 ? 'coal:' + grp.join('|') : grp[0];
+  const stale = BW.key !== anaKey(state) || BW.year !== state.year || $('bwT').value !== target || $('bwC').value !== crit;
   const rows = K.map((k, i) => { const r = out[i]; if (!r) return null; const tot = Object.values(r.R).reduce((a, b) => a + b, 0) || 1, g = grp.reduce((a, p) => a + (r.R[p] || 0), 0), need = Math.floor(tot / 2) + 1;
     return { i, n: k.n, g, tot, sh: g / tot, m: g - need, pow: bwBanzhaf(r.R, grp), gal: r.gallagher }; }).filter(Boolean);
-  const val = x => crit === 'seats' ? x.sh : crit === 'maj' ? x.m / x.tot : x.pow;
+  const val = x => crit === 'seats' ? x.g : crit === 'share' ? x.sh : crit === 'maj' ? x.m : x.pow;
   rows.sort((a, b) => val(b) - val(a) || a.gal - b.gal);
-  const f1 = x => x.toLocaleString('cs-CZ', { maximumFractionDigits: 1 }), name = grp.length > 1 ? 'koalici ' + grp.join(' + ') : 'stranu ' + grp[0];
+  const f1 = x => x.toLocaleString('cs-CZ', { maximumFractionDigits: 1 });
   const vs = rows.map(val), best = Math.max(...vs), worst = Math.min(...vs);
   const tr = x => { const v = val(x), cls = v === best ? 'background:var(--accent-soft)' : v === worst ? 'background:rgba(200,60,60,.12)' : '';
     return `<tr style="${cls}"><td>${x.n}</td><td><b>${x.g}</b> z ${x.tot} (${f1(100 * x.sh)} %)</td><td>${dAct(x)}</td><td>${x.m >= 0 ? `většina (+${x.m})` : `chybí ${-x.m}`}</td><td>${f1(100 * x.pow)} %</td><td>${f1(x.gal)}</td><td><button class="chip" data-bw="${x.i}">Otevřít v laboratoři</button></td></tr>`; };
-  const bestN = rows.filter(x => val(x) === best).map(x => x.n), worstN = rows.filter(x => val(x) === worst).map(x => x.n);
-  const act = rows.find(x => K[x.i].set.system === 'actual'), r0 = out[0], vsh = r0 && r0.votes ? 100 * grp.reduce((a, p) => a + (r0.votes[p] || 0), 0) / (r0.T || 1) : null;
-  const dAct = x => !act || x === act ? '' : (x.g - act.g > 0 ? `+${x.g - act.g}` : x.g - act.g === 0 ? '0' : `−${act.g - x.g}`);
-  const crTxt = crit === 'seats' ? ['nejvíc mandátů', 'nejméně mandátů'] : crit === 'maj' ? ['největší odstup od většiny', 'nejmenší odstup od většiny'] : ['největší sílu při hledání většiny', 'nejmenší sílu při hledání většiny'];
-  $('bwOut').innerHTML = (stale ? '<p class="note" style="margin:8px 0 0;color:var(--bad)">Nastavení se od výpočtu změnilo, výsledky platí pro předchozí nastavení.</p>' : '') +
-    `<p style="margin:10px 0 4px">${grp.length > 1 ? 'Koalice ' + grp.join(' + ') : 'Strana ' + grp[0]}${vsh != null ? ` má ${f1(vsh)} % hlasů. ` : '. '}${crTxt[0][0].toUpperCase() + crTxt[0].slice(1)} jí ${bestN.length > 1 ? 'dávají systémy' : 'dává systém'} <b>${bestN.map(n => '„' + n + '“').join(', ')}</b>; ${crTxt[1]} ${worstN.length > 1 ? 'systémy' : 'systém'} <b>${worstN.map(n => '„' + n + '“').join(', ')}</b>.${act ? ` Podle skutečných pravidel má ${act.g} mandátů; sloupec „Proti skutečnosti“ ukazuje rozdíl.` : ''}</p>` +
-    '<div class="tablewrap"><table style="font-size:12px"><tr><th>Systém</th><th>Mandáty</th><th>Proti skutečnosti</th><th>Většina</th><th>Síla</th><th>G</th><th></th></tr>' + rows.map(tr).join('') + '</table></div>' +
-    '<p class="note" style="margin:6px 0 0">Síla = normalizovaný Banzhafův index (koalice se počítá jako jeden hráč). G = Gallagherův index nepoměrnosti. Všechny systémy počítají se stejnými hlasy; ve skutečnosti by strany i voliči s jinými pravidly jednali jinak, takže výsledek ukazuje mechanický účinek pravidel, ne předpověď.</p>';
+  const act = rows.find(row => K[row.i].set.system === 'actual');
+  const dAct = row => !act || row === act ? '' : signedNumber(row.g - act.g);
+  $('bwOut').innerHTML = (stale ? '<p class="analysis-warning">Výsledky patří předchozímu nastavení.</p>' : '') +
+    '<p><b>' + analysisText(grp.join(' + ')) + '</b> · ' + rows.length + ' variant</p>' +
+    systemRanking(rows, crit, act) +
+    analysisDetails('Všechny systémy a přesné hodnoty',
+      '<div class="tablewrap"><table><tr><th>Systém</th><th>Mandáty</th><th>Vůči dobovým pravidlům</th><th>Většina</th><th>Síla</th><th>Gallagherův index</th><th></th></tr>' + rows.map(tr).join('') + '</table></div>') +
+    analysisDetails('Jak srovnání funguje', '<p>Síla je normalizovaný Banzhafův index. Vybraná koalice se počítá jako jeden hráč. Všechny varianty používají stejné vstupní hlasy.</p>');
   $('bwOut').querySelectorAll('[data-bw]').forEach(b => b.onclick = () => { const k = BW.K[+b.dataset.bw]; Object.assign(state, JSON.parse(JSON.stringify(PRESET_BASE)), { seats: state.seats }, JSON.parse(JSON.stringify(k.set))); if (!k.set.preset) state.preset = ''; setPage('sim'); render(); goTo('resCard'); });
   applyOrtho($('bwOut'));
 }
@@ -4722,32 +4871,38 @@ $('svRun').onclick = () => {
 function drawSV(){
   if (!SV) { $('svOut').innerHTML = ''; return; }
   const { A, B, steps, out } = SV, pts = out.map((r, i) => { const tot = r.total || Object.values(r.R).reduce((a, b) => a + b, 0) || 1; return { x: steps[i], va: 100 * (r.votes[A] || 0) / r.T, vb: 100 * (r.votes[B] || 0) / r.T, sa: 100 * (r.R[A] || 0) / tot, sb: 100 * (r.R[B] || 0) / tot, na: r.R[A] || 0, nb: r.R[B] || 0, tot }; });
-  const W = 600, Hh = 330, m = { l: 46, r: 14, t: 14, b: 40 }, vx = pts.map(p => p.va), xmin = Math.floor(Math.min(...vx) / 5) * 5, xmax = Math.ceil(Math.max(...vx) / 5) * 5;
+  const W = 480, Hh = 270, m = { l: 47, r: 20, t: 24, b: 42 };
   const ymax = Math.min(100, Math.ceil(Math.max(50, ...pts.map(p => Math.max(p.sa, p.sb))) / 10) * 10);
-  const X = v => m.l + (v - xmin) / Math.max(1, xmax - xmin) * (W - m.l - m.r), Y = v => Hh - m.b - v / ymax * (Hh - m.t - m.b);
+  const X = v => m.l + (v + 10) / 20 * (W - m.l - m.r);
+  const Y = v => Hh - m.b - v / ymax * (Hh - m.t - m.b);
+  pts.forEach(point => { point.plotX = X(point.x); });
   let g = '';
-  for (let v = 0; v <= ymax; v += 10) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v} %</text>`;
-  for (let v = xmin; v <= xmax; v += 5) g += `<text x="${X(v)}" y="${Hh - m.b + 16}" text-anchor="middle" font-size="11" fill="var(--muted)">${v} %</text>`;
-  g += `<line x1="${X(xmin)}" y1="${Y(xmin)}" x2="${X(Math.min(xmax, ymax))}" y2="${Y(Math.min(xmax, ymax))}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
-  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(50)}" y2="${Y(50)}" stroke="var(--ink)" stroke-width="1" opacity=".5"/>`;
-  const line = (k, c, dash) => `<polyline fill="none" stroke="${c}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6 4"' : ''} points="${pts.map(p => X(p.va).toFixed(1) + ',' + Y(p[k]).toFixed(1)).join(' ')}"/>`;
-  g += line('sb', col(B), true) + line('sa', col(A));
-  const p0 = pts[steps.indexOf(0)]; g += `<circle cx="${X(p0.va)}" cy="${Y(p0.sa)}" r="5" fill="${col(A)}" stroke="var(--card)" stroke-width="2"><title>skutečnost: ${A} ${fmtPct(p0.va)} hlasů, ${p0.na} mandátů</title></circle>`;
-  g += `<text x="${(m.l + W - m.r) / 2}" y="${Hh - 6}" text-anchor="middle" font-size="12" fill="var(--ink)">podíl hlasů strany ${A}</text>`;
+  for (let v = 0; v <= ymax; v += 10) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v} %</text>`;
+  for (let v = -10; v <= 10; v += 5) g += `<text x="${X(v)}" y="${Hh-m.b+16}" text-anchor="middle">${signedNumber(v)}</text>`;
+  g += `<text x="${m.l}" y="14">Podíl mandátů</text><text x="${W/2}" y="${Hh-4}" text-anchor="middle">Přesun hlasů (p. b.)</text>
+    <path d="M${m.l} ${Y(50)}H${W-m.r} M${X(0)} ${m.t}V${Hh-m.b}" fill="none" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
+  const line = (key, color, dashed) => `<polyline fill="none" stroke="${color}" stroke-width="2.5" ${dashed ? 'stroke-dasharray="6 4"' : ''} points="${pts.map(p=>p.plotX+','+Y(p[key])).join(' ')}"/>` +
+    pts.map(p => dashed ? `<rect x="${p.plotX-2}" y="${Y(p[key])-2}" width="4" height="4" fill="${color}"/>` : `<circle cx="${p.plotX}" cy="${Y(p[key])}" r="2" fill="${color}"/>`).join('');
+  g += line('sb', col(B), true) + line('sa', col(A), false);
+  g += `<path id="voteCursor" d="M0 ${m.t}V${Hh-m.b}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  const p0 = pts[steps.indexOf(0)];
   // ukazatele
   const at = x => pts.find(p => p.x === x), lo = at(-2), hi = at(2), resp = lo && hi && hi.va !== lo.va ? (hi.sa - lo.sa) / (hi.va - lo.va) : null;
   let bias = null; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], da = a.va - a.vb, db = b.va - b.vb; if (da === 0 || da * db < 0) { const t = da === 0 ? 0 : da / (da - db); bias = { d: (a.na - a.nb) + t * ((b.na - b.nb) - (a.na - a.nb)), v: a.va + t * (b.va - a.va) }; break; } }
   const need = Math.floor(p0.tot / 2) + 1, mj = pts.find(p => p.na >= need);
   const f1 = x => x.toLocaleString('cs-CZ', { maximumFractionDigits: 1 });
-  $('svOut').innerHTML = (SV.key !== anaKey(Object.assign({}, state, { swing: null })) || SV.year !== state.year ? '<p class="note" style="margin:8px 0 0;color:var(--bad)">Nastavení se od výpočtu změnilo. Klepni na „Spočítat“ znovu.</p>' : '') +
-    `<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Křivka hlasy–mandáty, čísla jsou v tabulce pod grafem">${g}</svg>
-    <table class="sr-only"><caption>Křivka hlasy–mandáty: ${A} bere hlasy straně ${B}</caption><tr><th>Posun</th><th>${A} hlasy</th><th>${A} mandáty</th><th>${B} hlasy</th><th>${B} mandáty</th></tr>${pts.map(p => `<tr><td>${p.x > 0 ? '+' : ''}${p.x} p. b.</td><td>${fmtPct(p.va)}</td><td>${p.na}</td><td>${fmtPct(p.vb)}</td><td>${p.nb}</td></tr>`).join('')}</table>
-    <div class="legendline"><span><span class="sw" style="background:${col(A)}"></span>${A} (plná)</span><span><span class="sw" style="background:${col(B)}"></span>${B} (čárkovaná)</span><span class="note">tečkovaně: přesně poměrný výsledek</span></div>
+  $('svOut').innerHTML = (SV.key !== anaKey(Object.assign({}, state, { swing: null })) || SV.year !== state.year || A !== $('svA').value || B !== $('svB').value ? '<p class="note" style="margin:8px 0 0;color:var(--bad)">Nastavení se od výpočtu změnilo. Klepni na „Spočítat“ znovu.</p>' : '') +
+    `<div class="legendline"><span>● ${analysisText(A)} · plná</span><span>▪ ${analysisText(B)} · čárkovaná</span></div>
+    <svg class="chart vote-chart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Křivka hlasy–mandáty">${g}</svg>
+    <label class="vote-control">Vyber velikost přesunu<input type="range" id="votePoint" min="0" max="${pts.length-1}" value="${steps.indexOf(0)}"></label><output id="voteReadout" for="votePoint"></output>` +
+    analysisDetails('Přesné hodnoty pro každý přesun', `<div class="tablewrap"><table><caption>Křivka hlasy–mandáty: ${A} bere hlasy straně ${B}</caption><tr><th>Posun</th><th>${A} hlasy</th><th>${A} mandáty</th><th>${B} hlasy</th><th>${B} mandáty</th></tr>${pts.map(p => `<tr><td>${p.x > 0 ? '+' : ''}${p.x} p. b.</td><td>${fmtPct(p.va)}</td><td>${p.na}</td><td>${fmtPct(p.vb)}</td><td>${p.nb}</td></tr>`).join('')}</table></div>`) + `
     <ul class="note" style="margin:8px 0 0;padding-left:18px">
       <li><b>Citlivost (responsiveness):</b> ${resp == null ? 'nelze spočítat' : `o ${f1(resp)} % mandátů na 1 % hlasů (1 = přesně poměrně, víc = většinový efekt)`}.</li>
       <li><b>Zvýhodnění (bias):</b> ${bias ? `při stejném počtu hlasů (${f1(bias.v)} %) by ${A} měla o ${f1(Math.abs(bias.d))} ${bias.d >= 0 ? 'mandátu víc' : 'mandátu méně'} než ${B}` : `strany se v rozsahu ±10 bodů hlasy nevyrovnají`}.</li>
       <li><b>Většina:</b> ${mj ? `${A} by sama získala většinu od zhruba ${f1(mj.va)} % hlasů` : `${A} sama většinu v rozsahu ±10 bodů nezíská`}.</li>
     </ul>`;
+  voteExplorer(pts, A, B);
+  applyOrtho($('svOut'));
 }
 // nejistota
 let MC = null;
@@ -4767,11 +4922,12 @@ function drawMC(){
   const pc = n => Math.round(100 * n / out.length) + ' %';
   const mins = (window.LAST_MINS && window.LAST_MINS.mins || []).slice(0, 6);
   const coal = mins.map(([g]) => [g, out.filter(r => g.reduce((a, p) => a + (r.R[p] || 0), 0) >= majOf(r.R)).length]);
-  $('mcOut').innerHTML = (MC.key !== anaKey(state) + state.year + MC.sig ? '<p class="note" style="margin:8px 0 0;color:var(--bad)">Nastavení se od výpočtu změnilo. Klepni na „Spočítat“ znovu.</p>' : '') +
-    `<div class="tablewrap"><table style="margin-top:8px"><tr><th>${PLAB()}</th><th>Medián</th><th>90% rozpětí</th><th>Sama většina</th><th>Bez mandátu</th></tr>` +
-    rows.map(r => `<tr><td><span class="sw" style="background:${col(r.p)}"></span>${r.p}</td><td><b>${r.med}</b></td><td>${r.lo}–${r.hi}</td><td>${pc(r.maj)}</td><td>${pc(r.zero)}</td></tr>`).join('') + '</table></div>' +
-    (coal.length ? `<p style="margin:10px 0 4px"><b>Pravděpodobnost většiny koalic</b> <span class="note">(nejmenší většinové koalice podle aktuálního výsledku)</span></p>` + coal.map(([g, n]) => `<div class="note">${g.join(' + ')}: <b style="color:var(--ink)">${pc(n)}</b></div>`).join('') : '') +
+  $('mcOut').innerHTML = (MC.key !== anaKey(state) + state.year + Number($('mcS').value) ? '<p class="note" style="margin:8px 0 0;color:var(--bad)">Nastavení se od výpočtu změnilo. Klepni na „Spočítat“ znovu.</p>' : '') +
+    uncertaintyIntervals(rows) + analysisDetails('Přesné hodnoty a četnost většiny', `<div class="tablewrap"><table><tr><th>${PLAB()}</th><th>Medián</th><th>90% rozpětí</th><th>Sama většina</th><th>Bez mandátu</th></tr>` +
+    rows.map(r => `<tr><td><span class="sw" style="background:${col(r.p)}"></span>${r.p}</td><td><b>${r.med}</b></td><td>${r.lo}–${r.hi}</td><td>${pc(r.maj)}</td><td>${pc(r.zero)}</td></tr>`).join('') + '</table></div>') +
+    (coal.length ? `<p style="margin:10px 0 4px"><b>Četnost většiny koalic v simulaci</b> <span class="note">(nejmenší většinové koalice podle aktuálního výsledku)</span></p>` + coal.map(([g, n]) => `<div class="note">${g.join(' + ')}: <b style="color:var(--ink)">${pc(n)}</b></div>`).join('') : '') +
     `<p class="note" style="margin:8px 0 0">${MC.N} variant: procenta každé strany se náhodně posunou (normální rozdělení, u strany s 20 % se směrodatnou odchylkou ${MC.sig.toLocaleString('cs-CZ')} bodu, u menších stran úměrně méně) a ve všech územích se hlasy strany změní ve stejném poměru.${MC.N < 200 ? ' S gerrymanderingem se počítá jen 40 variant, protože každá znamená nové hranice.' : ''}</p>`;
+  applyOrtho($('mcOut'));
 }
 
 // ----- ukázkové scénáře -----
@@ -4947,9 +5103,15 @@ function anaRefresh(){
   $('svA').innerHTML = ps.map(p => `<option${p === a0 ? ' selected' : ''}>${p}</option>`).join(''); $('svB').innerHTML = ps.filter(p => p !== a0).map(p => `<option${p === b0 ? ' selected' : ''}>${p}</option>`).join('');
   $('mcIntro').textContent = isCustomYear(state.year) ? 'Vlastní výsledek (například průzkum) je nejistý. Pokud-li ho mnohokrát náhodně obmění v mezích zadané chyby a ukáže, jak moc se může lišit rozdělení mandátů.' : 'Jak citlivé je rozdělení mandátů na malé změny výsledku? Pokud-li skutečný výsledek mnohokrát náhodně obmění v mezích zadané odchylky.';
   $('o_mcS').textContent = '± ' + (+$('mcS').value).toLocaleString('cs-CZ') + ' p. b.';
+  const years = yearRange(state.year);
+  $('yearAnalysisRange').textContent = Math.min(...years) + '–' + Math.max(...years) + ' · ' + years.length + ' voleb';
   drawYears(); drawSV(); drawMC(); bwTargets(); drawBW();
 }
 $('svA').onchange = () => anaRefresh();
+$('svB').onchange = drawSV;
+$('bwT').addEventListener('change', drawBW);
+$('bwC').addEventListener('change', drawBW);
+$('mcS').addEventListener('change', drawMC);
 // výsledek po zemích: hlasy přesně z obcí a okrsků, mandáty přesně jen tam, kde obvody nepřekračují zemské hranice
 function renderLands(DD, res){
   const year = state.year, Y = DD.Y[year], ZN = DATA.ZN || ['Čechy','Morava','Slezsko'];
@@ -5105,6 +5267,7 @@ document.addEventListener('click', e => {
 }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && glossEl) { glossEl.remove(); glossEl = null; } });
 function render(){
+  ++renderSeq; // An older worker result no longer describes the selected lesson step.
   if (renderQueued) return; renderQueued = true; document.body.classList.add('busy');
   const go = () => { if (!renderQueued) return; renderQueued = false; rrLayerApply();
     if (WK.w && WK.ok) {
@@ -5946,9 +6109,8 @@ function renderCore(pre){
     const v = 100*res.votes[p]/res.T, se = R[p]||0, a = czo ? '–' : act[p]||0, df = czo ? 0 : se - a;
     const sp = 100*se/total;
     const inQ = res.Q.includes(p);
-    const sub = name(p) !== p;
-    h += `<tr${sub ? ' class="haslsub"' : ''}><td>${se ? `<button type="button" class="party-choice" data-coal-party="${p}" aria-pressed="${post.includes(p)}">` : ''}<span class="sw" style="background:${col(p)}"></span><span class="long">${name(p)}</span><span class="short">${p}</span>${se ? '</button>' : ''}${(!inQ && s!=='fptp' && s!=='actual' && !se && state.thrLevel!=='district')?' <span class="note">(pod klauzulí)</span>':''}</td><td>${fmtPct(v)}</td><td><b data-k="t:${p}" data-n="${se}">${se}</b></td>${showSplit?`<td>${res.extra.split.fptp[p]||0}</td><td>${res.extra.split.pr[p]||0}</td>`:''}<td>${se ? fmtN(Math.round(res.votes[p]/se)) : '–'}</td><td>${a}</td><td class="${S===S0&&!czo?(df>0?'pos':df<0?'neg':''):''}">${S!==S0||czo?'–':(df>0?'+':'')+(df||'0')}</td><td class="barscol"><div class="bars"><i style="width:${Math.min(100,v*2)}%;background:${col(p)};opacity:.45"></i><i style="width:${Math.min(100,sp*2)}%;background:${col(p)}"></i></div></td></tr>`;
-    if (sub) h += `<tr class="lsubrow"><td colspan="${showSplit ? 9 : 7}"><div>${name(p)}</div></td></tr>`;
+    h += `<tr><td>${se ? `<button type="button" class="party-choice" data-coal-party="${p}" aria-pressed="${post.includes(p)}">` : '<span class="party-label">'}<span class="sw" style="background:${col(p)}"></span><span class="party-name">${name(p)}</span>${se ? '</button>' : '</span>'}${(!inQ && s!=='fptp' && s!=='actual' && !se && state.thrLevel!=='district')?' <span class="note">(pod klauzulí)</span>':''}</td><td>${fmtPct(v)}</td><td><b data-k="t:${p}" data-n="${se}">${se}</b><small class="seat-share">${fmtPct(sp)}</small></td>${showSplit?`<td>${res.extra.split.fptp[p]||0}</td><td>${res.extra.split.pr[p]||0}</td>`:''}<td>${se ? fmtN(Math.round(res.votes[p]/se)) : '–'}</td><td>${a}</td><td class="${S===S0&&!czo?(df>0?'pos':df<0?'neg':''):''}">${S!==S0||czo?'–':(df>0?'+':'')+(df||'0')}</td><td class="barscol"><div class="bars"><i style="width:${v}%;background:${col(p)};opacity:.45"></i><i style="width:${sp}%;background:${col(p)}"></i></div></td></tr>`;
+
   });
   const other = 100 - parties.reduce((a,p)=>a+100*res.votes[p]/res.T,0);
   h += `<tr><td class="note">Ostatní strany</td><td>${fmtPct(other)}</td><td>0</td>${showSplit?'<td></td><td></td>':''}<td>–</td><td>0</td><td></td><td class="barscol"></td></tr>`;
@@ -5993,10 +6155,10 @@ function renderCore(pre){
       const f1 = x => x.toLocaleString('cs-CZ',{maximumFractionDigits:1});
       const strip = (R, lab) => { const tot = Object.values(R).reduce((a, b) => a + b, 0) || 1, maj = Math.floor(tot / 2) + 1, ord2 = Object.keys(R).filter(p => R[p]).sort((a, b) => ord(a) - ord(b));
         return `<div class="cmpstrip"><div class="cl">${lab} <span class="note">· ${tot} mandátů, většina ${maj}</span></div><div class="strip" role="img" aria-label="${ord2.map(p => p + ' ' + R[p]).join(', ')}">${ord2.map(p => `<div aria-hidden="true" title="${p}: ${R[p]}" style="width:${100 * R[p] / tot}%;background:${col(p)};color:${txtOn(col(p))}">${R[p] >= tot / 25 ? R[p] : ''}</div>`).join('')}<span class="mid"></span></div></div>`; };
-      $('cmpBody').innerHTML = strip(A, '<b>Teď</b>') + strip(B, '<b>Uloženo</b>') + `<p style="margin:8px 0 4px"><b>Teď:</b> ${describe(state, run)}</p><p style="margin:0 0 8px"><b>Uloženo:</b> ${describe(Object.assign({}, DEFAULTS, state.cmp, {year: state.year}), REF)}</p>
+      $('cmpBody').innerHTML = strip(A, '<b>Aktuální pravidla</b>') + strip(B, '<b>Uložená pravidla</b>') + `<p style="margin:8px 0 4px"><b>Teď:</b> ${describe(state, run)}</p><p style="margin:0 0 8px"><b>Uloženo:</b> ${describe(Object.assign({}, DEFAULTS, state.cmp, {year: state.year}), REF)}</p>` + seatDifferences(A, B, ps) + analysisDetails('Přesné výsledky a ukazatele', `
         <div class="tablewrap"><table><tr><th>${PLAB()}</th><th>Teď</th><th>Uloženo</th><th>Rozdíl</th></tr>` +
         ps.map(p => { const d = (A[p]||0) - (B[p]||0); return `<tr><td><span class="sw" style="background:${col(p)}"></span>${p}</td><td><b>${A[p]||0}</b></td><td>${B[p]||0}</td><td class="${d>0?'pos':d<0?'neg':''}">${d>0?'+':''}${d}</td></tr>`; }).join('') +
-        `<tr><td class="note">Gallagherův index</td><td>${f1(res.gallagher)}</td><td>${f1(REF.res.gallagher)}</td><td></td></tr><tr><td class="note">Efektivní počet stran</td><td>${res.enp.toLocaleString('cs-CZ',{maximumFractionDigits:2})}</td><td>${REF.res.enp.toLocaleString('cs-CZ',{maximumFractionDigits:2})}</td><td></td></tr></table></div>`;
+        `<tr><td class="note">Gallagherův index</td><td>${f1(res.gallagher)}</td><td>${f1(REF.res.gallagher)}</td><td></td></tr><tr><td class="note">Efektivní počet stran</td><td>${res.enp.toLocaleString('cs-CZ',{maximumFractionDigits:2})}</td><td>${REF.res.enp.toLocaleString('cs-CZ',{maximumFractionDigits:2})}</td><td></td></tr></table></div>`);
     }
     $('cmpSave').textContent = REF ? 'Uložit místo toho toto nastavení' : 'Uložit toto nastavení pro srovnání';
     $('cmpSwap').classList.toggle('hidden', !REF); $('cmpClear').classList.toggle('hidden', !REF);
@@ -6026,7 +6188,7 @@ function renderCore(pre){
         if (sm < need) continue;
         for (let i = 0; i < N; i++) if ((mask & (1 << i)) && sm - w[i] < need) { bz[i]++; ss[i] += fact[k - 1] * fact[N - k] / fact[N]; } }
       const bt = bz.reduce((a, b) => a + b, 0) || 1, f1 = x => (100 * x).toLocaleString('cs-CZ', { maximumFractionDigits: 1 }) + ' %';
-      $('postPow').innerHTML = `<table><tr><th>${PLAB()}</th><th>Mandáty</th><th>Podíl mandátů</th><th>Banzhaf</th><th>Shapley–Shubik</th></tr>` + P.map((p, i) => `<tr><td><span class="sw" style="background:${col(p)}"></span>${p}</td><td>${R[p]}</td><td>${f1(R[p] / total)}</td><td><b>${f1(bz[i] / bt)}</b></td><td><b>${f1(ss[i])}</b></td></tr>`).join('') + '</table>'; }
+      $('postPow').innerHTML = `<table><tr><th>${PLAB()}</th><th>Mandáty</th><th>Podíl mandátů</th><th>Banzhaf</th><th>Shapley–Shubik</th></tr>` + P.map((p, i) => `<tr><td><span class="sw" style="background:${col(p)}"></span>${p}</td><td>${R[p]}</td><td>${f1(R[p] / total)}${analysisBar(R[p] / total, 1)}</td><td><b>${f1(bz[i] / bt)}</b>${analysisBar(bz[i] / bt || 0, 1)}</td><td><b>${f1(ss[i])}</b></td></tr>`).join('') + '</table>'; }
   }
   // složení obvodů
   const pd = res.extra && res.extra.prDistricts;
@@ -6109,10 +6271,6 @@ const pageCards = {
   export: [$('exportCard'), document.querySelector('.method').closest('.card')],
   compare: [$('bwCard')]
 };
-const compareCoal = document.createElement('button');
-compareCoal.className='chip'; compareCoal.textContent='Vybrat koalici';
-$('bwT').closest('.svsel').after(compareCoal);
-compareCoal.onclick = () => setPage('coal');
 const pageNames = {
   compare:'Komu který systém pomáhá?', comparison:'Srovnání dvou nastavení',
   years:'Napříč volbami', votes:'Přesun hlasů mezi stranami', uncertainty:'Nejistota výsledku',
@@ -6501,38 +6659,86 @@ function lessonExperiment(cur){
   const threshold=!!step.set.thr && step.set.system==='pr';
   title.textContent=threshold ? 'Co změní hranice pro vstup stran?' : L.lvl==='Historický modul' ? 'Prozkoumej tyto volby' : 'Vyzkoušej pravidla tohoto kroku';
   panel.append(controls);
-  if(threshold){
-    const label=document.createElement('label'); label.textContent='Hranice pro jednotlivé strany ';
+  function selectField(id, caption, options, value, change){
+    const label=document.createElement('label');
+    label.textContent=caption+' ';
     const select=document.createElement('select');
-    for(const value of [...new Set([0,1,2,3,4,5,8,10,state.thr.party])].sort((a,b)=>a-b)) select.add(new Option(value+' %',value));
-    select.value=String(state.thr.party);
-    select.onchange=()=>{restoreExperimentFocus=true;state.thrMode='custom';state.thr={...state.thr,party:Number(select.value)};render();};
-    label.append(select); controls.append(label);
-  } else if(L.lvl==='Historický modul'){
-    controls.append(lessonButton('Prozkoumat obvody na mapě',()=>goTo('mapCard')));
-  } else {
-    const label=document.createElement('label');label.textContent='Způsob přepočtu ';
-    const select=document.createElement('select');
-    const systems=[...new Set([step.set.system||'actual','actual','pr','fptp',state.system])];
-    for(const sys of systems) if(!sysOff(state.year,sys)) select.add(new Option(SYSN[sys],sys));
-    select.value=state.system;select.onchange=()=>{restoreExperimentFocus=true;state.system=select.value;state.preset='';render();};
+    select.dataset.field=id;
+    for(const [key,text] of options) select.add(new Option(text,key));
+    select.value=String(value);
+    select.onchange=()=>{restoreExperimentFocus=id;change(select.value);render();};
     label.append(select);controls.append(label);
   }
-  const graph=document.createElement('div');graph.className='lesson-strips';
-  for(const [caption,seats] of [['Výchozí krok',base.seats],['Tvůj výsledek',RUN.res.R]]){
-    const row=document.createElement('div');const text=document.createElement('b');text.textContent=caption;row.append(text);row.insertAdjacentHTML('beforeend',stripHTML(seats));graph.append(row);
+  const proportional=['pr','mmm','mmp'].includes(state.system);
+  if(threshold && proportional){
+    const values=Array.from({length:31},(_,i)=>[i/2,(i/2).toLocaleString('cs-CZ')+' %']);
+    selectField('threshold','Hranice pro jednotlivé strany',values,state.thr.party,value=>{
+      state.thrMode='custom';state.thr={...state.thr,party:Number(value)};
+    });
   }
-  panel.append(graph);
-  const delta=document.createElement('p');
-  const ds=[...new Set([...Object.keys(base.seats),...Object.keys(RUN.res.R)])].map(p=>[p,(RUN.res.R[p]||0)-(base.seats[p]||0)]).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
-  if(ds.length){
-    const lead=document.createElement('strong');
-    const [party,change]=ds[0];
-    lead.textContent=party+' '+(change>0?'+':'−')+Math.abs(change)+' · největší změna';
-    graph.after(lead);
+  const systems=systemRadios.filter(r=>!r.disabled).map(r=>[r.value,SYSN[r.value]]);
+  selectField('system','Volební systém',systems,state.system,value=>{
+    systemRadios.find(r=>r.value===value).click();
+  });
+  if(proportional || (L.id==='metoda' && state.system==='actual')){
+    const methods=Array.from($('method').options,o=>[o.value,orthoOriginalText(o)]);
+    if(state.system==='actual') methods.unshift(['actual','Podle dobového zákona']);
+    selectField('method','Metoda přepočtu',methods,state.system==='actual'?'actual':state.method,value=>{
+      if(value!=='actual'){if(state.system==='actual') state.system='pr';state.method=value;state.preset='';}
+    });
   }
-  delta.textContent=ds.length?'Změna mandátů vůči výchozímu kroku: '+ds.map(([p,d])=>p+' '+(d>0?'+':'')+d).join(', ')+'.':'Rozdělení mandátů odpovídá výchozímu kroku.';
-  panel.append(delta);
+  if(isHist(state.year) && !$('kvWrap').classList.contains('hidden')){
+    selectField('allocation','Mandáty krajům',[['law','Podle zákona'],['votes','Podle platných hlasů']],state.kvotes?'votes':'law',value=>{state.kvotes=value==='votes';});
+  }
+  if(isHist(state.year) && !$('czWrap').classList.contains('hidden')){
+    selectField('territory','Území voleb',[['cz','Jen české země'],['all',orthoOriginalText($('czTxt'))]],state.cz===false?'all':'cz',value=>{if($('czOnly').checked!==(value==='all')) $('czOnly').click();});
+  }
+  if(isRR(state.year)){
+    selectField('layer','Moravské obvody na mapě',[['cz','České obvody'],['de','Německé obvody']],state.rrLayer,value=>{state.rrLayer=value;});
+  }
+  const topics=[];
+  if(step.set.au) topics.push(['Mocenské zásahy','authCard']);
+  if(state.system==='actual' && !$('lawWrap').classList.contains('hidden')){
+    const laws=Array.from($('law').options).filter(option=>!option.disabled && !option.hidden).map(option=>[option.value,orthoOriginalText(option)]);
+    selectField('law','Pravidla podle zákona',laws,state.law || '',value=>{state.law=value;state.preset='';});
+  }
+  if(proportional) topics.push(['Hranice pro strany a koalice','thrCard'],['Obvody a přepočet','prCard']);
+  if(['mmp','mmm'].includes(state.system)) topics.push(['Poměr obou částí a kompenzace','mixCard']);
+  if(['trs','av','stv'].includes(state.system)) topics.push(['Preference a další kolo','runoffCard']);
+  if(['fptp','trs','av','stv','sntv','mmm','mmp'].includes(state.system) && !isRR(state.year)) topics.push(['Velikost a hranice obvodů','distCard']);
+  topics.push(['Všechna pravidla','sysCard']);
+  const links=document.createElement('div');links.className='lesson-actions lesson-rule-links';
+  for(const [caption,id] of topics){
+    if(!$(id).classList.contains('hidden') && !$(id).hidden)
+      links.append(lessonButton(caption,()=>goTo(id)));
+  }
+  if(step.map || step.focus || isHist(state.year)) links.append(lessonButton('Prozkoumat obvody na mapě',()=>goTo('mapCard')));
+  const targets={mc:['Změnit nejistotu hlasů','mcCard'],sv:['Vybrat strany pro přesun hlasů','svCard'],pow:['Sestavit koalici','resCard']};
+  if(targets[step.act]){
+    const [caption,id]=targets[step.act];links.append(lessonButton(caption,()=>goTo(id)));
+  }
+  panel.append(links);
+  const current=RUN.res.R;
+  const parties=[...new Set([...Object.keys(base.seats),...Object.keys(current)])]
+    .filter(p=>base.seats[p] || current[p])
+    .sort((a,b)=>Math.max(current[b]||0,base.seats[b]||0)-Math.max(current[a]||0,base.seats[a]||0));
+  const table=document.createElement('table');
+  table.className='lesson-seat-table';
+  table.innerHTML='<caption>Srovnání mandátů</caption><thead><tr><th scope="col">Strana</th><th scope="col">Výchozí</th><th scope="col">Pokus</th><th scope="col">Změna</th></tr></thead>';
+  const body=table.createTBody();
+  for(const party of parties){
+    const before=base.seats[party]||0, after=current[party]||0;
+    const row=body.insertRow();
+    const label=document.createElement('th');label.scope='row';
+    const dot=document.createElement('i');dot.style.backgroundColor=col(party);
+    dot.setAttribute('aria-hidden','true');
+    label.append(dot,party);row.append(label);
+    row.insertCell().textContent=before;
+    row.insertCell().textContent=after;
+    row.insertCell().textContent=signedNumber(after-before);
+    row.classList.toggle('changed',before!==after);
+  }
+  panel.append(table);
   const actions=document.createElement('div');actions.className='lesson-actions';
   actions.append(lessonButton('Obnovit výchozí krok',()=>lesGo(L.id,s)),lessonButton('Pokračovat v laboratoři',openLessonLab));
   panel.append(actions);
@@ -6556,7 +6762,7 @@ function refreshLessonExperience(){
       if(openExperimentStep !== state.les) openExperimentStep = null;
       const experiment = lessonExperiment(cur);
       navigation.after(experiment);
-      if(restoreExperimentFocus) experiment.querySelector('select')?.focus({preventScroll:true});
+      if(restoreExperimentFocus) experiment.querySelector('[data-field="'+restoreExperimentFocus+'"]')?.focus({preventScroll:true});
     }
     restoreExperimentFocus=false;
   } else {
