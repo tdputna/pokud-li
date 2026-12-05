@@ -376,11 +376,14 @@ body:not([data-view=sim]) main{grid-template-columns:minmax(0,1fr)}
 #quick,#resCard,#statHead,#bwCard{padding:clamp(16px,2.4vw,30px)}
 #quick label,#quick h2{display:block;font-weight:650;font-size:17px;margin:0 0 8px}#quickYear{width:100%;margin-bottom:20px}
 #quickSystems{display:grid;gap:7px;margin-bottom:16px}
-#quickSystems button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);padding:12px;border-radius:9px}
+#quickSystems button{display:flex;align-items:flex-start;gap:10px;text-align:left;border:1px solid var(--line);padding:12px;border-radius:9px}
 #quickSystems button:before{content:'';border:1.5px solid var(--muted);height:12px;width:12px;border-radius:100%;flex:none}
 #quickSystems [aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
 #quickSystems [aria-pressed=true]:before{background:var(--accent);box-shadow:inset 0 0 0 2px var(--card);border-color:var(--accent)}
 #quickSystems button:disabled{opacity:.45}
+#quickSystems button:before{margin-top:3px}
+#quickSystems strong,#quickSystems small{display:block}
+#quickSystems small{margin-top:3px;font-size:13px;line-height:1.35;color:var(--muted)}
 #impact{font:500 clamp(20px,2.5vw,30px)/1.22 Georgia,serif;margin:12px 0}
 #settingsSummary{margin-top:12px}summary{cursor:pointer}#resCard #mzShow{float:right}
 #ruleDialog{width:min(660px,96vw);max-height:88dvh;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:0 14px 14px}
@@ -398,7 +401,7 @@ body{padding-bottom:0}
 #sections{padding:3px;gap:0;justify-content:space-around}#sections button{font-size:13px;padding:9px 5px}#sections [data-page=compare]{margin-left:0}
 main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
 #quick{padding:12px}#quick label{display:inline}#quickYear{width:auto;margin:0 0 8px 10px}
-#quickSystems{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:8px}#quickSystems button{display:block;font-size:13px;padding:8px}#quickSystems button:before{display:block;margin-bottom:5px}
+#quickSystems{gap:5px;margin-bottom:8px}#quickSystems button{padding:9px}
 }
 }
 @media print{#sections,#quick,#statHead,#ruleDialog,.project>summary{display:none!important}}
@@ -416,6 +419,101 @@ body[data-view=sim] #landCard,body[data-view=sim] #allocMore{display:none}
 body[data-view=coal] #postMore>summary{display:none}
 body[data-view=coal] #postMore{border:0}
 @media screen and (max-width:760px){#sections{flex-wrap:wrap}#featured{margin-top:10px;padding-top:10px}#featured h2{font-size:15px}}
+@media screen{
+#sections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:5px}
+#sections button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:11px;font-size:15px;line-height:1.15}
+#sections button:hover:not([aria-current]){background:var(--soft)}
+#sections svg{height:20px;width:20px;flex:none}
+#statHead{border:0;background:transparent;padding:4px 0 0}
+#statHead h2{font-size:clamp(28px,4vw,44px);line-height:1.08}
+#statHead p{color:var(--muted)}
+#analysisHub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:12px}
+.analysisChoice{font:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;justify-items:start;gap:9px;color:var(--ink);cursor:pointer}
+.analysisChoice:hover,.analysisChoice:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
+.analysisChoice svg{color:var(--accent);width:74px;height:40px;margin-bottom:8px}
+.analysisChoice strong{font:600 23px/1.1 Georgia,serif}.analysisChoice span{color:var(--muted)}
+.textAction{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;padding:7px 0}
+.resultActions{display:flex;gap:18px;flex-wrap:wrap}
+main+.textAction{display:block;margin:10px auto}
+body[data-view=parties] .resultActions button:first-child,body[data-view=coal] #resCard :is(#impact,#settingsSummary,#mzShow),body[data-view=compare] #bwCard>h2,body[data-view=compare] #compareYear{display:none}
+body[data-view=coal] #resCard{order:-1}
+body[data-view=coal] .results{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+body[data-view=coal] #resTitle{font-size:17px}
+.mapVisual{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(200px,1fr);gap:14px;align-items:start}
+.mapDrawing{min-width:0}#mapInfo{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+body[data-view=map] #mapCard>h2{display:none}
+@media(max-width:760px){
+#sections{position:sticky;top:0;z-index:12;gap:0;padding:3px;border-radius:0;border-inline:0}
+#sections button{flex-direction:column;gap:3px;padding:5px 1px;font-size:12px;min-height:48px}
+body[data-view=coal] .results,.mapVisual{grid-template-columns:minmax(0,1fr)}
+.analysisChoice{grid-template-columns:56px 1fr;padding:14px;align-items:center;gap:4px 12px}.analysisChoice svg{grid-row:span 2;width:52px;margin:0}.analysisChoice strong{font-size:19px}
+}
+}
+
+@media screen{#statHead{box-shadow:none}#editRules{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700;width:100%;min-height:44px}#editRules:hover{filter:brightness(.91)}body[data-view=coal] #postMore{margin:0;padding:0}}
+#quickSystems button::before{width:26px;height:26px;align-self:center;border:0;border-radius:4px;box-shadow:none;background-color:transparent}
+#quickSystems [data-system=actual]::before{background:repeating-linear-gradient(0deg,transparent 0 5px,var(--accent) 5px 7px) center/18px 16px no-repeat;border:1px solid var(--muted)}
+#quickSystems [data-system=pr]::before{background:linear-gradient(to right,var(--accent) 0 48%,transparent 48% 54%,var(--accent) 54% 76%,transparent 76% 82%,var(--accent) 82%) center/100% 14px no-repeat}
+#quickSystems [data-system=fptp]::before{background:radial-gradient(circle,var(--accent) 0 31%,transparent 34%);border:1.5px solid var(--accent);border-radius:50%}
+.party-choice{background:none;border:0;color:inherit;font:inherit;text-align:start;padding:4px 0;cursor:pointer}
+#tbl tr:has(.party-choice){cursor:pointer}#tbl tr.coal-selected td,#tbl tr:has(.party-choice[aria-pressed=true]) td{background:var(--accent-soft)}
+.map-sheet summary{cursor:pointer;font-weight:650;line-height:1.4}.map-sheet[open] summary{margin-bottom:10px}
+svg.map path.sel{stroke-width:2.5px;vector-effect:non-scaling-stroke}svg.map path.selh{stroke-width:4.5px;vector-effect:non-scaling-stroke}
+@media(max-width:700px){.party-choice{min-height:44px}body[data-view=map] #mapInfo:has(.map-sheet){position:sticky;bottom:0;z-index:3;max-height:42vh;overflow:auto;background:var(--card);box-shadow:0 -4px 18px #0002}.map-sheet summary{padding:7px 0}}
+#marcela .mtop{opacity:1}
+#marcela .marcela-sign{display:flex;align-items:baseline;gap:.8em;flex:none;color:var(--mzacc)}
+#marcela .marcela-sign b{font:italic 700 clamp(28px,3vw,48px)/1.08 Georgia,serif;letter-spacing:-.065em}
+#marcela .marcela-sign b::first-letter{font-size:1.13em}
+#marcela .marcela-sign small{font-size:10px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;border-left:1px solid currentColor;padding-left:1em}
+@media(max-height:500px){#marcela .marcela-sign b{font-size:25px}}
+#resCard #mzShow{float:none;display:inline-flex;align-items:center;gap:12px;padding:8px 12px 8px 16px;margin:12px 0 6px;min-height:48px;color:#fff7e2;background:#192a43;border:1px solid #6f7a8a;border-radius:10px;cursor:pointer}
+#resCard #mzShow strong{font:italic 700 28px/1 Georgia,serif;letter-spacing:-.06em;color:#f5cd79}
+#resCard #mzShow span{font:600 14px/1.2 system-ui,sans-serif}
+#resCard #mzShow i{font:normal 13px/28px system-ui;width:28px;border-radius:50%;background:#f5cd79;color:#192a43;text-align:center}
+#resCard #mzShow:hover{background:#263e5f}#resCard #mzShow:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:700px){#resCard #mzShow{width:100%}#resCard #mzShow i{margin-left:auto}}
+
+#quick .mobile-lab-jump,#resCard .mobile-lab-jump,.mobile-map-view{display:none}
+#resTitle,#quick h2,.lesson-experiment h3{scroll-margin-block-start:72px}
+#seatsPre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#seatsPre button{min-height:44px;padding-inline:0;font-variant-numeric:tabular-nums}
+.rule-help,.map-layers{margin-block:8px;color:var(--ink)}
+.rule-help summary,.map-layers summary{padding-block:8px}
+#legend button{font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  body[data-view=sim] #quick .mobile-lab-jump,body[data-view=sim] #resCard .mobile-lab-jump{display:block;min-height:44px}
+  #mapCard .mobile-map-view{display:flex;align-items:center;gap:8px;width:100%}
+  #mobileMapMode{min-height:44px;min-width:0;flex:1}
+  #mapMode{display:none}
+  #legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #legend .lg{display:flex;align-items:center;min-height:44px;text-align:start;overflow-wrap:anywhere;white-space:normal}
+  #legend button b{margin-inline-start:auto}
+  #marcela .mnav button{min-height:44px;min-width:44px}
+}
+.rule-help:has(p:empty){display:none}
+.lesson-experiment-jump{margin-block:8px;min-height:44px}
+</style><style>#quickYear:has(+ #yearFacts:not([hidden])){margin-bottom:4px}
+#yearFacts{font-size:.84rem;line-height:1.45;color:var(--muted);border-inline-start:3px solid var(--accent);padding-inline-start:9px;margin:6px 0 16px}
+#quick #editRules{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);display:block;width:100%;border-radius:10px;font-weight:700;min-height:44px}
+#editRules:focus-visible,#ruleDialog select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#ruleDialog .system-picker{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+#allSystems{width:100%;min-height:44px;font-weight:600;color:var(--ink)}
+#ruleDialog #sysCard{border-color:var(--accent)}
+#ruleDialog .tabs{position:static}
+</style><style>.lesson-topics,.lesson-actions,.lesson-return{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+.lesson-topics{margin:1rem 0}.lesson-return:not(:empty){margin-bottom:1rem}
+#lesCard.reading{padding:clamp(16px,4vw,48px)}
+#lesCard.reading>.lestext,#lesCard.reading>.lesq,#lesCard.reading>.lesne{max-width:72ch;margin-inline:auto}
+#lesCard .lestext{font:1.13rem/1.65 Georgia,serif}
+#lesCard .leshead h2{font:600 clamp(1.7rem,3vw,2.4rem)/1.15 Georgia,serif}
+.lesson-experiment{margin:1.25rem 0;padding:clamp(14px,2.4vw,26px);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--soft)}
+.lesson-experiment h3{margin:0 0 12px;font-size:1.18rem}.lesson-experiment select{margin:.25rem}
+.lesson-strips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:1rem}
+.lesson-strips b{font-size:.88rem}.lesson-strips .strip{display:flex;height:1.25rem;overflow:hidden;border-radius:4px}
+.lesson-experiment .lesson-actions button:last-child{background:var(--accent);color:var(--on-accent)}
+#lesCard .lesmod{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+@media(max-width:640px){.lesson-strips{grid-template-columns:1fr}.lesson-topics .chip{flex:1 1 43%}#lesCard.reading{padding:14px}}
+.lesson-strips{grid-template-columns:1fr;gap:12px}.lesson-strips>div{display:grid;grid-template-columns:minmax(7em,auto) 1fr;align-items:center;gap:12px}.lesson-strips .strip{height:20px}.lesson-experiment>p{font-variant-numeric:tabular-nums}
 </style></head>
 <body>
 <script>try{var t=localStorage.getItem('sim-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
@@ -435,12 +533,16 @@ body[data-view=coal] #postMore{border:0}
   </div>
 </header>
 <nav id="sections" aria-label="Hlavní navigace">
-<button data-page="sim">Laboratoř</button><button data-page="map">Mapa</button><button data-page="coal">Koalice</button><button data-page="parties">Strany a mandáty</button><button data-page="comparison">Srovnání</button><button data-page="years">Napříč volbami</button><button data-page="votes">Hlasy a mandáty</button><button data-page="uncertainty">Nejistota výsledku</button><button data-page="export">Export a metodika</button><button data-page="compare">Porovnat systémy</button><button data-page="lessons">Lekce</button></nav>
+<button data-page="sim">Laboratoř</button><button data-page="map">Mapa</button><button data-page="coal">Koalice</button><button data-page="analysis">Analýzy</button><button data-page="lessons">Lekce</button></nav>
 <main>
 <section id="quick" class="card">
-<label for="quickYear">Volby</label><select id="quickYear"></select>
+<label for="quickYear">Volby</label><select id="quickYear"></select><p class="year-facts" id="yearFacts" hidden></p>
 <h2>Jak rozdělit mandáty?</h2>
-<div id="quickSystems"><button data-system="actual">Podle skutečných pravidel</button><button data-system="pr">Podle podílu hlasů</button><button data-system="fptp">V každém obvodu vyhrává první</button></div>
+<div id="quickSystems">
+<button data-system="actual"><span><strong>Skutečná pravidla voleb</strong><small>Volební systém platný ve vybraném roce.</small></span></button>
+<button data-system="pr"><span><strong>Poměrný volební systém</strong><small>Mandáty se rozdělují podle podílu hlasů, zvolené metody a hranice pro vstup stran.</small></span></button>
+<button data-system="fptp"><span><strong>Jednokolový většinový systém</strong><small>V každém jednomandátovém obvodu získá křeslo ten, kdo má nejvíc hlasů. Nadpoloviční většina není potřeba.</small></span></button>
+</div>
 <button class="chip" id="editRules">Další systémy a pravidla</button>
 <section id="featured"><h2>Pravidla podle země</h2><div id="featuredCountries"></div><h2>Vzorové scénáře</h2><div id="featuredScenarios"></div><button class="chip" id="allExamples">Všechny země a scénáře</button></section></section>
 <section class="card" id="statHead"><h2 id="pageTitle"></h2><p id="statContext"></p></section>
@@ -452,8 +554,9 @@ body[data-view=coal] #postMore{border:0}
         <h2 id="resTitle" style="margin:0">Výsledek</h2>
         <span class="note" id="resSub"></span>
       </div>
+      <button type="button" id="mzShow" aria-haspopup="dialog"><strong>Marcela</strong><span>Spustit prezentaci</span><i aria-hidden="true">▶</i></button>
       <div class="sumline" id="resSum" aria-label="Co se právě počítá; klepnutím přejdeš k nastavení"></div>
-      <button class="chip" id="mzShow" style="margin:6px 0 0" title="Prezentace výsledku na celou obrazovku">▶ Marcela</button>
+      
       <p id="impact"></p><div class="hemi-wrap">
         <svg class="hemi" id="hemi" viewBox="0 0 600 320" role="img" aria-label="Rozložení mandátů ve sněmovně"></svg>
         
@@ -576,7 +679,7 @@ body[data-view=coal] #postMore{border:0}
           <li><b>Skládání obvodů:</b> počet obvodů se mezi kraje rozdělí podle počtu obyvatel. Každý kraj se pak opakovaně dělí na dvě souvislé části podél své delší osy, dokud nevznikne potřebný počet obvodů, a nakonec se hraniční jednotky přesouvají mezi sousedními obvody, dokud se počty obyvatel přibližují průměru. Obvody jsou vždy souvislé podle skutečných hranic z RÚIAN. Obce a městské části zůstávají celé, kdykoli to jde: menší celek z bloků okrsků se nejdřív přesouvá jako celek a rozdělení obce se „platí“ horší vyrovnaností. Obec větší než obvod (například Praha 4 nebo Olomouc) se dělí po hranicích bloků okrsků. Jen když by se obvod v kraji jinak odchýlil od průměru o víc než 10 %, smí se rozdělit i obec od 60 % velikosti obvodu. Obec bez bloků nebo okres, který je větší než obvod (jen ve volbách 1990–1998), se dělí na pomyslné díly se stejným rozložením hlasů. Při 200 obvodech se tak největší obvod liší od nejmenšího zhruba o 14 % a rozdělených je 31 obcí a městských částí, z toho 21 větších než obvod. Je-li obvodů méně než mandátů, dostane každý obvod mandáty podle počtu obyvatel.</li>
           <li><b>Názvy obvodů:</b> obvod nese název oblasti (národopisné, historické nebo krajinné, například Chodsko, Podluží, Valašsko nebo Podbrdsko), když v jádru této oblasti žije aspoň 60 % jeho obyvatel. Oblasti jsou vymezené správními obvody ORP; ORP, jejichž zařazení je sporné, se do podílu nepočítají. Obvod, ve kterém víc než polovina obyvatel žije v jednom městě, a obvod s částí rozděleného města nesou jméno města. Ostatní obvody se jmenují podle největší obce nebo městské části. Když je ve stejné oblasti víc obvodů, rozliší se největší obcí, například „Horácko – Třebíč“. Malá národopisná oblast, která sama žádný obvod nepojmenuje (například Horňácko nebo Moravské Kopanice), se připojí na konec názvu obvodu, ve kterém žije aspoň polovina jejích obyvatel: „Uherský Brod a Moravské Kopanice“.</li>
           <li><b>Většinová volba:</b> všechny mandáty obvodu získá strana s nejvíce hlasy. <b>Poměrná volba ve vlastních obvodech:</b> mandáty obvodu se rozdělí zvolenou metodou mezi strany nad klauzulí, a to podle volby buď celostátní, nebo v každém obvodu zvlášť. Hlasy ze zahraničí nejsou v obvodech započteny.</li>
-          <li><b>Dvoukolový systém</b> je odhad: data neříkají, koho by voliči vyřazených stran volili ve druhém kole (jak to Pokud-li odhaduje, popisují body o druhém kole níže). Ve druhém kole se volí kandidáti, proto výsledky mluví o kandidátech stran. Když obvod volí víc mandátů, získá je všechny vítěz.</li>
+          <li><b>Dvoukolový systém</b> v původních obvodech let 1907 a 1911 přebírá doložené výsledky, pokud se hlasy v obvodu nezměnily. Jinde používá odhad: data neříkají, koho by voliči vyřazených stran volili ve druhém kole (jak to Pokud-li odhaduje, popisují body o druhém kole níže). Ve druhém kole se volí kandidáti, proto výsledky mluví o kandidátech stran. Když obvod volí víc mandátů, získá je všechny vítěz.</li>
           <li><b>Gerrymandering</b> začne u vyrovnaných obvodů a přesouvá hraniční jednotky mezi sousedními obvody téhož kraje. Obvody přitom zůstávají souvislé a jejich velikost se smí odchýlit nejvýš o 30 %. Cílem je, aby zvolená strana vyhrála co nejvíc obvodů, a to i těsně, zatímco soupeři vyhrávají své obvody velkým rozdílem.</li>
           <li><b>Kraje od roku 2021:</b> mandáty z druhého, celostátního skrutinia se přidělí krajům, ve kterých měla strana největší zbytky hlasů, stejně jako podle zákona. Proto kraje v mapě ukazují konečný počet poslanců. U voleb 1990–1998 o přidělení rozhodovaly strany, proto kraje ukazují jen mandáty z prvního skrutinia.</li>
           <li><b>Druhé kolo – odhad z dat (výchozí):</b> účast voličů jednotlivých stran pochází ze senátních voleb, směr přesunů ze spojení obou zdrojů. Výchozí odhad (apriorní směr) je vážený průměr odhadu z průzkumů a senátního průměru podle bloků; průměruje se v logitech. Průzkum má váhu 0,5 od roku 2013 a 0,25 dříve. Výchozí odhad pak Pokud-li zpřesní přímým senátním odhadem pro danou dvojici stran. Čím víc hlasů za senátním odhadem stojí, tím víc váží; při 20 000 hlasech mají oba odhady stejnou váhu. Na senátních druhých kolech od roku 2014 vyšla průměrná chyba 5,38 bodu. To je stejně jako u čistě senátního odhadu (5,39) a lépe než u průzkumů (5,52). Spojení obou odhadů pomáhá hlavně u stran, které v Senátu kandidovaly málo nebo vůbec. Pro volby 1990 a 1992 odhad z dat není, protože senátní volby se konají až od roku 1996. U těchto voleb platí jen vlastní nastavení.</li>
@@ -636,7 +739,7 @@ body[data-view=coal] #postMore{border:0}
     </div>
     <div class="card" id="sysCard">
       <h2>Volební systém</h2>
-      <div class="systems" id="systems">
+      <label class="system-picker" for="allSystems">Zvolený volební systém<select id="allSystems"></select></label><div class="systems" id="systems" hidden>
         <label class="sys"><input type="radio" name="sys" value="actual"><div><b>Skutečná pravidla</b><span>Jak se mandáty skutečně rozdělily</span></div></label>
         <label class="sys"><input type="radio" name="sys" value="pr"><div><b>Poměrný</b><span>Volba metody, obvodů, klauzule a bonusu</span></div></label>
         <label class="sys"><input type="radio" name="sys" value="fptp"><div><b>Většinový</b><span>V každém obvodu vyhrává strana s nejvíce hlasy</span></div></label>
@@ -647,8 +750,8 @@ body[data-view=coal] #postMore{border:0}
         <label class="sys"><input type="radio" name="sys" value="sntv"><div><b>Nepřenosný hlas</b><span>Vícemandátové obvody, volič má jeden hlas nebo méně hlasů, než je mandátů (jako Japonsko do 1994)</span></div></label>
         <label class="sys"><input type="radio" name="sys" value="mmp"><div><b>Smíšený kompenzační</b><span>Poměrný výsledek, obvodní mandáty se započtou (jako Německo do 2023)</span></div></label>
       </div>
-      <p class="explain" id="explain" style="margin:12px 0 0"></p>
-      <div id="lawWrap" class="hidden" style="margin-top:10px"><label class="row">Pravidla podle zákona<select id="law"><option value="">platného v roce voleb</option><option value="1995">z roku 1995 (volby 1996 a 1998)</option><option value="2002">č. 37/2002 Sb. (volby 2002–2017)</option><option value="2021">č. 189/2021 Sb. (volby 2021 a 2025)</option><option value="1920">č. 123/1920 Sb. (volby 1920)</option><option value="1925">ve znění z roku 1925 (volby 1925 a 1929)</option><option value="1935">ve znění z roku 1935 (volby 1935)</option></select></label><p class="note" id="lawNote" style="margin:4px 0 0"></p></div>
+      <details class="rule-help"><summary>Jak systém funguje</summary><p class="explain" id="explain"></p></details>
+      <div id="lawWrap" class="hidden" style="margin-top:10px"><label class="row">Pravidla podle zákona<select id="law"><option value="">platného v roce voleb</option><option value="1995">z roku 1995 (volby 1996 a 1998)</option><option value="2002">č. 37/2002 Sb. (volby 2002–2017)</option><option value="2021">č. 189/2021 Sb. (volby 2021 a 2025)</option><option value="1920">č. 123/1920 Sb. (volby 1920)</option><option value="1925">ve znění z roku 1925 (volby 1925 a 1929)</option><option value="1935">ve znění z roku 1935 (volby 1935)</option></select></label><details class="rule-help"><summary>Jak se použije zvolený zákon</summary><p class="note" id="lawNote"></p></details></div>
     </div>
     <p class="note hidden" id="advNote" style="margin:0"></p>
     <div class="seg tabs" id="tabs" role="tablist" aria-label="Další nastavení"><button role="tab" data-t="rules">Pravidla</button><button role="tab" data-t="dist">Obvody</button><button role="tab" data-t="votes">Hlasy a preference</button></div>
@@ -697,7 +800,8 @@ body[data-view=coal] #postMore{border:0}
         <div id="thrCustom" class="sub">
           <div><div class="rangehead"><span>Strany</span><output id="o_party"></output></div><input type="range" id="t_party" aria-label="Klauzule pro strany" min="0" max="15" step="0.5"></div>
           <div><div class="rangehead"><span>Koalice dvou stran</span><output id="o_c2"></output></div><input type="range" id="t_c2" aria-label="Klauzule pro koalice dvou stran" min="0" max="20" step="0.5"></div>
-          <div><div class="rangehead"><span>Koalice tří a více stran</span><output id="o_c3"></output></div><input type="range" id="t_c3" aria-label="Klauzule pro koalice tří a více stran" min="0" max="25" step="0.5"></div>
+          <div><div class="rangehead"><span>Koalice tří stran</span><output id="o_c3"></output></div><input type="range" id="t_c3" aria-label="Klauzule pro koalice tří stran" min="0" max="25" step="0.5"></div>
+          <div><div class="rangehead"><span>Koalice čtyř a více stran</span><output id="o_c4"></output></div><input type="range" id="t_c4" aria-label="Klauzule pro koalice čtyř a více stran" min="0" max="25" step="0.5"></div>
         </div>
         <p class="note" id="thrNote" style="margin:0"></p>
       </div>
@@ -883,7 +987,7 @@ body[data-view=coal] #postMore{border:0}
     const d = DIV[kind], ps = Object.keys(votes), r = {};
     ps.forEach(p => r[p] = 0);
     const q = [];
-    ps.forEach(p => { for (let k = 0; k < n; k++) q.push([votes[p] / d(k), p]); });
+    ps.filter(p => votes[p] > 0).forEach(p => { for (let k = 0; k < n; k++) q.push([votes[p] / d(k), p]); });
     q.sort((a, b) => b[0] - a[0]);
     q.slice(0, n).forEach(([, p]) => r[p]++);
     return r;
@@ -895,7 +999,9 @@ body[data-view=coal] #postMore{border:0}
 
   // Počet mandátů pro kraje: republikové mandátové číslo a největší zbytky.
   function krajSeats(valid, n) {
-    const T = sum(valid), rmc = Math.floor(T / n);
+    const T = sum(valid);
+    if (!n || !T) return valid.map(() => 0);
+    const rmc = Math.max(1, Math.round(T / n));
     const s = valid.map(v => Math.floor(v / rmc));
     let rem = n - sum(s);
     valid.map((v, i) => [v % rmc, i]).sort((a, b) => b[0] - a[0]).slice(0, rem).forEach(([, i]) => s[i]++);
@@ -1086,23 +1192,26 @@ body[data-view=coal] #postMore{border:0}
     Q.forEach(p => left[p] = 0);
     ks.forEach((n, i) => {
       const vv = {}; Q.forEach(p => vv[p] = Y.p[p][i]);
-      const qt = sum(Q.map(p => vv[p])) / (n + qd), kk = {};
+      const quotient = sum(Q.map(p => vv[p])) / (n + qd);
+      const qt = Math.max(1, year >= 2021 ? Math.round(quotient) : quotient), kk = {};
       Q.forEach(p => kk[p] = Math.floor(vv[p] / qt));
       while (sum(Q.map(p => kk[p])) > n) {
-        const p = Q.filter(x => kk[x] > 0).sort((a, b) => (vv[a] - kk[a] * qt) - (vv[b] - kk[b] * qt))[0];
+        const p = Q.filter(x => kk[x] > 0).sort((a, b) => (vv[a] - kk[a] * qt) - (vv[b] - kk[b] * qt) || vv[a] - vv[b])[0];
         kk[p]--;
       }
       const rk = {}; Q.forEach(p => { R[p] += kk[p]; used += kk[p]; left[p] += vv[p] - kk[p] * qt; rk[p] = vv[p] - kk[p] * qt; }); remK.push(rk);
       LAST_KR.push({ i, seats: sum(Q.map(p => kk[p])), alloc: Object.assign({}, kk), first: true });
     });
     const rest = S - used;
-    const qt = sum(Q.map(p => left[p])) / (year >= 2021 ? rest : rest + 1), add = {};
-    Q.forEach(p => add[p] = Math.floor(left[p] / qt));
+    const quotient = sum(Q.map(p => left[p])) / (rest + 1);
+    const qt = Math.max(1, year >= 2021 ? Math.round(quotient) : quotient), add = {};
+    const nationalVotes = national(Y).v;
+    Q.forEach(p => add[p] = rest > 0 ? Math.floor(left[p] / qt) : 0);
     while (sum(Q.map(p => add[p])) > rest) {
-      const p = Q.filter(x => add[x] > 0).sort((a, b) => (left[a] - add[a] * qt) - (left[b] - add[b] * qt))[0];
+      const p = Q.filter(x => add[x] > 0).sort((a, b) => (left[a] - add[a] * qt) - (left[b] - add[b] * qt) || nationalVotes[a] - nationalVotes[b])[0];
       add[p]--;
     }
-    Q.slice().sort((a, b) => (left[b] - add[b] * qt) - (left[a] - add[a] * qt)).slice(0, rest - sum(Q.map(p => add[p]))).forEach(p => add[p]++);
+    Q.slice().sort((a, b) => (left[b] - add[b] * qt) - (left[a] - add[a] * qt) || left[b] - left[a] || nationalVotes[b] - nationalVotes[a]).slice(0, rest - sum(Q.map(p => add[p]))).forEach(p => add[p]++);
     LAST_ST = { first: Object.assign({}, R), second: Object.assign({}, add), q1: qd, q2: qt, rest, Q };
     Q.forEach(p => R[p] += add[p]);
     // od roku 2021 se mandáty z II. skrutinia přidělí krajům s největšími zbytky hlasů dané strany
@@ -1129,7 +1238,7 @@ body[data-view=coal] #postMore{border:0}
   }
   function proportional(Y, Q, n, method, area, year, ndPR) {
     const R = {}; Q.forEach(p => R[p] = 0);
-    if (!Q.length || n <= 0) return R;
+    if (n <= 0 || (!Q.length && !CUR_REG && area === 'nat')) return R;
     if (area === 'custom' || area === 'zeme') {
       LAST_PR = [];
       const ds = area === 'zeme' ? landDistricts(Y) : buildDistricts(Y, year, Math.min(ndPR || 14, n));
@@ -1787,10 +1896,26 @@ body[data-view=coal] #postMore{border:0}
       if (!valid) { res.push({ m: d.m, f: d.f, n: dName(Y, d), names: d.m.map(j => Y.units[j].n), k: d.k, w: null, seats: 0, valid: 0, pop: d.pop, top: [], v, r2: null, empty: true }); return; }
       let w = Object.keys(v).reduce((a, b) => (v[a] >= v[b] ? a : b)), r2 = null, av = null;
       const U0 = d.m.length === 1 ? Y.units[d.m[0]] : null;
-      if (opt.real && U0) {
+      const original = U0 && U0.originalVotes;
+      const unchanged = !original || Object.keys({...original, ...v}).every(p => (original[p] || 0) === (v[p] || 0));
+      let firstCandidate = null;
+      if (Y.rr && unchanged && !opt.trs && !opt.av && U0?.c1?.length) {
+        const ranked = U0.c1.slice().sort((a,b) => b[2] - a[2]);
+        const missing = valid - ranked.reduce((sum,c) => sum + c[2], 0);
+        if (missing >= 0 && ranked[0][2] > Math.max(missing, ranked[1]?.[2] || 0)) {
+          firstCandidate = ranked[0];
+          w = firstCandidate[1];
+        }
+      }
+      if (opt.real && U0 && unchanged) {
         // skutečné volby do Říšské rady: vítěz a skutečné 2. kolo podle dat
         w = U0.aw;
-        if (U0.r2) { const ks = Object.keys(U0.r2).sort((a, b) => (v[b] || 0) - (v[a] || 0)); r2 = { X: ks[0], Y: ks[1] || ks[0], a: U0.r2[ks[0]], b: ks[1] ? U0.r2[ks[1]] : 0, tr: {}, real: true }; }
+        if (U0.r2) { const ks = Object.keys(U0.r2).sort((a, b) => (v[b] || 0) - (v[a] || 0)); r2 = { X: ks[0], Y: ks[1] || ks[0], a: U0.r2[ks[0]], b: ks[1] ? U0.r2[ks[1]] : 0, tr: {}, real: true };
+          if (ks.length === 1 && U0.c2?.length === 2) {
+            const finalists = U0.c2.slice().sort((a,b) => b[2] - a[2]);
+            r2.a = finalists[0][2]; r2.b = finalists[1][2];
+          }
+        }
       }
       else if (opt.av) { av = avCount(opt, v, valid); w = av.w; }
       else
@@ -1869,7 +1994,7 @@ body[data-view=coal] #postMore{border:0}
       { const ord = Object.keys(v).sort((a, b) => v[b] - v[a]), sec = ord.find(p => p !== w);
         Object.keys(v).forEach(p => { const x = p === w ? Math.max(0, v[w] - (sec ? v[sec] : 0) - 1) : v[p]; wd[p] = x; wasted[p] = (wasted[p] || 0) + x; }); }
       const top = Object.keys(v).sort((a, b) => v[b] - v[a]).slice(0, 2).map(p => [p, 100 * v[p] / valid]);
-      res.push({ m: d.m, f: d.f, n: dName(Y, d), names: d.m.map(j => Y.units[j].n), k: d.k, w, seats: s[i], valid, pop: d.pop, top, v, r2, av, wd });
+      res.push({ m: d.m, f: d.f, n: dName(Y, d), names: d.m.map(j => Y.units[j].n), k: d.k, w, seats: s[i], valid, pop: d.pop, top, v, r2, av, wd, firstCandidate });
     });
     return { R, won, units: res, nDistricts: ds.length, wasted };
   }
@@ -1963,9 +2088,10 @@ body[data-view=coal] #postMore{border:0}
       CUR_DT = { thr, COAL }; Q = Object.keys(Y.p);
     }
     let R, extra = {}; LAST_KS = null; LAST_ST = null;
-    const S = cfg.seats || (Y.kseats ? sum(Y.kseats) : SEATS), fo = { gerry: cfg.gerry || null, trs: cfg.system === 'trs' || ((cfg.system === 'mmm' || cfg.system === 'mmp') && !!cfg.mixTrs), runoff: cfg.runoff, turnout: cfg.turnout, aff: cfg.aff || null, roBase: cfg.roBase || 0, mob: cfg.mob || null, sen: cfg.sen || null, bloc: cfg.bloc || null, partial: !!cfg.avPart, senate: cfg.dmode === 'senate' && !cfg.gerry, zeme: !!cfg.zemeDist && cfg.dmode !== 'senate' };
+    const S = cfg.seats || (Y.kseats ? sum(Y.kseats) : SEATS), fo = { real: Y.rr && (cfg.system === 'trs' || (['mmm', 'mmp'].includes(cfg.system) && cfg.mixTrs)), gerry: cfg.gerry || null, trs: cfg.system === 'trs' || ((cfg.system === 'mmm' || cfg.system === 'mmp') && !!cfg.mixTrs), runoff: cfg.runoff, turnout: cfg.turnout, aff: cfg.aff || null, roBase: cfg.roBase || 0, mob: cfg.mob || null, sen: cfg.sen || null, bloc: cfg.bloc || null, partial: !!cfg.avPart, senate: cfg.dmode === 'senate' && !cfg.gerry, zeme: !!cfg.zemeDist && cfg.dmode !== 'senate' };
+    if (fo.real && !Y.rrModel) extra.recordedRunoff = true;
     const FS = Math.min(cfg.fptpSeats, S - 1);
-    if (cfg.system === 'actual' && Y.rr) { const f = fptp(Y, year, Y.units.length, Y.units.length, Object.assign({}, fo, { trs: true, real: true })); R = f.R; extra.units = f; }
+    if (cfg.system === 'actual' && Y.rr) { const f = fptp(Y, year, S, Y.units.length, Object.assign({}, fo, { trs: true, real: true })); R = f.R; extra.units = f; extra.rrModel = !!Y.rrModel; }
     else if (cfg.system === 'actual') {
       // prvorepublikový zákon na dnešní hlasy: hlasy se sečtou do tehdejších volebních krajů se zákonnými počty poslanců
       const frk = LY < 1990 && !Y.hist && DATA.FRK && DATA.FRK[LY >= 1935 ? 1935 : LY >= 1925 ? 1925 : 1920];
@@ -1980,7 +2106,7 @@ body[data-view=coal] #postMore{border:0}
     else if (cfg.system === 'pr' && cfg.area !== 'nat' && cfg.comp > 0 && (!cfg.bonus || cfg.bonus === 'none')) { const c = compensated(Y, Q, S, Math.min(cfg.comp, S - 14), cfg.method, cfg.compMethod || 'sl', year, cfg.area, cfg.ndPR); R = c.R; extra.comp2 = c.comp; }
     else if (cfg.system === 'pr') { const b = addBonus(Y, year, Q, cfg, COAL); R = b.R; extra.bonus = b.info; }
     else if (cfg.system === 'sntv') { const f = sntv(Y, year, S, cfg.nd, fo, cfg.lv || 1); R = f.R; extra.units = f; }
-    else if (cfg.system === 'fptp' || cfg.system === 'trs') { const f = fptp(Y, year, S, cfg.nd, fo); R = f.R; extra.units = f; }
+    else if (cfg.system === 'fptp' || cfg.system === 'trs') { const f = fptp(Y, year, S, cfg.nd, fo); R = f.R; extra.units = f; extra.recordedRunoff = fo.real && !Y.rrModel; }
     else if (cfg.system === 'av') { const f = fptp(Y, year, S, cfg.nd, Object.assign({}, fo, { trs: false, av: true })); R = f.R; extra.units = f; }
     else if (cfg.system === 'stv') { const f = stv(Y, year, S, cfg.nd, fo); R = f.R; extra.units = f; }
     else if (cfg.system === 'mmm') {
@@ -2064,11 +2190,11 @@ body[data-view=coal] #postMore{border:0}
   function metrics(Y, R) {
     const total = sum(Object.values(R));
     const { v, T } = national(Y);
-    const ps = Object.keys(v);
+    const ps = [...new Set([...Object.keys(v), ...Object.keys(R)])];
     let g = 0;
-    ps.forEach(p => { const d = 100 * v[p] / T - (total ? 100 * (R[p] || 0) / total : 0); g += d * d; });
-    const listed = sum(ps.map(p => v[p]));
-    g += Math.pow(100 * (T - listed) / T, 2); // ostatní strany: hlasy bez mandátů
+    ps.forEach(p => { const d = (T ? 100 * (v[p] || 0) / T : 0) - (total ? 100 * (R[p] || 0) / total : 0); g += d * d; });
+    const listed = sum(Object.values(v));
+    g += T ? Math.pow(100 * (T - listed) / T, 2) : 0; // ostatní strany: hlasy bez mandátů
     const gallagher = Math.sqrt(g / 2);
     const enp = total ? 1 / sum(Object.values(R).map(s => Math.pow(s / total, 2))) : 0;
     return { total, gallagher, enp, v, T };
@@ -2179,10 +2305,10 @@ body[data-view=coal] #postMore{border:0}
     const units = Y.units.map(u => {
       if (!u.v || u.v[f] == null) return u;
       const m = Math.min(u.v[f], pp * u.valid), v = Object.assign({}, u.v);
-      v[f] -= m; v[t] = (v[t] || 0) + m; return Object.assign({}, u, { v });
+      v[f] -= m; v[t] = (v[t] || 0) + m; return Object.assign({}, u, Y.rr ? {originalVotes: u.originalVotes || u.v} : {}, { v });
     });
-    const D2 = { Y: Object.assign({}, DATA.Y), COAL: DATA.COAL };
-    D2.Y[year] = Object.assign({}, Y, { p: p2, units });
+    const D2 = Object.assign({}, DATA, { Y: Object.assign({}, DATA.Y) });
+    D2.Y[year] = Object.assign({}, Y, { p: p2, units, rrModel: Y.rrModel || (Y.rr && mv.some(n => n !== 0)) });
     return D2;
   }
   // násobí hlasy stran koeficienty f (pro simulaci nejistoty): v každém území stejný poměrný posun
@@ -2190,9 +2316,9 @@ body[data-view=coal] #postMore{border:0}
     const Y = DATA.Y[year], k = q => (f[q] == null ? 1 : f[q]), ps = Object.keys(Y.p);
     const p2 = {}; ps.forEach(q => p2[q] = Y.p[q].map(x => x * k(q)));
     const valid = Y.valid.map((V, i) => V + ps.reduce((a, q) => a + Y.p[q][i] * (k(q) - 1), 0));
-    const units = Y.units.map(u => { if (!u.v) return u; const v = {}; let d = 0; Object.keys(u.v).forEach(q => { const x = u.v[q] * k(q); d += x - u.v[q]; v[q] = x; }); return Object.assign({}, u, { v, valid: u.valid + d }); });
-    const D2 = { Y: Object.assign({}, DATA.Y), COAL: DATA.COAL };
-    D2.Y[year] = Object.assign({}, Y, { p: p2, valid, units });
+    const units = Y.units.map(u => { if (!u.v) return u; const v = {}; let d = 0; Object.keys(u.v).forEach(q => { const x = u.v[q] * k(q); d += x - u.v[q]; v[q] = x; }); return Object.assign({}, u, Y.rr ? {originalVotes: u.originalVotes || u.v} : {}, { v, valid: u.valid + d }); });
+    const D2 = Object.assign({}, DATA, { Y: Object.assign({}, DATA.Y) });
+    D2.Y[year] = Object.assign({}, Y, { p: p2, valid, units, rrModel: Y.rrModel || (Y.rr && ps.some(q => k(q) !== 1 && Y.p[q].some(n => n > 0))) });
     return D2;
   }
   function mergeData(DATA, year, coalitions, swing) {
@@ -2213,10 +2339,10 @@ body[data-view=coal] #postMore{border:0}
       if (!u.v) return u;
       const v = {};
       Object.keys(u.v).forEach(p => { const t = mapTo[p] || p; v[t] = (v[t] || 0) + u.v[p]; });
-      return Object.assign({}, u, { v });
+      return Object.assign({}, u, Y.rr ? {originalVotes: u.originalVotes || u.v} : {}, { v });
     });
-    const Y2 = Object.assign({}, Y, { p: p2, act, units });
-    const D2 = { Y: Object.assign({}, DATA.Y), COAL };
+    const Y2 = Object.assign({}, Y, { p: p2, act, units, rrModel: Y.rrModel || (Y.rr && Object.keys(mapTo).some(q => Y.p[q])) });
+    const D2 = Object.assign({}, DATA, { Y: Object.assign({}, DATA.Y), COAL });
     D2.Y[year] = Y2;
     return D2;
   }
@@ -2364,20 +2490,20 @@ const HEST_T = 85;
 // Ostatní strany dostanou od každé skupiny medián jejích odhadnutých bodů (žádná zvláštní blízkost ani odpor).
 const hestId = x => x === 'kom' ? 'soc' : (x === 'npr' || x === 'nde' || x === 'fas') ? 'nar' : x;
 const hestMed = a => { const v = Object.values(HEST[a] || {}).sort((x, y) => x - y); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : 25; };
-const hfamDef = (a, b) => {
+const hfamDef = (a, b, year = state.year) => {
   if (a === b) return 100;
-  if (is46(state.year)) return H46[a] && H46[a][b] != null ? H46[a][b] : 25;
+  if (is46(year)) return H46[a] && H46[a][b] != null ? H46[a][b] : 25;
   const A = hestId(a), B = hestId(b);
   if (A === B) return 50;
   let v = HEST[A] && HEST[A][B] != null ? HEST[A][B] : HEST[A] ? hestMed(A) : 25;
   if (b === 'fas') v /= 2;
   return Math.round(v);
 };
-const hturnDef = () => state.hturn != null ? state.hturn : !is46(state.year) ? HEST_T : 70;
-const hfamPts = (a, b) => { const o = state.hfam && state.hfam[a] && state.hfam[a][b]; return o != null ? o : hfamDef(a, b); };
-function histPrefs(parties, year){
-  const nat = state.hnat == null ? 50 : state.hnat, t = hturnDef(), out = {};
-  parties.forEach(z => { const w = {}; parties.forEach(x => { if (x === z) return; const fz = hfamOf(z, year), fx = hfamOf(x, year); w[x] = Math.round(hfamPts(fz, fx) * (hnatOf(z, year) === hnatOf(x, year) ? 1 : (NAT_IDS.has(fz) || NAT_IDS.has(fx)) ? NAT_X : nat / 100)); }); out[z] = { t, w, f: 'even' }; });
+const hturnDef = (st = state) => st.hturn != null ? st.hturn : !is46(st.year) ? HEST_T : 70;
+const hfamPts = (a, b, st = state) => { const o = st.hfam && st.hfam[a] && st.hfam[a][b]; return o != null ? o : hfamDef(a, b, st.year); };
+function histPrefs(parties, year, st = state){
+  const nat = st.hnat == null ? 50 : st.hnat, t = hturnDef(st), out = {};
+  parties.forEach(z => { const w = {}; parties.forEach(x => { if (x === z) return; const fz = hfamOf(z, year), fx = hfamOf(x, year); w[x] = Math.round(hfamPts(fz, fx, st) * (hnatOf(z, year) === hnatOf(x, year) ? 1 : (NAT_IDS.has(fz) || NAT_IDS.has(fx)) ? NAT_X : nat / 100)); }); out[z] = { t, w, f: 'even' }; });
   return out;
 }
 function goYear(y){ const was = state.year; const r0 = was >= 3000 ? 2025 : was, r1 = y >= 3000 ? 2025 : y;
@@ -2461,7 +2587,7 @@ $('basic').querySelectorAll('button').forEach(b => b.onclick = () => { state.bas
 let picked = [];
 let post = [];
 $('coalAdd').onclick = () => { if (picked.length < 2) return; const v = Engine.national(DATA.Y[state.year]).v; const g = picked.slice().sort((a,b)=>v[b]-v[a]); state.coal = state.coal || {}; (state.coal[state.year] = state.coal[state.year] || []).push(g); picked = []; render(); };
-[['t_party','party'],['t_c2','c2'],['t_c3','c3']].forEach(([id,k]) => $(id).oninput = e => { state.thr[k] = +e.target.value; if(k==='c3') state.thr.c4 = +e.target.value; render(); });
+[['t_party','party'],['t_c2','c2'],['t_c3','c3'],['t_c4','c4']].forEach(([id,k]) => $(id).oninput = e => { state.thr[k] = +e.target.value; render(); });
 $('bonusSeats').oninput = e => { state.bonusSeats = +e.target.value; render(); };
 $('majSeats').oninput = e => { state.majoritySeats = +e.target.value; render(); };
 $('compSearch').oninput = () => render();
@@ -2626,7 +2752,7 @@ function hemicycle(list, total, hl){
     const t = `${name(p)}: ${cnt[p]} ${plural(cnt[p],'mandát','mandáty','mandátů')} (${(100*cnt[p]/total).toLocaleString('cs-CZ',{maximumFractionDigits:1})} %)`;
     if (c.firstChild.textContent !== t) c.firstChild.textContent = t; });
   $('hemiBig').textContent = hs ? hsum : total; $('hemiBig').style.fill = hs ? (hsum >= need ? 'var(--good)' : 'var(--bad)') : 'var(--ink)';
-  $('hemiSmall').textContent = hs ? `v koalici · většina ${need}` : `mandátů · většina ${need}`;
+  $('hemiSmall').textContent = hs ? (hsum >= need ? 'Koalice má většinu' : 'Do většiny chybí ' + (need - hsum)) : `mandátů · většina ${need}`;
   svg.setAttribute('aria-label', 'Rozložení mandátů ve sněmovně: ' + list.filter(([, n]) => n).map(([p, n]) => p + ' ' + n).join(', ') + (hs ? `. Vybraná koalice ${hl.join(' + ')} má ${hsum} mandátů` : ''));
 }
 // Povolební koalice: strany se vybírají klepnutím na křeslo v půlkruhu nebo na stranu v legendě; bez nového přepočtu.
@@ -2636,6 +2762,11 @@ function coalRefresh(noHemi){ if (typeof bwTargets === 'function') try { bwTarge
   const need = Math.floor(total / 2) + 1, ust = Math.ceil(total * 3 / 5), sm = post.reduce((a, p) => a + R[p], 0);
   if (!noHemi) hemicycle(Object.keys(R).sort((a, b) => ord(a) - ord(b)).map(p => [p, R[p]]), total, post);
   $('legend').querySelectorAll('.lg').forEach(b => b.setAttribute('aria-pressed', post.includes(b.dataset.p)));
+  document.querySelectorAll('#tbl [data-coal-party]').forEach(button => {
+    const selected = post.includes(button.dataset.coalParty);
+    button.setAttribute('aria-pressed', selected);
+    button.closest('tr').classList.toggle('coal-selected', selected);
+  });
   const mand = n => n + ' ' + plural(n, 'mandát', 'mandáty', 'mandátů');
   $('coalBar').innerHTML = post.length
     ? `<span><b>${post.slice().sort((a, b) => R[b] - R[a]).join(' + ')}</b>: ${mand(sm)}</span><span class="${sm >= need ? 'ok' : 'no'}">${sm >= need ? '✓ většina' : '✗ chybí ' + mand(need - sm) + ' do většiny'} (${need})</span><span class="${sm >= ust ? 'ok' : 'no'}">${sm >= ust ? '✓' : '✗'} ústavní většina (${ust})</span><button id="coalClr">Zrušit výběr</button>`
@@ -2663,7 +2794,8 @@ function isDark(){ return state.theme==='dark' || (state.theme==='auto' && MQ &&
 function cssv(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 function applyTheme(){ document.documentElement.dataset.theme = isDark() ? 'dark' : 'light'; }
 if (MQ && MQ.addEventListener) MQ.addEventListener('change', () => { if (state.theme==='auto') render(); });
-try { const t = localStorage.getItem('sim-theme'), o = localStorage.getItem('sim-ortho'), cv = localStorage.getItem('sim-cvd'); if (t && !location.hash.includes('theme')) state.theme = t; if (o && !location.hash.includes('ortho')) state.ortho = o; if (cv && !location.hash.includes('"cvd"')) state.cvd = cv; } catch(e) {}
+try { const t = localStorage.getItem('sim-theme'), o = localStorage.getItem('sim-ortho'), cv = localStorage.getItem('sim-cvd'); if (t && !location.hash.includes('theme')) state.theme = t; if (['std','cyr','lat'].includes(o) && !location.hash.includes('ortho')) state.ortho = o; if (cv && !location.hash.includes('"cvd"')) state.cvd = cv; } catch(e) {}
+if (!['std','cyr','lat'].includes(state.ortho)) state.ortho = 'std';
 seg('theme','theme'); seg('ortho','ortho'); seg('cvd','cvd');
 
 // ===== Pravopis: cyrilice a nová latinka (stejná pravidla jako u infografik) =====
@@ -2672,7 +2804,7 @@ const CYR = [['ou','ȣ'],['dž','џ'],['ch','х'],['šť','щ'],['ď','дь'],['
  ['i','і'],['j','ј'],['k','к'],['l','л'],['m','м'],['n','н'],['ň','њ'],['o','о'],['p','п'],['r','р'],['ř','ʀ'],['s','с'],['š','ш'],['t','т'],['u','у'],['v','в'],['w','в'],['x','кс'],['y','и'],['z','з'],['ž','ж']];
 const CYR_UP = {'ʀ':'R','ī':'Ī','ĩ':'Ĩ'};
 const isUp = c => !!c && c !== c.toLowerCase() && c === c.toUpperCase();
-const NO_OU = /^(p|d|pro|za)ou(č|k|ž|zn)/; // po-učit, po-ukázat, po-užít, do-učit: o a u nejsou dvojhláska
+const NO_OU = /^(?:(?:ne|znovu)?p|(?:ne)?d|pro|za)ou(č|k|ž|zn)/; // po-učit, po-ukázat, po-užít, do-učit: o a u nejsou dvojhláska
 function cyrWord(w){
   const lw = w.toLowerCase(); let out = '', i = 0;
   const skip = NO_OU.test(lw) ? lw.indexOf('ou') : -1;
@@ -2702,7 +2834,15 @@ function latPlain(w){
   const lw = w.toLowerCase(), keep = HARD.has(lw);
   let s = lw.replace(/q/g,'kv').replace(/w/g,'v').replace(/x/g,'ks').replace(/dž/g,'\x01').replace(/ch/g,'\x02');
   s = s.replace(/mě/g,'mņe').replace(/dě/g,'ďe').replace(/tě/g,'ťe').replace(/ně/g,'ňe').replace(/([bpvf])ě/g,'$1\x03e');
-  if (!keep) s = s.replace(/d([ií])/g,'ď$1').replace(/t([ií])/g,'ť$1').replace(/n([ií])/g,'ň$1');
+  s = s.replace(/([dtn])([ií])/g, (pair, consonant, vowel, index) => {
+    const hardStem = /^(?:kandid|komunist|politi|statisti)/.test(lw);
+    if (hardStem) {
+      // The loan stems have hard di/ti/ni; Czech endings (e.g. kandidátní) soften.
+      const stem = /^(?:kandid|komunist|politi|statisti)/.exec(lw);
+      if (stem && index + 1 < stem[0].length) return pair;
+    } else if (keep) return pair;
+    return ({d:'ď',t:'ť',n:'ň'})[consonant] + vowel;
+  });
   s = s.replace(SYLL, '$1ë$2').replace(SYLL, '$1ë$2');
   [['á','ağ'],['é','eğ'],['í','iğ'],['ý','ığ'],['ó','oğ'],['ú','uğ'],['ů','uğ']].forEach(([a,b]) => s = s.split(a).join(b));
   s = s.replace(/y/g,'ı').replace(/j/g,'y');
@@ -2726,9 +2866,9 @@ function latAbbr(w){
   return o;
 }
 const latWord = w => (w.length > 1 && w === w.toUpperCase() && w !== w.toLowerCase()) ? latAbbr(w) : latPlain(w);
-const WORD = /[A-Za-zÁ-žěščřžýáíéůúňťďĚŠČŘŽÝÁÍÉŮÚŇŤĎóÓ]+/g;
+
 // Názvy kláves, formátů a značek nejsou česká slova: zůstávají beze změny.
-const KEEP = new Set(['Nohlen','Nohlena','Stöver','Stövera','Tufte','Tufteho','Edward','Nicholas','Stephanopoulos','Eric','McGhee','Laaksa','Laakso','Taageperyho','Taagepera','Shugarta','Shugart','Duverger','Duvergerova','Duvergerův','Shapleyho','Shapley','Shubikův','Shubika','Shubik','Banzhafův','Banzhaf','efficiency','gap','packing','cracking','responsiveness','bias','European','Constitutional','Law','Review','Ctrl','Escape','CSV','PNG','Excel','Excelu','Google','II','III','IV','VI','VII','VIII','IX','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX']);
+const KEEP = new Set(['PDF','GeoJSON','JSON','SVG','URL','HTML','Shift','Enter','Alt','Tab','Nohlen','Nohlena','Stöver','Stövera','Tufte','Tufteho','Edward','Nicholas','Stephanopoulos','Eric','McGhee','Laaksa','Laakso','Taageperyho','Taagepera','Shugarta','Shugart','Duverger','Duvergerova','Duvergerův','Shapleyho','Shapley','Shubikův','Shubika','Shubik','Banzhafův','Banzhaf','efficiency','gap','packing','cracking','responsiveness','bias','European','Constitutional','Law','Review','Ctrl','Escape','CSV','PNG','Excel','Excelu','Google','II','III','IV','VI','VII','VIII','IX','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX']);
 // cizojazyčné názvy stran první republiky (a cizí tituly) se do jiných pravopisů nepřevádějí
 const FOREIGN = ['Komunistická strana Slovenska', 'Strana slobody', 'KSS', 'Sslob', 'Elections in Europe: A Data Handbook', 'Hlinkova slovenská ľudová strana', 'Slovenská národná a roľnícka strana', 'Slovenská národná strana', 'Bund der Landwirte',
   'BdL', 'BdChLV', 'ADVP', 'DCV', 'DNP', 'DNSAP', 'DSDAP', 'DW20', 'DW29', 'DDFP', 'DFSP', 'SdP', 'HSĽS', 'AB', 'SNRS', 'SNS', 'MNKSS', 'KKSS', 'KKSMNSW', 'MNSDS', 'MKP', 'MaďNS', 'PZLR', 'JurSlovL', 'MZSZM', 'ZSKSS', 'Sozialdemokraten', 'Deutsche Agrarier', 'Fortschrittliche', 'Deutsche Volkspartei', 'Deutschradikale', 'Christlichsoziale', 'Konservative', 'Deutschnationale', 'Deutsche Arbeiterpartei', 'Socjaliści (PPSD)', 'Śląscy katolicy', 'Polští národovci', 'Polští lidovci', 'Deutschfortschrittliche', 'Deutsche Volkspartei', 'Deutschradikale', 'Alldeutsche', 'Deutsche Arbeiterpartei', 'Sozialdemokraten', 'Deutsche Agrarier', 'Fortschrittliche', 'Deutsche Volkspartei', 'Deutschradikale', 'Alldeutsche', 'Christlichsoziale', 'Konservative', 'Deutschnationale', 'Deutsche Arbeiterpartei', 'Socjaliści (PPSD)', 'Śląscy katolicy', 'Sozialdemokratische Arbeiterpartei in Österreich', 'Deutsche Agrarpartei', 'Deutsche Fortschrittspartei', 'Deutschradikale Partei', 'Freialldeutsche Partei', 'Alldeutsche Vereinigung', 'Christlichsoziale Partei', 'Deutschnationale Partei', 'Deutsche Arbeiterpartei in Österreich', 'Polska Partia Socjalno-Demokratyczna', 'Związek Śląskich Katolików']
@@ -2736,31 +2876,76 @@ const FOREIGN = ['Komunistická strana Slovenska', 'Strana slobody', 'KSS', 'Ssl
   .sort((a, b) => b.length - a.length);
 const FOREIGN_RE = new RegExp('(^|[^A-Za-zÀ-ž0-9])(' + FOREIGN.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-zÀ-ž0-9])', 'g');
 function convText(t, mode){ if (mode === 'std') return t; const f = mode === 'cyr' ? (w => isAbbr(w) ? cyrAbbr(w) : cyrWord(w)) : latWord;
-  const conv = x => x.replace(WORD, w => KEEP.has(w) || /[äöüßÄÖÜ]/.test(w) ? w : f(w));   // slova s německými písmeny (jména) se nepřepisují
+  const conv = x => x.replace(/https?:\/\/[^\s<>]+|[\w.+-]+@[\w.-]+\.[\w.-]+|[A-Za-zÁ-žěščřžýáíéůúňťďĚŠČŘŽÝÁÍÉŮÚŇŤĎóÓ]+/g, w => /[:@]/.test(w) || KEEP.has(w) || /[äöüßÄÖÜ]/.test(w) ? w : f(w));   // slova s německými písmeny (jména) se nepřepisují
   let out = '', last = 0; t.replace(FOREIGN_RE, (m, pre, g, i) => { out += conv(t.slice(last, i + pre.length)) + g; last = i + m.length; return m; });
   return out + conv(t.slice(last)); }
 const DOC_TITLE = document.title;
-function applyOrtho(root){
-  const mode = state.ortho;
-  if (root && mode === 'std' && !root.__conv) return;   // jen část stránky a výchozí pravopis: není co převádět
-  if (root) root.__conv = mode !== 'std';
-  if (!root) { document.documentElement.lang = mode === 'cyr' ? 'cs-Cyrl' : 'cs'; document.title = convText(DOC_TITLE, mode); }
-  const w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => {
-    const p = n.parentNode; if (!p || p.closest && p.closest('script,style,[data-noconv]')) return NodeFilter.FILTER_REJECT;
-    return /[A-Za-zÁ-ž]/.test(n.nodeValue) || n.__o !== undefined ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
-  for (let n = w.nextNode(); n; n = w.nextNode()) {
-    const cur = n.nodeValue, base = (n.__o !== undefined && cur === n.__c) ? n.__o : cur;
-    const out = convText(base, mode); n.__o = base; n.__c = out; if (out !== cur) n.nodeValue = out;
-  }
-  const attrEls = root ? [root, ...root.querySelectorAll('[placeholder],[aria-label],[title]')].filter(el => el.nodeType === 1 && ['placeholder','aria-label','title'].some(a => el.hasAttribute(a))) : document.querySelectorAll('[placeholder],[aria-label],[title]');
-  attrEls.forEach(el => {
-    if (el.closest('[data-noconv]')) return;
-    el.__oa = el.__oa || {}; el.__ca = el.__ca || {};
-    ['placeholder','aria-label','title'].forEach(a => { if (!el.hasAttribute(a)) return; const cur = el.getAttribute(a);
-      const base = (el.__oa[a] !== undefined && cur === el.__ca[a]) ? el.__oa[a] : cur; const out = convText(base, mode);
-      el.__oa[a] = base; el.__ca[a] = out; if (out !== cur) el.setAttribute(a, out); });
-  });
+const orthoAttributes = ['title', 'placeholder', 'aria-label', 'aria-description', 'aria-valuetext', 'alt', 'label'];
+const orthoAttrSelector = orthoAttributes.map(a => '[' + a + ']').join(',');
+const orthoSkip = 'script,style,[data-noconv],textarea,code,kbd';
+function orthoProtected(el) {
+  if (!el || el.closest(orthoSkip)) return true;
+  const language = el.closest('[lang]');
+  return !!language && language !== document.documentElement && !/^cs(?:-|$)/i.test(language.lang);
 }
+function orthoOriginalText(el) {
+  if (el.nodeType === Node.TEXT_NODE) return el.__o !== undefined && el.nodeValue === el.__c ? el.__o : el.nodeValue;
+  return Array.from(el.childNodes, orthoOriginalText).join('');
+}
+function orthoText(node, mode) {
+  const curr = node.nodeValue;
+  if (node.__c === curr && node.__mode === mode) return;
+  if (!/[A-Za-zÁ-ž]/.test(curr) && node.__o === undefined) return;
+  const el = node.parentElement;
+  if (orthoProtected(el)) return;
+  // Changing the text of an option with an implicit value also changes the model key.
+  if (el.tagName === 'OPTION' && !el.hasAttribute('value')) el.value = el.value;
+  const base = orthoOriginalText(node), out = convText(base, mode);
+  node.__o = base; node.__c = out; node.__mode = mode;
+  if (curr !== out) node.nodeValue = out;
+}
+function orthoAttrs(el, mode) {
+  if (orthoProtected(el)) return;
+  for (const attr of orthoAttributes) {
+    if (!el.hasAttribute(attr)) continue;
+    const cur = el.getAttribute(attr), prev = el.__orthoAttrs && el.__orthoAttrs[attr];
+    if (prev && prev.out === cur && prev.mode === mode) continue;
+    const base = prev && prev.out === cur ? prev.base : cur, out = convText(base, mode);
+    (el.__orthoAttrs ||= {})[attr] = {base, out, mode};
+    if (out !== cur) el.setAttribute(attr, out);
+  }
+}
+function applyOrtho(root) {
+  const mode = state.ortho;
+  if (!root) {
+    document.documentElement.lang = mode === 'cyr' ? 'cs-Cyrl' : mode === 'lat' ? 'cs-Latn' : 'cs';
+    document.title = convText(DOC_TITLE, mode);
+  }
+  const scope = root || document.body;
+  if (scope.nodeType === Node.TEXT_NODE) { orthoText(scope, mode); return; }
+  if (scope.nodeType !== Node.ELEMENT_NODE || scope.matches(orthoSkip)) return;
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) orthoText(n, mode);
+  if (scope.matches(orthoAttrSelector)) orthoAttrs(scope, mode);
+  scope.querySelectorAll(orthoAttrSelector).forEach(el => orthoAttrs(el, mode));
+}
+// Async chunks (analysis tables, map details, presentation captions, focus hints)
+// appear independently of the election render. Process only the changed subtrees.
+const orthoObserver = new MutationObserver(changes => {
+  if (state.ortho === 'std') return;
+  const roots = new Set();
+  for (const change of changes) {
+    if (change.type === 'attributes') { orthoAttrs(change.target, state.ortho); continue; }
+    if (change.type === 'characterData') { orthoText(change.target, state.ortho); continue; }
+    for (const node of change.addedNodes) if (node.isConnected) roots.add(node);
+  }
+  for (const root of roots) {
+    let parent = root.parentNode;
+    while (parent && !roots.has(parent)) parent = parent.parentNode;
+    if (!parent) applyOrtho(root);
+  }
+});
+orthoObserver.observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:orthoAttributes});
 
 // ===== Jeden výpočet pro dané nastavení (používá ho výsledek i srovnání) =====
 const SYSN = {sntv:'jediný nepřenosný hlas',av:'alternativní hlasování',stv:'jednoduchý přenosný hlas',actual:'skutečná pravidla',pr:'poměrný systém',fptp:'většinový systém',trs:'dvoukolový většinový',mmm:'smíšený nezávislý',mmp:'smíšený kompenzační'};
@@ -2806,12 +2991,12 @@ function runFor(st, noSim){
   cfg.dmode = senD ? 'senate' : '';
   cfg.law = st.system === 'actual' ? (st.law || '') : '';
   cfg.roBase = (st.roBase == null ? 50 : st.roBase) / 100; cfg.avPart = prefSys(st.system) && !!st.avPart;
-  const two = hasRunoff(st), roM = roManual(st) ? 'manual' : 'blend';
+  const two = hasRunoff(st) || (isRR(st.year) && st.system === 'actual'), roM = roManual(st) ? 'manual' : 'blend';
   cfg.mixTrs = (st.system === 'mmm' || st.system === 'mmp') && !!st.mixTrs;
   if (two && roM === 'blend') { cfg.sen = senFor(st.year, Object.keys(P), (st.roAlpha == null ? 50 : st.roAlpha) / 100);
     if (cfg.sen) { cfg.sen.blend = { beta: refYear(st.year) >= 2013 ? 0.5 : 0.25, K: 20000 }; cfg.aff = affFor(Object.keys(P)); } cfg.bloc = Object.fromEntries(Object.keys(P).map(q => [q, blocOf(q, st.year)])); }
   // vlastní nastavení: výchozí body sympatií a účast z průzkumů, ručně změněné strany je přepíší
-  if (two && roM === 'manual') { const dp = isHist(st.year) ? histPrefs(Object.keys(P), st.year) : senDefYear(st.year) ? senPrefs(Object.keys(P), st.year) : dataPrefs(Object.keys(P)); cfg.runoff = {}; Object.keys(P).forEach(q => cfg.runoff[q] = (st.runoff && st.runoff[q]) ? Engine.normPref(st.runoff[q]) : dp[q]); }
+  if (two && roM === 'manual') { const dp = isHist(st.year) ? histPrefs(Object.keys(P), st.year, st) : senDefYear(st.year) ? senPrefs(Object.keys(P), st.year) : dataPrefs(Object.keys(P)); cfg.runoff = {}; Object.keys(P).forEach(q => cfg.runoff[q] = (st.runoff && st.runoff[q]) ? Engine.normPref(st.runoff[q]) : dp[q]); }
   // nedemokratické prvky (počítá je engine, aby platily i ve výpočtech na pozadí)
   cfg.appointed = au.app > 0 ? Math.round(S * au.app / 100) : 0;
   cfg.ban = au.ban && P[au.ban] ? au.ban : '';
@@ -3017,8 +3202,8 @@ const PRESETS = [
     s:'200 jednomandátových obvodů, v každém vyhrává ten, kdo má nejvíc hlasů, i bez většiny.',
     d:'Systém silně zvýhodňuje největší strany s rovnoměrnou podporou a strany se silnou regionální základnou. Menší strany s rozptýlenou podporou získávají jen málo mandátů.' },
   { id:'fr', f:'🇫🇷', n:'Francie', set:{ system:'trs' },
-    s:'200 jednomandátových obvodů se dvěma koly: bez nadpoloviční většiny se ve 2. kole utkají dva nejsilnější.',
-    d:'Kam půjdou voliči vyřazených stran, nastavíš v kartě Druhé kolo (bez nastavení se rozdělí napůl). Zjednodušení: ve Francii může do 2. kola postoupit i třetí kandidát, pokud získá podporu aspoň 12,5 % zapsaných voličů.' },
+    s:'Zjednodušený francouzský model. Jeden mandát na obvod; bez nadpoloviční většiny platných hlasů se utkají dva nejsilnější politické proudy.',
+    d:'Přesuny voličů upravíš v části Druhé kolo. Skutečné francouzské volby navíc vyžadují pro vítězství v prvním kole hlasy alespoň čtvrtiny zapsaných voličů. Do druhého kola mohou postoupit i další kandidáti s alespoň 12,5 % zapsaných voličů. Model tyto dvě podmínky nepočítá.' },
   { id:'nl', f:'🇳🇱', n:'Nizozemsko', set:{ system:'pr', area:'nat', method:'dhondt', thrMode:'custom', thr:{party:0.5,c2:0.5,c3:0.5,c4:0.5} },
     s:'Celá země je jeden obvod a místo klauzule stačí hlasy na jeden mandát (tady 0,5 %). Nejpoměrnější z nabízených modelů.',
     d:'Nizozemská Tweede Kamer má 150 křesel, zbylá křesla se dělí metodou D’Hondt. Zjednodušení: data průvodce neobsahují strany zhruba pod 1 %, které by jinak také mohly získat mandát.' },
@@ -3029,7 +3214,12 @@ const PRESETS = [
     s:'Zákon „opoziční smlouvy“ z roku 2000, který se nikdy nepoužil: 35 malých obvodů, upravený D’Hondt (první dělitel 1,42) a klauzule 5 %, pro koalice 10, 15 a 20 %.',
     d:'Ústavní soud obvody i metodu přepočtu zrušil v lednu 2001 (Pl. ÚS 42/2000), proto se v roce 2002 volilo ve 14 krajích. Klauzule pro koalice zůstaly v platnosti až do roku 2021.' },
 ];
-function presetExpected(p){ const e = Object.assign(JSON.parse(JSON.stringify(PRESET_BASE)), JSON.parse(JSON.stringify(p.set))); if (isHist(state.year) && !('seats' in p.set)) e.seats = SEATS0(state.year); return e; }
+function presetExpected(p){ const e = Object.assign(JSON.parse(JSON.stringify(PRESET_BASE)), JSON.parse(JSON.stringify(p.set))); e.cz = state.cz; e.kvotes = state.kvotes;
+  if (!('seats' in p.set)) {
+    e.seats = state.seats;
+    if (p.set.fptpSeats) e.fptpSeats = Math.round(p.set.fptpSeats * e.seats / 200);
+    if (p.set.comp) e.comp = Math.round(p.set.comp * e.seats / 200);
+  } return e; }
 function presetModified(p){ const e = presetExpected(p); return Object.keys(e).some(k => JSON.stringify(state[k] == null ? PRESET_BASE[k] : state[k]) !== JSON.stringify(e[k])); }
 $('presets').innerHTML = PRESETS.map(p => `<button class="chip" data-p="${p.id}" title="${p.s}"><span aria-hidden="true">${p.f}</span> ${p.n}</button>`).join('');
 $('presets').querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -3058,7 +3248,7 @@ function renderPresets(){
   $('presetNote').innerHTML = p ? `<b>${p.n}${mod ? ' (upraveno)' : ''}:</b> ${p.s}` : 'Klepnutím nastavíš volební systém podle vzoru dané země. Počítá se dál se skutečnými hlasy ze zvolených voleb a se stejným počtem poslanců. Tlačítko „Původní nastavení“ vrátí skutečná česká pravidla.';
   $('presetMore').classList.toggle('hidden', !p);
   { const d = isDefault(); $('presetReset').disabled = d; $('presetReset').style.opacity = d ? .45 : 1; $('presetReset').setAttribute('aria-label', d ? 'Původní nastavení je aktivní' : 'Vrátit původní nastavení'); }
-  if (p) $('presetDetail').textContent = p.d + (mod ? ' Nastavení jsi mezitím změnil, klepnutím na zemi ho obnovíš.' : '');
+  if (p) $('presetDetail').textContent = p.d + (p.id === 'fr' && isRR(state.year) ? ' V českých zemích model používá 194 dobových obvodů. S původními hlasy přebírá zaznamenané vítěze i průběh obou kol. Druhé kolo se dopočítá pouze v obvodech se změněnými hlasy.' : '') + (mod ? ' Nastavení jsi mezitím změnil, klepnutím na zemi ho obnovíš.' : '');
 }
 
 // ===== Mapa =====
@@ -3204,6 +3394,11 @@ function renderMap(DD, res){
   $('mapPart').classList.toggle('hidden', !(bothParts && mode === 'dist'));
   $('mapPart').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === part));
   $('mapMode').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.v === (carto ? 'carto' : mode)); const off = ((b.dataset.v==='dist' || b.dataset.v==='carto') && !ds) || (b.dataset.v==='change' && !chg); b.disabled = off; b.style.opacity = off ? .45 : 1; });
+  const mobileMapMode = $('mobileMapMode');
+  Array.from(mobileMapMode.options).forEach(option => {
+    option.disabled = $('mapMode').querySelector('[data-v="' + option.value + '"]').disabled;
+  });
+  mobileMapMode.value = carto ? 'carto' : mode;
   const natv = Engine.national(Y).v;
   let plist = Object.keys(natv).sort((a,b)=>natv[b]-natv[a]).filter(p => Y.units.some(u => u.v && u.v[p]));
   if (mode === 'change') { const tot = {}; [curK, refK].forEach(K => K.forEach(o => Object.keys(o).forEach(p => tot[p] = (tot[p]||0) + o[p]))); plist = Object.keys(tot).sort((a,b)=>tot[b]-tot[a]); }
@@ -3282,7 +3477,7 @@ function renderMap(DD, res){
       if (d.r2) {
         const { X, Y: Yp, a, b, tr } = d.r2, t2 = a + b;
         body += `<p style="margin:10px 0 0">Nikdo nezískal nadpoloviční většinu (nejvíc má ${X}: ${f1(v[X])}), proto rozhodlo <b>2. kolo</b> mezi ${X} a ${Yp}.</p>` +
-          `<p style="margin:8px 0 0"><b>2. kolo</b> <span class="note">· ${fmtN(Math.round(t2))} hlasů, tedy ${fmtPct(100 * t2 / d.valid)} voličů z 1. kola</span></p>` + bars({ [X]: a, [Yp]: b }, t2, 2);
+          `<p style="margin:8px 0 0"><b>${d.r2.real ? 'Zaznamenané 2. kolo' : 'Odhad 2. kola'}</b> <span class="note">· ${fmtN(Math.round(t2))} hlasů, tedy ${fmtPct(100 * t2 / d.valid)} voličů z 1. kola</span></p>` + bars({ [X]: a, [Yp]: b }, t2, 2);
         const zs = Object.keys(tr).sort((p, q) => v[q] - v[p]);
         if (zs.length) body += `<details style="margin-top:6px"><summary class="note" style="font-weight:400">Kam šli voliči vyřazených stran</summary><div class="tablewrap"><table style="margin-top:4px"><tr><th>${PLAB()}</th><th>1. kolo</th><th>k ${X}</th><th>k ${Yp}</th><th>nepřišli</th></tr>` +
           zs.map(z => `<tr><td><span class="sw" style="background:${col(z)}"></span>${z}</td><td>${fmtN(v[z])}</td><td>${fmtN(Math.round(tr[z][0]))}</td><td>${fmtN(Math.round(tr[z][1]))}</td><td>${fmtN(Math.round(v[z] - tr[z][0] - tr[z][1]))}</td></tr>`).join('') +
@@ -3304,8 +3499,16 @@ function renderMap(DD, res){
       body = `<p style="margin:10px 0 0"><b>První preference</b> <span class="note">· ${fmtN(d.valid)} hlasů · kvóta ${fmtN(st.q)} hlasů (${fmtPct(100 * st.q / d.valid)})</span></p>` + bars(v, d.valid, 6) +
         `<details style="margin-top:6px"><summary class="note" style="font-weight:400">Průběh sčítání</summary><ol class="note" style="margin:4px 0 0;padding-left:18px">${nm.map(t => `<li>${t}</li>`).join('')}</ol></details>`;
     }
-    if (Y.rr && d.m && d.m.length === 1 && d.w) { const u0 = Y.units[d.m[0]], real = RUN.cfg.system === 'actual', nm = rrCandName(u0, d.w, real);
-      if (nm) outcome += real ? ` Zvolen byl ${nm}.` : ` Za stranu ${d.w} by byl zvolen ${nm} (kandidát strany s nejvíc hlasy v 1. kole).`;
+    if (Y.rr && d.m && d.m.length === 1 && d.w) { const u0 = Y.units[d.m[0]], real = !!d.r2?.real || ((RUN.res.extra.recordedRunoff || (RUN.cfg.system === 'actual' && !RUN.res.extra.rrModel))), nm = rrCandName(u0, d.w, real);
+      if (real && d.r2) {
+        const c2 = u0.c2 || [], t2 = c2.reduce((sum,c) => sum + c[2], 0);
+        const finalists = d.r2.X === d.r2.Y && c2.length ? c2.map(c => c[0] + ' · ' + fmtN(c[2])).join(' / ') : null;
+        body = '<p><b>Hlasy politických proudů v 1. kole</b></p>' + bars(v, d.valid, 6) +
+          '<p><b>Zaznamenané 2. kolo</b></p>' + (finalists ? '<p>' + finalists + ' (' + fmtN(t2) + ' hlasů)</p>' : bars(u0.r2, Object.values(u0.r2).reduce((sum,n) => sum+n, 0), 2));
+        outcome = 'Obvod získal politický proud <b>' + d.w + '</b>.';
+      }
+      if (d.firstCandidate) outcome = 'Nejvíc hlasů v prvním kole získal ' + d.firstCandidate[0] + ' (' + fmtN(d.firstCandidate[2]) + '). Mandát připadá proudu ' + d.w + '.';
+      else if (nm) outcome += real ? ` Zvolen byl ${nm}.` : ` Za stranu ${d.w} by byl zvolen ${nm} (kandidát strany s nejvíc hlasy v 1. kole).`;
       body += rrCandHTML(u0, real); }
     $('mapInfo').innerHTML = `<b>${d.kraj ? d.title : d.land != null || Y.rr ? d.n : 'Obvod ' + no + ' · ' + d.n}</b> <span class="note">· ${d.kraj || d.land != null ? '' : (Y.kn ? krajName(Y.kn[d.k]) : ((window.LAST_DS && window.LAST_DS.KRN) || KN)[d.k]) + ' · '}${d.pop != null && !Y.hist ? fmtN(d.pop) + ' obyvatel · ' : ''}${fmtN(d.valid)} platných hlasů · ${seatsTxt}</span>` + body +
       `<p style="margin:8px 0 0">${outcome}</p>${mmpTxt}${firstTxt}${memb}<button class="chip" id="mapUnitBtn" style="margin-top:8px">Ukázat jen ${Y.units[mapSel].n}</button>`;
@@ -3319,13 +3522,26 @@ function renderMap(DD, res){
       h += d.kraj ? `<p style="margin:8px 0 0">Patří do volebního obvodu ${d.title}.</p><button class="chip" id="mapDistBtn" style="margin-top:6px">Výsledek celého kraje</button>`
         : `<p style="margin:8px 0 0">` + (parts > 1 ? `Má víc obyvatel, než se vejde do jednoho obvodu, proto je rozdělená mezi ${parts} obvody (${u2all[mapSel].map(([i]) => 'obvod ' + ds.filter((x, t) => t <= i && x.k === d.k).length).join(', ')}). V mapě je zobrazená s obvodem ${no}. ` : Y.rr ? '' : `Patří do obvodu ${no} (${d.n}, ${membTxt(Y, d)}). `) + (d.w ? `Obvod vyhrálo <b>${d.w}</b>` + (d.r2 ? ' ve 2. kole' : RUN.cfg.system === 'trs' ? ' už v 1. kole' : '') + (Y.rr && rrCandName(u, d.w, RUN.cfg.system === 'actual') ? ` (${rrCandName(u, d.w, RUN.cfg.system === 'actual')})` : '') + '.' : '') + (RUN.cfg.system === 'trs' ? ' Ve dvoukolovém systému se vítěz určuje za celý obvod, ne za jednotlivá území.' : '') + `</p><button class="chip" id="mapDistBtn" style="margin-top:6px">Výsledek celého obvodu</button>`;
     }
-    if (Y.rr) h += rrCandHTML(u, RUN.cfg.system === 'actual');
+    if (Y.rr) h += rrCandHTML(u, (RUN.res.extra.recordedRunoff || (RUN.cfg.system === 'actual' && !RUN.res.extra.rrModel)));
     $('mapInfo').innerHTML = h;
     if ($('mapDistBtn')) $('mapDistBtn').onclick = () => { state.mapMode = 'dist'; render(); };
   } else $('mapInfo').innerHTML = `<span class="note">${mode === 'dist' ? (isKr ? 'Klepni na kraj v mapě a uvidíš jeho výsledek.' : 'Klepni na obvod v mapě a uvidíš jeho výsledek.') : 'Klepni na území v mapě a uvidíš jeho výsledek.'}</span>`;
   if (mode === 'change' && mapSel < 0) $('mapInfo').innerHTML = '<span class="note">Klepni na kraj a uvidíš rozdíly v mandátech všech stran.</span>';
   // zrušení výběru: tlačítko u vybraného území (také Escape nebo druhé klepnutí na totéž území)
   if (mapSel >= 0) { const info = $('mapInfo'); info.insertAdjacentHTML('afterbegin', '<button class="chip" id="mapUnsel" style="float:right;margin:0 0 6px 8px" aria-label="Zrušit výběr v mapě">Zrušit výběr ✕</button>'); $('mapUnsel').onclick = () => { mapSel = -1; render(); }; }
+  if (mapSel >= 0) {
+    const info = $('mapInfo'), detail = document.createElement('details');
+    detail.className = 'map-sheet'; const summary = document.createElement('summary');
+    const heading = info.querySelector('b')?.textContent || Y.units[mapSel].n;
+    const race = showDist ? ds[di] : null;
+    const entries = race?.r2 ? [race.r2.a,race.r2.b] : Object.values(Y.units[mapSel].v || {}).sort((a,b)=>b-a);
+    const leader = showDist ? dWin[di] : win[mapSel];
+    const margin = (race?.r2 || (!showDist && mode === 'win')) && entries.length >= 2 ? ' · rozdíl ' + fmtN(Math.round(Math.abs(entries[0]-entries[1]))) + ' hlasů' : '';
+    summary.textContent = heading + (leader && mode !== 'change' ? ' · ' + leader + margin : '') + ' · Podrobnosti';
+    const clear = $('mapUnsel'); clear.remove();
+    detail.append(summary,...Array.from(info.childNodes)); info.append(clear,detail);
+    detail.open = !matchMedia('(max-width:700px)').matches;
+  }
   $('mapNote').textContent = (mode === 'change' ? `Pohled „Změna“ porovnává mandáty v každém kraji s ${refName}. Funguje, když oba systémy rozdělují všechny mandáty po krajích nebo v obvodech (ne celostátně) a jen od roku 2002. ` : '') + (isRR(year) ? `Mapa ukazuje volební obvody Říšské rady v dnešních hranicích Česka. Venkovské obvody vycházejí z pracovní vrstvy GIS, městské obvody jsou složené z obcí, které k nim patřily (v Praze, Brně a Plzni přibližně podle čtvrtí). Hranice jsou proto jen přibližné. Na Moravě se volilo zvlášť v českých a německých obvodech, které se územně překrývají; přepínač nad mapou ukáže jednu nebo druhou vrstvu. Slezské obvody kolem Bílska, Skočova a Strumieně leží z velké části v dnešním Polsku. ` : year === 1946 ? 'Mapa ukazuje politické okresy a pražské obvody, jak je ve volbách 1946 vykazoval ČSÚ. Hranice okresů jsou přibližné: obce Pokud-li přiřadil k okresům podle Historického lexikonu obcí (stav 1921–1930) a uvnitř okresu k nejbližšímu sídlu okresu. Slovensko v mapě není. ' : isHist(year) ? `Mapa ukazuje soudní okresy v dnešních hranicích Česka, jak je ve volbách ${year} vykazoval ČSÚ. Hranice okresů jsou přibližné: obce Pokud-li přiřadil k politickým okresům podle Historického lexikonu obcí a uvnitř okresu k nejbližšímu sídlu soudního okresu. Slovensko a Podkarpatská Rus v mapě nejsou, protože výsledky po okresech pro ně nemáme.${year === 1920 ? ' Šedé Těšínsko a Hlučínsko: tady se v roce 1920 nevolilo.' : ''} ` : isOld(year) ? `V roce ${year} jsou k dispozici výsledky všech stran po okresech a pražských obvodech. Hranice okresů jsou v mapě dnešní${year < 1996 ? ' (Jeseník tehdy patřil k Šumperku)' : ''}. ` : 'Mapa ukazuje obce; Praha, Brno, Ostrava a Plzeň jsou rozdělené na městské části a obvody. Obce a části měst nad 12 000 obyvatel jsou dál rozdělené na bloky skutečných volebních okrsků (asi po 5 000 obyvatelích)' + (refYear(year) < 2017 ? '; rozložení hlasů mezi bloky je pro volby před rokem 2017 odhadnuté' : '') + '. Výřezy ukazují tato čtyři města. ') +
     (isKr ? 'Silné čáry oddělují kraje, ve kterých se dělí mandáty.' + (Y.valid.length === 8 ? ` V roce ${year} se volilo v 8 tehdejších krajích. Jejich hranice jsou v mapě složené z dnešních okresů, takže jsou jen přibližné; výsledky krajů jsou ale přesné.` : '') + (mode === 'dist' ? ' Barva kraje patří straně s nejvíce mandáty v kraji.' : '') : ds ? 'Silné čáry oddělují volební obvody, tenké šedé kraje.' : 'Šedé čáry oddělují kraje.') + (mode==='share' ? ' Barva je nejsytější tam, kde má strana nejvyšší podíl.' : '') + (coalsActive() ? ' Hlasy stran v předvolebních koalicích jsou sečtené.' : '') + ' Mapu přiblížíš tlačítky vpravo nahoře, kolečkem se stisknutým Ctrl, dvojklikem nebo dvěma prsty. Přiblíženou mapu posuneš tažením.';
   // kartogram a popisky při najetí myší
@@ -3396,7 +3612,8 @@ function rrCandHTML(u, withR2){
 }
 function rrCandName(u, g, real){
   if (!u) return '';
-  const c = (real && u.c2 && u.c2.find(x => x[1] === g)) || (u.c1 && u.c1.find(x => x[1] === g));
+  const best = rows => (rows || []).filter(x => x[1] === g).sort((a,b) => b[2] - a[2])[0];
+  const c = real && u.r2 ? best(u.c2) : best(u.c1);
   return c ? c[0] : '';
 }
 function searchMap(q){
@@ -3446,7 +3663,7 @@ function showHits(typing){
   if (qHits.length) $('mapQ').setAttribute('aria-activedescendant', 'mq' + qAct); else $('mapQ').removeAttribute('aria-activedescendant');
   applyOrtho();
 }
-function pickHit(i){ const h = qHits[i]; if (!h) return; if (h.yr && h.yr !== state.year) { goYear(h.yr); renderNow(); } { const Y = DATA.Y[state.year], u = Y.units[h.u]; if (Y.rr && u && u.mor && u.mor !== state.rrLayer) { state.rrLayer = u.mor; rrLayerApply(); } } mapSel = h.u; $('mapQ').value = h.name; qHits = []; showHits(); render(); const g = DATA.F.pg[h.e1]; zoomToUnits(g >= 0 && GEO.shp[state.year] === GEO.shpF ? GRP[g] : [h.u]); }
+function pickHit(i){ const h = qHits[i]; if (!h) return; if (h.yr && h.yr !== state.year) { goYear(h.yr); renderNow(); } { const Y = DATA.Y[state.year], u = Y.units[h.u]; if (Y.rr && u && u.mor && u.mor !== state.rrLayer) { state.rrLayer = u.mor; rrLayerApply(); } } mapSel = h.u; $('mapQ').value = convText(h.name, state.ortho); qHits = []; showHits(); render(); const g = DATA.F.pg[h.e1]; zoomToUnits(g >= 0 && GEO.shp[state.year] === GEO.shpF ? GRP[g] : [h.u]); }
 $('mapQ').addEventListener('input', () => { qHits = searchMap($('mapQ').value); qAct = 0; showHits(true); });
 $('mapQ').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' && qHits.length) { qAct = (qAct + 1) % qHits.length; showHits(true); e.preventDefault(); }
@@ -3498,22 +3715,22 @@ let DL = null;
 if (window.claude && claude.use) claude.use('downloads').then(ns => { DL = ns; if (!ns) $('exportCard').classList.add('hidden'); }).catch(() => $('exportCard').classList.add('hidden'));
 async function download(blob, name){
   if (DL) {
-    try { await DL.save({ filename: name, data: blob }); $('exNote').textContent = convText('Soubor ' + name + ' je uložený.', state.ortho); }
+    try { await DL.save({ filename: name, data: blob }); $('exNote').textContent = 'Soubor je uložený.'; }
     catch (e) {
       const c = e && e.code;
       const msg = c === 'declined' ? 'Stahování jsi zrušil.' : c === 'rate_limited' ? 'Počkej chvilku a zkus to znovu.' : c === 'host_unavailable' ? 'Tahle aplikace soubory ukládat neumí. Otevři průvodce v prohlížeči nebo na počítači.' : 'Soubor se teď nepodařilo uložit.';
-      $('exNote').textContent = convText(msg, state.ortho);
+      $('exNote').textContent = msg;
     }
     return;
   }
-  if (window.claude) { $('exNote').textContent = convText('Stahování tu není dostupné.', state.ortho); return; }
+  if (window.claude) { $('exNote').textContent = 'Stahování tu není dostupné.'; return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 const fileBase = () => `pokud-li-${isCustomYear(state.year) ? 'vlastni-' + refYear(state.year) : state.year}-${state.system}${(state.seats||200)!==200?'-'+state.seats:''}`;
 const csvCell = v => { const t = String(v == null ? '' : v); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
 const csvNum = (x, d) => x.toLocaleString('cs-CZ', { maximumFractionDigits: d, useGrouping: false });
-function toCSV(rows){ return '﻿' + rows.map(r => r.map(csvCell).join(';')).join('\r\n'); }
+function toCSV(rows){ return '﻿' + rows.map(r => r.map(v => csvCell(typeof v === 'string' ? convText(v, state.ortho) : v)).join(';')).join('\r\n'); }
 $('exCsv').onclick = () => {
   const res = RUN.res, act = RUN.DD.Y[state.year].act, ps = Object.keys(res.votes).sort((a,b)=>res.votes[b]-res.votes[a]);
   const rows = [[PLAB(),'Hlasy','Podíl hlasů (%)','Mandáty','Podíl mandátů (%)','Hlasů na mandát', isCustomYear(state.year) ? 'Volby ' + refYear(state.year) + ' (200)' : 'Skutečně (' + SEATS0(state.year) + ')']];
@@ -3726,13 +3943,13 @@ async function pagesToPdf(pages){
   return new Blob(parts, { type: 'application/pdf' });
 }
 async function exportReport(pdf){
-  const btn = $(pdf ? 'exRepPdf' : 'exRepPng'), old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<b>' + convText('Připravuji…', state.ortho) + '</b>';
+  const btn = $(pdf ? 'exRepPdf' : 'exRepPng'), old = Array.from(btn.childNodes); btn.disabled = true; btn.textContent = 'Připravuji…';
   try {
     const blocks = await buildReport(), pages = paginate(blocks, pdf);
     if (pdf) await download(await pagesToPdf(pages), fileBase() + '-vysledek.pdf');
     else await download(await new Promise(r => pages[0].toBlob(r, 'image/png')), fileBase() + '-vysledek.png');
-  } catch (e) { $('exNote').textContent = convText('Export se nepodařil.', state.ortho); console.error(e); }
-  finally { btn.disabled = false; btn.innerHTML = old; }
+  } catch (e) { $('exNote').textContent = 'Export se nepodařil.'; console.error(e); }
+  finally { btn.disabled = false; btn.replaceChildren(...old); }
 }
 
 // Souhrnný CSV export: nastavení, ukazatele, strany, koalice, velikost obvodů a všechny obvody v jednom souboru (oddíly oddělené prázdným řádkem).
@@ -3858,7 +4075,7 @@ function allocHTML(){
     ksStep(ex.ks, 'Mandáty se rozdělí krajům podle počtu platných hlasů: republikové mandátové číslo = všechny platné hlasy / počet mandátů; kraj dostane tolik mandátů, kolikrát je číslo obsaženo v jeho hlasech, zbylé mandáty podle největších zbytků.');
     H('Skrutinia');
     if (LY >= 2002 && LY <= 2017) P("V každém kraji se mandáty rozdělí D’Hondtovou metodou mezi strany, které prošly klauzulí. Druhé skrutinium není.");
-    else P(`I. skrutinium: v každém kraji krajské volební číslo = hlasy postupujících stran / (mandáty kraje + ${st.q1}) (${st.q1 === 2 ? 'Imperialiho kvóta' : 'Hagenbach-Bischoffova kvóta'}). Strana dostane tolik mandátů, kolikrát je číslo obsaženo v jejích hlasech. II. skrutinium: zbytky hlasů se sečtou za celou republiku a rozdělí se zbylých ${st.rest} mandátů ` + (LY >= 2021 ? `(republikové volební číslo = součet zbytků / ${st.rest} = ${fmtN(st.q2)}, pak největší zbytky). Mandát z II. skrutinia dostane kraj, kde má strana největší zbytek.` : `(republikové volební číslo = součet zbytků / ${st.rest + 1} = ${fmtN(st.q2)}, pak největší zbytky).`));
+    else P(`I. skrutinium: v každém kraji krajské volební číslo = hlasy postupujících stran / (mandáty kraje + ${st.q1}) (${st.q1 === 2 ? 'Imperialiho kvóta' : 'Hagenbach-Bischoffova kvóta'}). Strana dostane tolik mandátů, kolikrát je číslo obsaženo v jejích hlasech. II. skrutinium: zbytky hlasů se sečtou za celou republiku a rozdělí se zbylých ${st.rest} mandátů ` + (LY >= 2021 ? `(republikové volební číslo = součet zbytků / ${st.rest + 1}, po zaokrouhlení ${fmtN(st.q2)}, pak největší zbytky). Mandát z II. skrutinia dostane kraj, kde má strana největší zbytek.` : `(republikové volební číslo = součet zbytků / ${st.rest + 1} = ${fmtN(st.q2)}, pak největší zbytky).`));
     const ps2 = ps.filter(p => res.R[p]);
     if (!(LY >= 2002 && LY <= 2017)) tbl([PLAB(), 'I. skrutinium', 'II. skrutinium', 'Celkem'], ps2.map(p => [sw(p), st.first[p] || 0, st.second[p] || 0, res.R[p]]), ['Celkem', ps2.reduce((a, p) => a + (st.first[p] || 0), 0), ps2.reduce((a, p) => a + (st.second[p] || 0), 0), S]);
     if (ex.krDistricts) { H('Mandáty po krajích'); matrix(ex.krDistricts, x => krajName(krN(x.i)), 'Kraj'); }
@@ -3902,10 +4119,10 @@ function allocHTML(){
   }
   // většinové a preferenční systémy v obvodech
   const md = ex.units && ex.units.units;
-  if (md && s === 'actual' && isRR(y)) {
+  if (md && (s === 'actual' || s === 'trs') && isRR(y) && !Y.rrModel) {
     H('Pravidla'); P('Každý ze 194 obvodů volil jednoho poslance. Zvolen byl kandidát s nadpoloviční většinou platných hlasů. Když ji nikdo neměl, konalo se druhé kolo mezi dvěma kandidáty s nejvíc hlasy (úžší volba). Výsledky jsou ze skutečných voleb.');
     const n2 = md.filter(d => d.r2).length, fl = md.filter(d => d.r2 && d.top && d.top[0] && d.w !== d.top[0][0]).length;
-    H('Rozhodnutí v obvodech'); P(`Nadpoloviční většinou rozhodlo první kolo v ${md.length - n2} ${plural(md.length - n2, 'obvodu', 'obvodech', 'obvodech')}. Druhé kolo rozhodlo v ${n2} ${plural(n2, 'obvodu', 'obvodech', 'obvodech')}; v ${fl} z nich vyhrál kandidát, který v prvním kole nevedl.`);
+    H('Rozhodnutí v obvodech'); P(`Nadpoloviční většinou rozhodlo první kolo v ${md.length - n2} ${plural(md.length - n2, 'obvodu', 'obvodech', 'obvodech')}. Druhé kolo rozhodlo v ${n2} ${plural(n2, 'obvodu', 'obvodech', 'obvodech')}; v ${fl} z nich získal mandát jiný politický proud, než který vedl po prvním kole.`);
     tbl([PLAB(), 'Vítězství v 1. kole', 'Ve 2. kole', 'Mandáty'], ps.map(p => [sw(p), md.filter(d => d.w === p && !d.r2).length, md.filter(d => d.w === p && d.r2).length, res.R[p]]));
     return out.join('');
   }
@@ -3914,7 +4131,7 @@ function allocHTML(){
     P(`${nd} ${plural(nd, 'obvod', 'obvody', 'obvodů')}, ${sz.length === 1 ? `v každém ${sz[0]} ${plural(sz[0], 'mandát', 'mandáty', 'mandátů')}` : `v obvodu ${sz[0]}–${sz[sz.length - 1]} mandátů podle počtu obyvatel`}.` + (cfg.gerry ? ` Hranice obvodů jsou nakreslené ve prospěch strany ${cfg.gerry}.` : ''));
     H('Rozhodnutí v obvodech');
     if (s === 'fptp') P('V každém obvodu vyhraje kandidát s nejvíc hlasy, i bez nadpoloviční většiny.' + (sz.some(x => x > 1) ? ' Když obvod volí víc mandátů, získá je všechny vítěz.' : ''));
-    if (s === 'trs') { const n2 = md.filter(d => d.r2).length, fl = md.filter(d => d.r2 && d.r2.X !== d.w).length; P((nd - n2 ? `Nadpoloviční většinou rozhodlo první kolo v ${nd - n2} ${plural(nd - n2, 'obvodu', 'obvodech', 'obvodech')}.` : 'Nadpoloviční většinu v prvním kole nezískal nikdo v žádném obvodu.') + ` Druhé kolo mezi dvěma nejsilnějšími rozhodlo v ${n2} ${plural(n2, 'obvodu', 'obvodech', 'obvodech')}; v ${fl} z nich vyhrál ten, kdo v prvním kole skončil druhý.`); }
+    if (s === 'trs' || ex.rrModel) { const n2 = md.filter(d => d.r2).length, fl = md.filter(d => d.r2 && d.r2.X !== d.w).length; P((nd - n2 ? `Nadpoloviční většinou rozhodlo první kolo v ${nd - n2} ${plural(nd - n2, 'obvodu', 'obvodech', 'obvodech')}.` : 'Nadpoloviční většinu v prvním kole nezískal nikdo v žádném obvodu.') + ` Druhé kolo mezi dvěma nejsilnějšími rozhodlo v ${n2} ${plural(n2, 'obvodu', 'obvodech', 'obvodech')}; v ${fl} z nich vyhrál ten, kdo v prvním kole skončil druhý.`); }
     if (s === 'av') { const n2 = md.filter(d => d.av && d.av.rounds.length > 1).length, fl = md.filter(d => d.av && d.av.rounds.length > 1 && d.top && d.top[0] && d.w !== d.top[0][0]).length; P(`Vítěz měl nadpoloviční většinu prvních preferencí v ${nd - n2} ${plural(nd - n2, 'obvodu', 'obvodech', 'obvodech')}. Přenosy preferencí rozhodly v ${n2} ${plural(n2, 'obvodu', 'obvodech', 'obvodech')}; v ${fl} z nich vyhrál kandidát, který v prvních preferencích nevedl.`); }
     if (s === 'stv') { let q = 0, r = 0; md.forEach(d => (d.stv ? d.stv.steps : []).forEach(x => { if (x.t === 'q') q++; if (x.t === 'r') r++; })); P(`Droopova kvóta: platné hlasy obvodu / (mandáty + 1), plus 1. Kvótu dosáhlo ${q} kandidátů, ${r} ${plural(r, 'kandidát byl zvolen', 'kandidáti byli zvoleni', 'kandidátů bylo zvoleno')} bez kvóty jako poslední pokračující.`); }
     if (s === 'sntv') P(`Každý volič má ${cfg.lv > 1 ? cfg.lv + ' hlasy' : 'jeden hlas'}; v obvodu vyhraje tolik kandidátů s nejvíc hlasy, kolik obvod volí mandátů. ` + (cfg.lv > 1 ? `Strana postaví ${cfg.lv} kandidátů a každý dostane hlasy všech jejích voličů.` : 'Strana postaví tolik kandidátů, kolik odpovídá jejímu podílu hlasů v obvodu (zaokrouhlený podíl × (mandáty + 1)), a její hlasy se mezi ně rozdělí rovnoměrně.'));
@@ -4178,7 +4395,7 @@ function mzMapSvg(g, lit, extra = ''){
   return `<svg class="mmap2" viewBox="${VB0.x} ${VB0.y} ${VB0.w} ${VB0.h}" role="img" aria-label="Mapa">${gs}<path class="mdist" d="${g.dist}"/><path class="mout" d="${g.outline}"/><path class="mhl" d=""/>${extra}</svg>`;
 }
 // u Říšské rady se v užší volbě mohli utkat dva kandidáti téže strany: pak rozhodují hlasy kandidátů
-function mzC2(d, Y){ const u = Y && Y.rr && d.m && d.m.length === 1 ? Y.units[d.m[0]] : null; return u && u.c2 && u.c2.length >= 2 ? u.c2.slice().sort((a, b) => b[2] - a[2]) : null; }
+function mzC2(d, Y){ if (!d.r2 || !d.r2.real) return null; const u = Y && Y.rr && d.m && d.m.length === 1 ? Y.units[d.m[0]] : null; return u && u.c2 && u.c2.length >= 2 ? u.c2.slice().sort((a, b) => b[2] - a[2]) : null; }
 function mzMargin(d, Y){ const c2 = d.r2 && d.r2.X === d.r2.Y ? mzC2(d, Y) : null; if (c2) return (c2[0][2] - c2[1][2]) / (c2.reduce((a, c) => a + c[2], 0) || 1);
   const v = d.r2 ? { [d.r2.X]: d.r2.a, [d.r2.Y]: d.r2.b } : d.v, t = d.r2 ? d.r2.a + d.r2.b : d.valid, k = Object.keys(v).sort((a, b) => v[b] - v[a]); return (v[k[0]] - (v[k[1]] || 0)) / t; }
 const mzLead1 = d => Object.keys(d.v).reduce((a, b) => d.v[a] >= d.v[b] ? a : b);
@@ -4298,7 +4515,7 @@ function mzDistCard(d, tag, Y){
   const v = d.v || {}, ks = Object.keys(v).sort((a, b) => v[b] - v[a]).slice(0, 4), u0 = Y.rr && d.m && d.m.length === 1 ? Y.units[d.m[0]] : null;
   let h = `<div class="mcard"><span class="tag">${tag}</span><h3>${d.n}</h3>` + mzBars(ks.map(p => ({ p, v: 100 * v[p] / d.valid })), 100, r => mzFmt(r.v) + ' %');
   if (d.r2) { const c2 = mzC2(d, Y), t2 = c2 ? c2.reduce((a, c) => a + c[2], 0) || 1 : d.r2.a + d.r2.b; h += `<div style="margin-top:6px;font-size:14px;opacity:.8">2. kolo</div>` + mzBars(c2 ? c2.slice(0, 2).map(c => ({ p: c[1], lbl: mzSur(c[0]), v: 100 * c[2] / t2 })) : [{ p: d.r2.X, v: 100 * d.r2.a / t2 }, { p: d.r2.Y, v: 100 * d.r2.b / t2 }], 100, r => mzFmt(r.v) + ' %'); }
-  const nm = u0 ? rrCandName(u0, d.w, RUN.cfg.system === 'actual') : '';
+  const nm = u0 ? rrCandName(u0, d.w, (RUN.res.extra.recordedRunoff || (RUN.cfg.system === 'actual' && !RUN.res.extra.rrModel))) : '';
   return h + `<p style="margin:8px 0 0;font-size:15px">Vítěz: ${nm ? nm + ' · ' : ''}<b>${d.w}</b></p></div>`;
 }
 
@@ -4315,9 +4532,9 @@ function mzPersons(Y){
   const out = [];
   MZ_PERS.filter(([k]) => MZ_KEEP.has(k)).forEach(([k, re, party]) => {
     const hits = [];
-    Y.units.forEach(u => { const fin = (u.c2 && u.c2.length ? u.c2 : u.c1) || [];
+    Y.units.forEach(u => { const fin = (u.r2 ? u.c2 : u.c1) || [];
       const me = [...(u.c2 || []), ...(u.c1 || [])].find(c => re.test(c[0]) && (!party || c[1] === party)); if (!me) return;
-      const w = fin.filter(c => c[1] === u.aw).sort((a, b) => b[2] - a[2])[0], won = !!w && re.test(w[0]);
+      const w = fin.filter(c => c[1] === u.aw).sort((a, b) => b[2] - a[2])[0], won = w ? re.test(w[0]) : null;
       const my1 = (u.c1 || []).find(c => re.test(c[0])), share = my1 ? my1[2] / (u.valid || 1) : 0;
       hits.push({ u, won, share }); });
     if (!hits.length) return;
@@ -4331,12 +4548,12 @@ function mzPersCard(p){
   let h = `<div class="mcard"><span class="tag">${p.k}</span><h3>${u.n.split(' / ')[0]}</h3>`;
   if (u.c1 && u.c1.length) h += mzBars(rows(u.c1.slice().sort((a, b) => b[2] - a[2]), u.valid), 100, r => mzFmt(r.v) + ' %');
   if (u.c2 && u.c2.length) h += `<div style="margin-top:6px;font-size:14px;opacity:.8">2. kolo</div>` + mzBars(rows(u.c2.slice().sort((a, b) => b[2] - a[2])), 100, r => mzFmt(r.v) + ' %');
-  return h + `<p style="margin:8px 0 0;font-size:15px">${p.won ? 'Zvolen' : 'Nezvolen'}</p></div>`;
+  return h + `<p style="margin:8px 0 0;font-size:15px">${p.won == null ? 'Zvolení nelze z údajů o kandidátech ověřit' : p.won ? 'Zvolen' : 'Nezvolen'}</p></div>`;
 }
 function mzBuild(){
   const res = RUN.res, Y = RUN.DD.Y[state.year], R = res.R, nv = res.votes, T = res.T, S = res.total, need = Math.floor(S / 2) + 1;
   const ps = Object.keys(R).filter(p => R[p]).sort((a, b) => R[b] - R[a]), top = ps[0], vs = Object.keys(nv).filter(p => nv[p] > 0).sort((a, b) => nv[b] - nv[a]);
-  const title = $('resTitle').textContent, sub = $('resSub').textContent, sc = [];
+  const title = orthoOriginalText($('resTitle')), sub = orthoOriginalText($('resSub')), sc = [];
   const vlead = vs[0], vpct = 100 * nv[vlead] / T;
   const era = MZERA(state.year), org = mzOrgan(state.year), g0 = mzGeo(), sysTxt0 = describe(state, RUN), ry0 = refYear(state.year);
   // u skutečných pravidel krátký popis dobového systému (podle metodiky a textu „Jak to funguje“)
@@ -4402,7 +4619,7 @@ function mzOpen(){
   if (!RUN || !RUN.res) return;
   MZ.geo = null; MZ.fs = false; MZ.tm = []; MZ.tok = {}; MZ.scenes = mzBuild(); MZ.play = !REDUCED();
   const box = document.createElement('div'); box.id = 'marcela'; box.className = 'era-' + MZERA(state.year); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Prezentace výsledku');
-  box.innerHTML = `<div class="mtop"><b>POKUD-LI · VOLEBNÍ LABORATOŘ</b><span data-noconv>${$('resTitle').textContent}</span></div><div class="mstage" aria-live="polite"></div><div class="mnav"><button data-m="prev" aria-label="Předchozí">←</button><div class="dots"></div><button data-m="play"></button><button data-m="next" aria-label="Další">→</button><button data-m="close">Zavřít (Esc)</button></div>`;
+  box.innerHTML = `<div class="mtop"><div class="marcela-sign"><b>Marcela</b><small>Pokud-li</small></div><span>${orthoOriginalText($('resTitle'))}</span></div><div class="mstage" aria-live="polite"></div><div class="mnav"><button data-m="prev" aria-label="Předchozí">←</button><div class="dots"></div><button data-m="play"></button><button data-m="next" aria-label="Další">→</button><button data-m="close">Zavřít (Esc)</button></div>`;
   document.body.appendChild(box);
   box.addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (!b) return; const a = b.dataset.m;
     if (a === 'prev') mzShow(MZ.i - 1); else if (a === 'next') mzShow(MZ.i + 1); else if (a === 'play') { MZ.play = !MZ.play; mzShow(MZ.i); } else mzClose(); });
@@ -4422,7 +4639,7 @@ $('mzShow').onclick = mzOpen;
 // ----- komu který systém pomáhá: pořadí systémů pro stranu nebo koalici -----
 // Katalog systémů: základní varianty a vzory podle zemí; hlasy zůstávají stejné.
 function bwCatalog(){
-  const y = state.year, ry = refYear(y), K = [], add = (n0, set) => { const n = isRR(ry) ? n0.replace('celá země', 'české země celkem') : n0; const st = Object.assign({}, set); if (sysOff(y, st.system) || (isHist(ry) && NOHIST.includes(st.system))) return; if (st.area === 'custom' && (isOld(ry) || isRR(ry))) return; if (st.area === 'zeme' && isRR(ry)) return; K.push({ n, set: st }); };
+  const y = state.year, ry = refYear(y), K = [], add = (n0, set) => { const n = isRR(ry) ? n0.replace('celá země', 'české země celkem') : n0; const st = Object.assign({}, set); if (sysOff(y, st.system) || (isHist(ry) && NOHIST.includes(st.system))) return; if (st.area === 'custom' && isRR(ry)) return; if (st.area === 'zeme' && isRR(ry)) return; K.push({ n, set: st }); };
   add('Skutečná pravidla', { system: 'actual' });
   [['dhondt', "D’Hondt"], ['sl', 'Sainte-Laguë'], ['hare', 'Hare']].forEach(([m, mn]) => add(`Poměrný, celá země, ${mn}`, { system: 'pr', area: 'nat', method: m }));
   add('Poměrný, celá země, bez klauzule', { system: 'pr', area: 'nat', method: 'sl', thrMode: 'custom', thr: { party: 0, c2: 0, c3: 0, c4: 0 } });
@@ -4780,7 +4997,7 @@ function sumParts(st, r){
   const s = st.system, p = [], cfgA = r.cfg.area;
   p.push([isCustomYear(st.year) ? 'vlastní výsledek (rozložení ' + refYear(st.year) + ')' : 'volby ' + st.year, isCustomYear(st.year) ? 'customCard' : 'yearCard']);
   const pz = PRESETS.find(x => x.id === st.preset); if (pz) p.push(['podle vzoru: ' + pz.n + (presetModified(pz) ? ' (upraveno)' : ''), 'presetCard']);
-  p.push([s === 'actual' && st.law ? 'zákon ' + ({ '1995': 'z roku 1995', '2002': 'č. 37/2002 Sb.', '2021': 'č. 189/2021 Sb.' })[st.law] : s === 'mmm' && st.mixType === 'hu' ? 'smíšený s kompenzací' : s === 'mmp' && st.overhang === 'cap' ? 'smíšený kompenzační bez převislých mandátů' : SYSN[s], 'sysCard']);
+  p.push([s === 'actual' && st.law ? 'zákon ' + ({ '1920': 'z roku 1920', '1925': 've znění z roku 1925', '1935': 've znění z roku 1935', '1995': 'z roku 1995', '2002': 'č. 37/2002 Sb.', '2021': 'č. 189/2021 Sb.' })[st.law] : s === 'mmm' && st.mixType === 'hu' ? 'smíšený s kompenzací' : s === 'mmp' && st.overhang === 'cap' ? 'smíšený kompenzační bez převislých mandátů' : SYSN[s], 'sysCard']);
   if (s === 'pr' || s === 'mmm' || s === 'mmp') p.push([METH[st.method], 'prCard']);
   if (s === 'pr' || s === 'mmm') p.push([cfgA === 'nat' ? 'celá ČR jedním obvodem' : cfgA === 'kraje' ? 'po krajích' : cfgA === 'zeme' ? 'po zemích' : r.ndPREff + ' poměrných obvodů', s === 'pr' ? 'prCard' : 'mixCard']);
   if (s === 'mmp') p.push([cfgA === 'kraje' ? 'vyrovnání po krajích' : cfgA === 'zeme' ? 'vyrovnání po zemích' : cfgA === 'custom' ? 'vyrovnání v ' + r.ndPREff + ' obvodech' : 'vyrovnání celostátně', 'mixCard']);
@@ -4794,7 +5011,8 @@ function sumParts(st, r){
   if (s === 'pr' && cfgA !== 'nat' && st.comp > 0) p.push([st.comp + ' vyrovnávacích mandátů (' + METH[st.compMethod || 'sl'] + ')', 'prCard']);
   if ((s === 'pr' || s === 'mmm') && cfgA !== 'nat' && st.thrReg > 0) p.push([(cfgA === 'zeme' ? 'zemská' : 'krajská') + ' výjimka ' + st.thrReg + ' %', 'thrCard']);
   if (r.cfg.zemeDist && DSYS.includes(s) && r.cfg.dmode !== 'senate') p.push(['obvody v hranicích zemí', 'distCard']);
-  if (hasRunoff(st)) { const two = !prefSys(s); p.push([(two ? 'druhé kolo' : 'preference') + (roManual(st) ? ': vlastní nastavení' : ' odhadem z dat'), 'runoffCard']); }
+  if (r.res?.extra.recordedRunoff) p.push(['zaznamenané druhé kolo', 'resCard']);
+  else if (hasRunoff(st)) { const two = !prefSys(s); p.push([(two ? 'druhé kolo' : 'preference') + (roManual(st) ? ': vlastní nastavení' : ' odhadem z dat'), 'runoffCard']); }
   if (r.S !== SEATS0(refYear(st.year))) p.push([r.S + ' poslanců', 'seatsCard']);
   if (r.coals.length) p.push(['koalice ' + r.coals.map(g => g.join(' + ')).join('; '), 'coalCard']);
   if (r.sw) p.push([`přesun ${r.sw.pp.toLocaleString('cs-CZ')} p. b. od ${r.sw.from} k ${r.sw.to}`, 'swingCard']);
@@ -5525,7 +5743,7 @@ function renderCore(pre){
   $('ndPRWrap').classList.toggle('hidden', state.area!=='custom' || run.noCustom);
   { const cb = $('area').querySelector('[data-v="custom"]'); cb.disabled = false; cb.style.opacity = 1;
     const rr = isRR(state.year); cb.classList.toggle('hidden', rr); $('area').querySelector('[data-v="zeme"]').classList.toggle('hidden', rr);
-    $('area').querySelector('[data-v="nat"]').textContent = rr ? 'Celé české země' : 'Celá ČR'; $('area').querySelector('[data-v="kraje"]').textContent = rr ? 'Po zemích' : 'Kraje'; }
+    $('area').querySelector('[data-v="nat"]').textContent = rr ? 'Celé české země' : isHist(state.year) ? 'Jeden společný obvod' : 'Celá ČR'; $('area').querySelector('[data-v="kraje"]').textContent = rr ? 'Po zemích' : 'Kraje'; }
   $('areaNote').textContent = '';
   if (s === 'mmp') $('areaNote').textContent = (($('areaNote').textContent || '') + ' U kompenzačního systému volíš, kde se počítá poměrný nárok, od kterého se odečtou vyhrané obvody.').trim();
   $('ndPR').min = minD; $('ndPR').max = Math.min(maxU, prSeats); $('ndPR').value = ndPREff; $('o_ndPR').textContent = ndPREff;
@@ -5550,7 +5768,7 @@ function renderCore(pre){
     $('avPartWrap').classList.toggle('hidden', !pf); $('avPart').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === '1') === !!state.avPart)); $('runoffCard').querySelector('h2').textContent = pf ? 'Pořadí preferencí' : 'Druhé kolo'; $('roIntro').textContent = pf ? 'Voliči seřadí strany. Když se strana vyřadí, její hlasy přejdou na stranu, kterou voliči uvedli jako další. Všechny hlasy se přenesou (jako v Austrálii, kde je pořadí povinné). Kam přejdou, Pokud-li odhaduje ze směru přesunů ve druhých kolech senátních voleb a ze zvažování stran v průzkumech. Ve vlastním nastavení se hlasy rozdělí v poměru bodů sympatií (výchozí body jsou z průzkumů, u voleb 1996–2013 ze senátních voleb); účast tu roli nehraje.' : RO_INTRO;
     if (pf && state.avPart) $('roIntro').textContent = $('roIntro').textContent.replace('Všechny hlasy se přenesou (jako v Austrálii, kde je pořadí povinné).', 'Pořadí je volitelné (jako v Irsku), proto část hlasů propadne.').replace('; účast tu roli nehraje', '; účast určuje, kolik hlasů pokračuje');
     if (isHist(state.year)) $('roIntro').textContent = pf ? 'Voliči seřadí strany. Když se strana vyřadí, její hlasy přejdou na pokračující strany v poměru bodů sympatií, které nastavíš. ' + (state.avPart ? 'Pokračuje jen tolik hlasů, kolik určuje účast.' : 'Všechny hlasy se přenesou.') : 'Když v obvodu nikdo nezíská nadpoloviční většinu, utkají se ve druhém kole dvě nejsilnější strany. Voliči obou finalistů přijdou znovu všichni. Kolik voličů ostatních stran přijde a jak se rozdělí, nastavíš v této kartě.'; }
-  $('runoffCard').classList.toggle('hidden', !hasRunoff(state));
+  $('runoffCard').classList.toggle('hidden', !hasRunoff(state) || !!res.extra.recordedRunoff);
   $('nd').min = minD; $('nd').max = Math.min(maxD, fSeats); $('nd').value = ndEff; $('o_nd').textContent = ndEff;
   $('ndAuto').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v==='auto') === !state.nd));
   const old = GEO.shp[state.year] !== GEO.shpF;
@@ -5586,7 +5804,7 @@ function renderCore(pre){
   $('bonusSeats').max = Math.round(S/2);
   $('fptpSeats').min = minD; $('fptpSeats').max = S - 10; $('fptpSeats').value = run.cfg.fptpSeats; $('o_fptp').textContent = run.cfg.fptpSeats + ' ' + plural(run.cfg.fptpSeats, 'obvod', 'obvody', 'obvodů'); $('fptpNote').textContent = (run.cfg.dmode === 'senate' ? 'Skutečné senátní obvody, každý volí jednoho poslance. ' : 'Každý obvod volí jednoho poslance. ') + 'Zbylých ' + (S - run.cfg.fptpSeats) + ' z ' + S + ' mandátů se dělí poměrně.'; { const rr = isRR(state.year) || run.cfg.dmode === 'senate'; $('fptpSeats').disabled = rr; $('fptpSeats').closest('div').style.opacity = rr ? .45 : 1; }
   const d = Engine.dobovaKlauzule(state.year);
-  $('thrNote').textContent = state.thrMode==='dobove' && state.year === 1946 ? 'V roce 1946 zákon klauzuli ani jinou podmínku pro rozdělení mandátů neznal.' : state.thrMode==='dobove' && isHist(state.year) ? `V roce ${state.year} zákon uzavírací klauzuli neznal. U skutečných pravidel ale do druhého skrutinia postupovaly jen strany, které splnily zákonnou podmínku (viz „Jak Pokud-li počítá“).` : state.thrMode==='dobove' ? `${isCustomYear(state.year) ? 'Podle současného zákona' : 'V roce ' + state.year}: strany ${d.party} %, dvojkoalice ${d.c2} %, trojkoalice ${d.c3} %${d.c4!==d.c3?', větší koalice '+d.c4+' %':''}.` : `Teď: strany ${state.thr.party} %, dvojkoalice ${state.thr.c2} %, větší koalice ${state.thr.c3} %${state.thr.c4 != null && state.thr.c4 !== state.thr.c3 ? ', koalice čtyř a více stran ' + state.thr.c4 + ' %' : ''}. Hranice platí pro celostátní výsledek, nebo podle volby výše pro každý obvod zvlášť.`;
+  $('thrNote').textContent = state.thrMode==='dobove' && state.year === 1946 ? 'V roce 1946 zákon klauzuli ani jinou podmínku pro rozdělení mandátů neznal.' : state.thrMode==='dobove' && isHist(state.year) ? `V roce ${state.year} zákon uzavírací klauzuli neznal. U skutečných pravidel ale do druhého skrutinia postupovaly jen strany, které splnily zákonnou podmínku (viz „Jak Pokud-li počítá“).` : state.thrMode==='dobove' ? `${isCustomYear(state.year) ? 'Podle současného zákona' : 'V roce ' + state.year}: strany ${d.party} %, dvojkoalice ${d.c2} %, trojkoalice ${d.c3} %${d.c4!==d.c3?', větší koalice '+d.c4+' %':''}.` : `Teď: strany ${state.thr.party} %, dvojkoalice ${state.thr.c2} %, trojkoalice ${state.thr.c3} %${state.thr.c4 != null && state.thr.c4 !== state.thr.c3 ? ', koalice čtyř a více stran ' + state.thr.c4 + ' %' : ''}. Hranice platí pro celostátní výsledek, nebo podle volby výše pro každý obvod zvlášť.`;
   $('explain').textContent = (isCustomYear(state.year) && s === 'actual' ? 'Pravidla platná od roku 2021 (Imperiali v krajích a celostátní dorovnání) použitá na vlastní výsledek.' : state.year === 1946 && s === 'actual' && !state.law ? 'Zákon č. 67/1946 Sb.: v prvním skrutiniu se mandáty dělily ve volebních krajích (Hareova kvóta), ve druhém zvlášť v Čechách, na Moravě se Slezskem a na Slovensku ze zbytků hlasů. Klauzule ani jiná podmínka neplatila. Kandidovat ale mohly jen strany povolené po válce a volit nesměli občané německé a maďarské národnosti.' : isRR(state.year) && s === 'actual' ? 'Říšský řád volební z roku 1907: každý obvod volil jednoho poslance. Kdo nezískal nadpoloviční většinu platných hlasů, utkal se v užší volbě s druhým nejsilnějším kandidátem.' : isRR(state.year) && RR_MIX(s) ? SYS_TEXT[s] + ' U voleb do Říšské rady se volí ve 194 skutečných obvodech a z kandidátek se přidává stejný počet mandátů (194), sněmovna má tedy 388 míst.' : isHist(state.year) && s === 'actual' && !state.law ? 'Řád volení z roku 1920 ve znění platném v roce voleb: v prvním skrutiniu se mandáty dělily ve volebních krajích, ve druhém a třetím ze zbytků hlasů v celé republice. ' + (state.cz !== false ? 'Teď se počítá jen s českými zeměmi.' : 'Skutečné rozdělení mandátů zopakuje přesně, v roce 1920 s odchylkou o jeden mandát u dvou maďarských stran.') : SYS_TEXT[s]) + ((s==='pr'||s==='mmm') && state.area!=='nat' && state.thrLevel==='district' ? ' Klauzule se teď počítá v každém obvodu zvlášť, takže regionálně silná strana může získat mandáty i bez celostátních pěti procent.' : '');
   { const lw = s === 'actual' ? (state.law || '') : '', ry = refYear(state.year), L = { '1995': 'z roku 1995', '2002': 'č. 37/2002 Sb.', '2021': 'č. 189/2021 Sb.', '1920': 'č. 123/1920 Sb. (řád volení)', '1925': 'č. 123/1920 Sb. ve znění zákona č. 205/1925 Sb.', '1935': 'č. 123/1920 Sb. ve znění zákona č. 58/1935 Sb.' };
     $('lawWrap').classList.toggle('hidden', s !== 'actual' || isRR(state.year)); $('law').value = state.law || '';
@@ -5619,7 +5837,7 @@ function renderCore(pre){
   $('seats').value = S; $('o_seats').textContent = S; $('seats').disabled = isRR(state.year); $('seats').closest('div').style.opacity = isRR(state.year) ? .45 : 1;
   $('seatsPre').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === S));
   $('kvWrap').classList.toggle('hidden', !isHist(state.year) || isRR(state.year)); $('kvotes').checked = !!state.kvotes;
-  $('czWrap').classList.toggle('hidden', !isHist(state.year) || isRR(state.year)); $('czOnly').checked = state.cz === false; $('czTxt').textContent = state.year === 1946 ? 'Přidat Slovensko – jen jako celek, pro srovnání s celostátním výsledkem' : 'Přidat Slovensko a Podkarpatskou Rus – jen přibližně, pro srovnání s celostátním výsledkem';
+  $('czWrap').classList.toggle('hidden', !isHist(state.year) || isRR(state.year)); $('czOnly').checked = state.cz === false; $('czTxt').textContent = state.year === 1920 ? 'Zahrnout také Slovensko' : state.year === 1946 ? 'Přidat Slovensko – jen jako celek, pro srovnání s celostátním výsledkem' : 'Přidat Slovensko a Podkarpatskou Rus – jen přibližně, pro srovnání s celostátním výsledkem';
   $('seatsNote').textContent = state.year === 1946 && S === S0 ? (state.cz !== false ? 'Ústavodárné Národní shromáždění mělo 300 poslanců, z toho 231 za české země (150 za Čechy, 81 za Moravu a Slezsko).' : 'Ústavodárné Národní shromáždění mělo 300 poslanců: 231 za české země a 69 za Slovensko.') : isHist(state.year) ? (S === S0 ? (state.year === 1920 ? 'Sněmovna měla 300 poslanců, v roce 1920 se ale volilo jen 281: na Těšínsku a Podkarpatské Rusi se nevolilo.' : 'Poslanecká sněmovna Národního shromáždění měla 300 poslanců.') : `Na jednoho poslance připadá zhruba ${fmtN(Math.round(Engine.national(Y).T / S))} platných hlasů (při ${S0} poslancích ${fmtN(Math.round(Engine.national(Y).T / S0))}).`) : S === 200 ? (isCNR(state.year) ? 'Česká národní rada měla 200 poslanců. Od roku 1993 to byla Poslanecká sněmovna.' : 'Skutečná Poslanecká sněmovna má 200 poslanců.') : `Na jednoho poslance připadá zhruba ${fmtN(Math.round(Engine.national(Y).T / S))} platných hlasů (při 200 poslancích ${fmtN(Math.round(Engine.national(Y).T / 200))}).`;
   // přesun hlasů
   {
@@ -5636,7 +5854,7 @@ function renderCore(pre){
   {
     const P = DD.Y[state.year].p, ps = Object.keys(P).sort((a,b)=>Engine.national(DD.Y[state.year]).v[b]-Engine.national(DD.Y[state.year]).v[a]).filter(p => DD.Y[state.year].units.some(u => u.v && u.v[p]));
     const senOk = refYear(state.year) >= 2002, fS = run.fSeats;
-    $('gerry').innerHTML = `<option value="">Vyrovnané (nestranné)</option>` + (senOk && fS >= 81 ? `<option value="__sen"${run.cfg.dmode === 'senate' ? ' selected' : ''}>Skutečné senátní obvody (81)</option>` : '') + ps.map(p => `<option value="${p}"${p===run.cfg.gerry?' selected':''}>Ve prospěch: ${p}</option>`).join('');
+    $('gerry').innerHTML = `<option value="">Vyrovnané (nestranné)</option>` + (senOk && (mixS ? S >= 91 : fS >= 81) ? `<option value="__sen"${run.cfg.dmode === 'senate' ? ' selected' : ''}>Skutečné senátní obvody (81)</option>` : '') + ps.map(p => `<option value="${p}"${p===run.cfg.gerry?' selected':''}>Ve prospěch: ${p}</option>`).join('');
     let gn = '';
     if (run.cfg.gerry && res.extra && res.extra.units) {
       const fair = FAIR || runFor(Object.assign({}, state, { gerry: '' })), a = fair.res.R[run.cfg.gerry] || 0, b = res.R[run.cfg.gerry] || 0;
@@ -5689,12 +5907,20 @@ function renderCore(pre){
   const sorted = Object.keys(R).sort((a,b)=>R[b]-R[a]);
   const top = sorted[0], need = Math.floor(total/2)+1;
   const LAWN = { '1995': 'pravidla zákona z roku 1995', '2002': 'pravidla zákona č. 37/2002 Sb.', '2021': 'pravidla zákona č. 189/2021 Sb.', '1920': 'řád volení z roku 1920', '1925': 'řád volení ve znění z roku 1925', '1935': 'řád volení ve znění z roku 1935' };
-  const sysName = (s === 'actual' && state.law ? LAWN[state.law] : s === 'mmm' && state.mixType === 'hu' ? 'smíšený s kompenzací' : s === 'mmp' && state.overhang === 'cap' ? 'smíšený kompenzační bez převislých mandátů' : SYSN[s]) + (S !== S0 ? `, ${S} poslanců` : '') + (czo ? ', jen české země' : isRR(state.year) ? '' : isHist(state.year) ? ', celá ČSR (Slovensko a Podkarpatská Rus jen přibližně)' : '');
+  const sysName = (s === 'actual' && state.law ? LAWN[state.law] : s === 'mmm' && state.mixType === 'hu' ? 'smíšený s kompenzací' : s === 'mmp' && state.overhang === 'cap' ? 'smíšený kompenzační bez převislých mandátů' : SYSN[s]) + (S !== S0 ? `, ${S} poslanců` : '') + (czo ? ', jen české země' : isRR(state.year) ? ', jen české země' : isHist(state.year) ? (state.year === 1946 || state.year === 1920 ? ', české země a Slovensko' : ', české země, Slovensko a Podkarpatská Rus') : '');
   const czMode = !!(czo && czo.cz);
   $('resTitle').textContent = isCustomYear(state.year) ? `Vlastní výsledek (rozložení podle voleb ${refYear(state.year)}): ${sysName}` : `Volby ${state.year}: ${sysName}`;
-  $('sheetSum').textContent = $('resTitle').textContent;
+  $('sheetSum').textContent = orthoOriginalText($('resTitle'));
   const pz = PRESETS.find(x => x.id === state.preset);
   $('resSub').textContent = [unfilled > 0 ? `neobsazeno ${unfilled}` : '', isCustomYear(state.year) ? 'projekce, ne skutečný výsledek' : '', pz ? 'podle vzoru: ' + pz.n + (presetModified(pz) ? ' (upraveno)' : '') : '', s==='actual' && !state.law && !coals.length && !run.sw && S===S0 && !isCustomYear(state.year) && !auOn(state) ? (isHist(state.year) ? (czo ? 'jen české země' : state.year === 1920 ? 'skoro přesně, srovnej se sloupcem Skutečně' : 'shoduje se se skutečností') : 'shoduje se se skutečností') : '', coals.length ? 's předvolebními koalicemi' : '', run.sw ? 's přesunem hlasů' : '', auOn(state) ? 's nedemokratickými prvky' : ''].filter(Boolean).join(' · ');
+  if (isRR(state.year) && res.extra.units && ((s === 'trs') || res.extra.rrModel)) {
+    const ds = res.extra.units.units, original = DATA.Y[state.year].units;
+    const different = ds.filter(d => d.w !== original[d.m[0]].aw).length;
+    const recorded = ds.filter(d => d.r2?.real).length;
+    const estimated = ds.filter(d => d.r2 && !d.r2.real).length;
+    $('resSub').textContent = 'Druhá kola · skutečná data ' + recorded + ' · odhad ' + estimated
+      + ' · jiný vítězný proud v ' + different + ' z ' + ds.length + ' obvodů.';
+  }
   renderMap(DD, res);
   $('legend').innerHTML = sorted.map(p=>`<button class="lg" data-p="${p}" aria-pressed="false"><span class="sw" style="background:${col(p)}"></span>${p} <b data-k="l:${p}" data-n="${R[p]}">${R[p]}</b></button>`).join(''); tweenNums($('legend'));
 
@@ -5719,7 +5945,7 @@ function renderCore(pre){
     const sp = 100*se/total;
     const inQ = res.Q.includes(p);
     const sub = name(p) !== p;
-    h += `<tr${sub ? ' class="haslsub"' : ''}><td><span class="sw" style="background:${col(p)}"></span><span class="long">${name(p)}</span><span class="short">${p}</span>${(!inQ && s!=='fptp' && s!=='actual' && !se && state.thrLevel!=='district')?' <span class="note">(pod klauzulí)</span>':''}</td><td>${fmtPct(v)}</td><td><b data-k="t:${p}" data-n="${se}">${se}</b></td>${showSplit?`<td>${res.extra.split.fptp[p]||0}</td><td>${res.extra.split.pr[p]||0}</td>`:''}<td>${se ? fmtN(Math.round(res.votes[p]/se)) : '–'}</td><td>${a}</td><td class="${S===S0&&!czo?(df>0?'pos':df<0?'neg':''):''}">${S!==S0||czo?'–':(df>0?'+':'')+(df||'0')}</td><td class="barscol"><div class="bars"><i style="width:${Math.min(100,v*2)}%;background:${col(p)};opacity:.45"></i><i style="width:${Math.min(100,sp*2)}%;background:${col(p)}"></i></div></td></tr>`;
+    h += `<tr${sub ? ' class="haslsub"' : ''}><td>${se ? `<button type="button" class="party-choice" data-coal-party="${p}" aria-pressed="${post.includes(p)}">` : ''}<span class="sw" style="background:${col(p)}"></span><span class="long">${name(p)}</span><span class="short">${p}</span>${se ? '</button>' : ''}${(!inQ && s!=='fptp' && s!=='actual' && !se && state.thrLevel!=='district')?' <span class="note">(pod klauzulí)</span>':''}</td><td>${fmtPct(v)}</td><td><b data-k="t:${p}" data-n="${se}">${se}</b></td>${showSplit?`<td>${res.extra.split.fptp[p]||0}</td><td>${res.extra.split.pr[p]||0}</td>`:''}<td>${se ? fmtN(Math.round(res.votes[p]/se)) : '–'}</td><td>${a}</td><td class="${S===S0&&!czo?(df>0?'pos':df<0?'neg':''):''}">${S!==S0||czo?'–':(df>0?'+':'')+(df||'0')}</td><td class="barscol"><div class="bars"><i style="width:${Math.min(100,v*2)}%;background:${col(p)};opacity:.45"></i><i style="width:${Math.min(100,sp*2)}%;background:${col(p)}"></i></div></td></tr>`;
     if (sub) h += `<tr class="lsubrow"><td colspan="${showSplit ? 9 : 7}"><div>${name(p)}</div></td></tr>`;
   });
   const other = 100 - parties.reduce((a,p)=>a+100*res.votes[p]/res.T,0);
@@ -5729,7 +5955,7 @@ function renderCore(pre){
   if (res.extra && res.extra.bonus && res.extra.bonus.bonus) note += ` Bonus pro ${res.extra.bonus.winner}: ${res.extra.bonus.bonus} mandátů.`;
   if (s==='mmp') note += res.extra.overhang ? ` Převislé mandáty: ${res.extra.overhang}, sněmovna má ${total} členů.` : ' Žádné převislé mandáty.';
   if (isOld(state.year) && (s==='pr' || s==='mmm') && run.cfg.area==='kraje') note += ' V roce '+state.year+' se počítá s osmi tehdejšími kraji.';
-  if (isRR(state.year)) note += s === 'actual' ? ' Vítězové obvodů a druhá kola jsou podle dat (pracovní konsolidace, viz „Jak Pokud-li počítá“).' : ' Ostatní systémy počítají s hlasy z 1. kola.' + (s === 'pr' && run.cfg.area === 'kraje' ? ' Mandáty se dělí po zemích: Čechy 130, Morava 49, Slezsko 15.' : '');
+  if (isRR(state.year)) note += s === 'trs' ? ' S původními hlasy se používají zaznamenaní finalisté, hlasy druhého kola a vítězové. Odhad se použije v obvodech se změněnými hlasy.' : s === 'actual' && !res.extra.rrModel ? ' Vítězové obvodů a druhá kola jsou podle dat (pracovní konsolidace, viz „Jak Pokud-li počítá“).' : ' Ostatní systémy počítají s hlasy z 1. kola.' + (s === 'pr' && run.cfg.area === 'kraje' ? ' Mandáty se dělí po zemích: Čechy 130, Morava 49, Slezsko 15.' : '');
   else if (isHist(state.year) && (s==='pr' || s==='mmm') && run.cfg.area==='kraje') note += ' Mandáty se dělí ve volebních krajích s počty poslanců podle tehdejšího zákona; Slovensko a Podkarpatská Rus jsou každá jeden celek, protože výsledky po krajích nemáme.';
   if (czo && czo.cz) note += ` Počítá se jen s českými zeměmi a jejich ${czo.S} mandáty, i u skutečných pravidel: druhé a třetí skrutinium sčítá jen zbytky z českých krajů. Skutečné výsledky jsou známé jen za celou republiku, proto sloupec „Skutečně“ zůstává prázdný. Slovensko a Podkarpatskou Rus pro srovnání přidáš v části Velikost sněmovny.`;
   else if (czo) note += ` Počítá se jen s českými zeměmi (${czo.S} z ${czo.all} mandátů): výsledky po soudních okresech jsou jen za české země, Slovensko a Podkarpatská Rus proto v tomto systému chybějí.${(res.extra.units && res.extra.units.units) ? ` Počet obvodů se zmenšil ve stejném poměru jako sněmovna: ${res.extra.units.units.length} ${plural(res.extra.units.units.length, 'obvod', 'obvody', 'obvodů')}.` : ''} Sloupec „Skutečně“ se proto nedá porovnat.`;
@@ -5865,11 +6091,15 @@ coalitionLink.onclick = () => setPage('coal');
 $('resCard').append(coalitionLink, $('settingsSummary'));
 $('settingsSummary').append($('resSum'));
 partyResults.append($('allocMore'));
+const analysisHub = document.createElement('section');
+analysisHub.id = 'analysisHub';
+resultsPane.append(analysisHub);
 const pageCards = {
+  analysis: [analysisHub],
   sim: [$('resCard'), partyResults],
   parties: [partyResults, $('metrics')],
   map: [$('mapCard'), $('unitsCard'), $('compCard')],
-  coal: [coalitionAnalysis],
+  coal: [$('resCard'), coalitionAnalysis],
   comparison: [$('cmpCard')],
   years: [$('yearsCard')],
   votes: [$('svCard')],
@@ -5881,6 +6111,57 @@ const compareCoal = document.createElement('button');
 compareCoal.className='chip'; compareCoal.textContent='Vybrat koalici';
 $('bwT').closest('.svsel').after(compareCoal);
 compareCoal.onclick = () => setPage('coal');
+const pageNames = {
+  compare:'Komu který systém pomáhá?', comparison:'Srovnání dvou nastavení',
+  years:'Napříč volbami', votes:'Přesun hlasů mezi stranami', uncertainty:'Nejistota výsledku',
+  parties:'Strany a mandáty', export:'Export a metodika'
+};
+const navPaths = {
+  sim:'M3 19a9 9 0 0 1 18 0M7 19a5 5 0 0 1 10 0M12 10V7M5 14l3 2m11-2-3 2',
+  map:'m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2ZM9 3v15m6-12v15',
+  coal:'M14 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm-9 12v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5',
+  analysis:'M3 20h18M6 16v-4m6 4V8m6 8V4',
+  lessons:'M12 6C8 3 5 3 2 4v14c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-6-1-10 2Zm0 0v14'
+};
+function lineIcon(path,viewBox='0 0 24 24'){
+  return '<svg aria-hidden="true" focusable="false" viewBox="'+viewBox+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+}
+for(const button of $('sections').querySelectorAll('button')){
+  button.insertAdjacentHTML('afterbegin',lineIcon(navPaths[button.dataset.page]));
+}
+const analysisBack = document.createElement('button');
+analysisBack.className='textAction'; analysisBack.textContent='‹ Všechny analýzy';
+analysisBack.onclick=()=>setPage('analysis');
+$('statHead').prepend(analysisBack);
+const analyticalChoices = [
+  ['compare','Jak pravidla mění zisk strany?','Porovnat mandáty jedné strany nebo koalice podle různých pravidel.','M4 28h12m-12-8h24M4 12h16m23 16h9m-9-8h16m-16-8h21'],
+  ['comparison','Jak se liší dvě sněmovny?','Uložit vlastní variantu a srovnat ji s dalším pokusem.','M2 28a15 15 0 0 1 30 0m-24 0a9 9 0 0 1 18 0m12 0a15 15 0 0 1 30 0m-24 0a9 9 0 0 1 18 0'],
+  ['years','Co udělají stejná pravidla v jiných letech?','Přepočítat celou řadu voleb.','M4 30h62M8 26V13m9 13V9m9 17V19m9 7V11m9 15V17m9 9V7m9 19V12'],
+  ['votes','Co změní přesun hlasů?','Zvolit dvě strany a sledovat, kdy se změní počet křesel.','M4 30h62M6 26h12v-4h13v-5h12v-6h10V7h11'],
+  ['uncertainty','Jak jistý je výsledek?','Zkoumat rozpětí mandátů při odchylkách hlasování.','M4 29c16 0 19-23 32-23s15 23 30 23M21 29V19m14 10V7m14 22V18']
+];
+for(const [target,title,description,diagram] of analyticalChoices){
+  const button=document.createElement('button');
+  button.className='analysisChoice';
+  button.innerHTML=lineIcon(diagram,'0 0 72 36')+'<strong>'+title+'</strong><span>'+description+'</span>';
+  button.onclick=()=>setPage(target);
+  analysisHub.append(button);
+}
+function actionButton(label,action){
+  const button=document.createElement('button'); button.className='textAction';
+  button.textContent=label; button.onclick=action; return button;
+}
+const resultsActions=document.createElement('div'); resultsActions.className='resultActions';
+resultsActions.append(actionButton('Podrobnosti a ukazatele',()=>setPage('parties')),actionButton('Stáhnout výsledek',()=>{setPage('export'); exportMenu.open=true;}));
+partyResults.append(resultsActions);
+$('mapCard').append(actionButton('Stáhnout mapu (PNG)',()=>$('exMap').click()));
+document.querySelector('.project').before(actionButton('Metodika a export',()=>setPage('export')));
+const mapVisual=document.createElement('div'); mapVisual.className='mapVisual';
+const drawing=document.createElement('div'); drawing.className='mapDrawing';
+$('mapCard').insertBefore(mapVisual,$('map').closest('.mapwrap'));
+drawing.append($('map').closest('.mapwrap'),$('carto'),$('mapLegend'),$('insets'));
+mapVisual.append(drawing,$('mapInfo'));
+
 const examples = document.createElement('details');
 examples.innerHTML = '<summary>Země a ukázkové scénáře</summary>';
 examples.append(...Array.from($('presetCard').children).slice(1));
@@ -5943,6 +6224,7 @@ function resumeSession(snapshot){
 }
 function setPage(next, record = true){
   if (next !== view) {
+    if (next === 'lessons' && typeof restoreOriginalLab === 'function') restoreOriginalLab();
     if (view === 'lessons') {
       lessonSession = captureSession();
       if (simSession) resumeSession(simSession);
@@ -5969,28 +6251,91 @@ function setPage(next, record = true){
 }
 function updateSections(){
   document.body.dataset.view = view;
+  const primary = document.querySelector('#sections [data-page="' + view + '"]') ? view : 'analysis';
   document.querySelectorAll('#sections [data-page]').forEach(b => {
-    if (b.dataset.page === view) b.setAttribute('aria-current','page');
+    if (b.dataset.page === primary) b.setAttribute('aria-current','page');
     else b.removeAttribute('aria-current');
   });
   const lesson = view === 'lessons', activeLesson = lesson && !!state.les;
-  const shown = new Set(lesson ? [$('lesCard'), ...(activeLesson
-    ? [$('resCard'),$('mapCard'),coalitionAnalysis,$('mcCard'),$('svCard')] : [])] : pageCards[view]);
-  const legendHost = view === 'coal' ? coalitionAnalysis : $('resCard');
-  if ($('legend').parentNode !== legendHost) {
-    const before = view === 'coal' ? $('postMore') : coalitionLink;
-    before.before($('legend'), $('coalBar'));
-  }
+  const shown = new Set(lesson ? (typeof lessonVisibleCards === 'function' ? lessonVisibleCards() :
+    [$('lesCard'), ...(activeLesson ? [$('resCard'),$('mapCard'),coalitionAnalysis,$('mcCard'),$('svCard')] : [])]) : pageCards[view]);
   if (view === 'coal') $('postMore').open = true;
-  coalitionLink.hidden = lesson;
+  coalitionLink.hidden = lesson || view === 'coal';
   for (const card of resultsPane.children) card.classList.toggle('offview',!shown.has(card));
   $('quick').hidden = view !== 'sim';
-  $('statHead').hidden = lesson || view === 'sim' || view === 'compare';
-  $('pageTitle').textContent = document.querySelector('#sections [aria-current="page"]').textContent;
+  $('statHead').hidden = lesson || view === 'sim';
+  $('pageTitle').textContent = pageNames[view] || document.querySelector('#sections [aria-current="page"]').textContent;
+  analysisBack.hidden = primary !== 'analysis' || view === 'analysis';
 }
 $('sections').onclick = e => { const b=e.target.closest('[data-page]'); if(b) setPage(b.dataset.page); };
 window.addEventListener('popstate', () => setPage(requestedPage(), false));
+const systemRadios = Array.from(document.querySelectorAll('input[name=sys]'));
+const systemPicker = $('allSystems');
+const systemFamilies = [
+  ['Výchozí', ['actual']],
+  ['Poměrné', ['pr', 'stv']],
+  ['Většinové', ['fptp', 'trs', 'av']],
+  ['Smíšené', ['mmm', 'mmp']],
+  ['Další vícemandátové', ['sntv']]
+];
+for (const [label, ids] of systemFamilies) {
+  const group = document.createElement('optgroup');
+  group.label = label;
+  for (const id of ids) {
+    const radio = systemRadios.find(r => r.value === id);
+    group.append(new Option(radio.closest('.sys').querySelector('b').textContent, id));
+  }
+  systemPicker.append(group);
+}
+systemPicker.onchange = () => {
+  const radio = systemRadios.find(r => r.value === systemPicker.value);
+  if (radio && !radio.disabled) radio.click();
+};
+function historicalScope(year, cz, result){
+  if (year >= 1969) return '';
+  if (isRR(year) || cz !== false) return 'Výsledky jen za české země.';
+  if (result?.extra?.czOnly) return 'Pro tento systém jsou podrobná data jen za české země.';
+  return year === 1946 || year === 1920 ? 'Zahrnuto také Slovensko.' : 'Zahrnuty také Slovensko a Podkarpatská Rus.';
+}
+function yearFacts(year, cz, result){
+  if (year >= 2002 && year <= 2025) return '';
+  const units = isRR(year) ? 'Nejmenší jednotkou je původní jednomandátový obvod.'
+    : year === 1946 ? 'Nejmenší jednotkou v českých zemích je politický okres nebo pražský obvod.'
+    : isHist(year) ? 'Nejmenší jednotkou v českých zemích je soudní okres.'
+    : 'Nejmenší jednotkou je okres nebo pražský obvod.';
+  return [historicalScope(year, cz, result), units, 'Podrobnost dat omezuje některá nastavení obvodů.'].filter(Boolean).join(' ');
+}
+function refreshRuleControls(){
+  const stamp = yearFacts(refYear(state.year), state.cz, RUN?.res);
+  $('yearFacts').textContent = stamp;
+  $('yearFacts').hidden = !stamp;
+  systemPicker.value = state.system;
+  for (const option of systemPicker.options) option.disabled = systemRadios.find(r => r.value === option.value).disabled;
+  const c4 = state.thr.c4 ?? state.thr.c3;
+  $('t_c4').value = c4;
+  $('o_c4').textContent = c4.toLocaleString('cs-CZ') + ' %';
+  const rr = isRR(state.year);
+  $('seatsPre').hidden = rr;
+  $('seatsCard').hidden = rr;
+  $('gerry').closest('label').hidden = rr;
+  $('gerryNote').hidden = rr;
+  $('zemeDist').closest('label').hidden = rr;
+  if (rr) {
+    $('ndAuto').classList.add('hidden');
+    $('nd').disabled = true;
+    $('nd').closest('div').style.opacity = .45;
+  }
+  const bonusReplacesComp = state.system === 'pr' && ['fixed','majority'].includes(state.bonus);
+  $('comp').disabled = bonusReplacesComp;
+  $('compMethod').disabled = bonusReplacesComp;
+  if (bonusReplacesComp) $('compNote').textContent = 'Tento bonus nahrazuje vyrovnání mandátů. Vyrovnání nastavíš po vypnutí bonusu.';
+  applyOrtho($('yearFacts'));
+  applyOrtho($('o_c4'));
+  if (bonusReplacesComp) applyOrtho($('compNote'));
+}
+
 function refreshWorkspace(){
+  refreshRuleControls();
   $('quickUndo').hidden = HIST.i <= 0;
   $('editThreshold').hidden = !['pr','mmm','mmp'].includes(state.system);
   $('editThreshold').textContent = state.thrMode === 'custom' ? 'Hranice pro strany · ' + state.thr.party + ' %' : 'Hranice pro vstup stran';
@@ -6027,11 +6372,191 @@ function refreshWorkspace(){
     shortcut.disabled = original.disabled;
     shortcut.setAttribute('aria-pressed', original.getAttribute('aria-pressed'));
   }
-  $('statContext').textContent = $('resTitle').textContent;
+  $('statContext').textContent = orthoOriginalText($('resTitle'));
   $('compareYear').textContent = isCustomYear(state.year) ? 'Vlastní výsledek' : 'Volby '+state.year;
   updateSections();
   [$('quick'),$('impact'),$('statHead'),$('compareYear')].forEach(el=>applyOrtho(el));
 }
+$('tbl').addEventListener('click', event => {
+  const button = event.target.closest('tr')?.querySelector('[data-coal-party]');
+  if (button) coalToggle(button.dataset.coalParty);
+});
+
+function jumpToHeading(heading) {
+  heading.tabIndex = -1;
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start'});
+}
+const quickHeading = $('quickSystems').previousElementSibling;
+const resultJump = actionButton('K výsledku ↓', () => jumpToHeading($('resTitle')));
+const rulesJump = actionButton('Zpět k nastavení ↑', () => jumpToHeading(quickHeading));
+resultJump.classList.add('mobile-lab-jump');
+rulesJump.classList.add('mobile-lab-jump');
+$('editRules').after(resultJump);
+$('resTitle').parentElement.before(rulesJump);
+
+const mapView = document.createElement('label');
+mapView.className = 'mobile-map-view';
+mapView.textContent = 'Pohled mapy';
+const mobileMapMode = document.createElement('select');
+mobileMapMode.id = 'mobileMapMode';
+for (const button of $('mapMode').querySelectorAll('button')) {
+  mobileMapMode.add(new Option(button.textContent, button.dataset.v));
+}
+mobileMapMode.onchange = () => {
+  $('mapMode').querySelector('[data-v="' + mobileMapMode.value + '"]').click();
+};
+mapView.append(mobileMapMode);
+$('mapMode').before(mapView);
+
+const mapLayers = document.createElement('details');
+mapLayers.className = 'map-layers';
+const layersTitle = document.createElement('summary');
+layersTitle.textContent = 'Vrstvy mapy';
+const landLayer = $('mapLands').closest('label');
+mapVisual.after(mapLayers);
+mapLayers.append(layersTitle, landLayer);
+
+// The guided example, temporary laboratory experiment and original laboratory
+// are independent snapshots. Each uses the application's normal renderer.
+const lessonBase = new Map();
+let restoreExperimentFocus = false;
+let previousLab = null;
+let lessonTopic = '', lastLesson = '';
+const topicOf = level => level === 'Historický modul' ? 'Dějiny voleb' : level === 'Právní modul' ? 'Volební právo' : 'Volební systémy';
+const relatedLesson = document.createElement('button');
+relatedLesson.className = 'chip';
+$('quick').append(relatedLesson);
+relatedLesson.onclick = () => {
+  const id = ['pr','actual'].includes(state.system) ? 'klauzule' : 'vetsinovy';
+  setPage('lessons');
+  lesGo(id,0);
+};
+const labReturn = document.createElement('div');
+labReturn.className='lesson-return';
+$('quick').prepend(labReturn);
+const lessonButton = (text, fn) => {
+  const button = document.createElement('button');
+  button.type='button'; button.className='chip'; button.textContent=text; button.onclick=fn;
+  return button;
+};
+function lessonVisibleCards(){
+  const cur=lesCur();
+  if (!cur) return [$('lesCard')];
+  const step=cur.L.steps[cur.s];
+  return [$('lesCard'),$('resCard'), ...(step.map || step.focus || isHist(state.year) ? [$('mapCard')] : []),
+    ...(step.act==='pow' ? [coalitionAnalysis] : []), ...(step.act==='sv' ? [$('svCard')] : []), ...(step.act==='mc' ? [$('mcCard')] : [])];
+}
+function openLessonLab(){
+  const example=captureSession();
+  if (!previousLab) previousLab=simSession ? copySession(simSession) : {...copySession(example),state:copySession(DEFAULTS),post:[],picked:[],mapSel:-1,hist:{st:[],i:-1,t:0,back:false}};
+  setPage('sim');
+  resumeSession(example);
+  // Preserve the gates for the historical exceptional-rule lesson.
+  if (!state.les.startsWith('nedem:')) state.les='';
+  render();
+}
+function restoreOriginalLab(){
+  if (!previousLab) return;
+  resumeSession(previousLab);
+  previousLab=null;
+}
+function lessonLabControls(){
+  relatedLesson.textContent=['pr','actual'].includes(state.system) ? 'Lekce: Proč záleží na hranici pro vstup?' : 'Lekce: Jak se hlasy mění v mandáty?';
+  labReturn.replaceChildren();
+  if (!previousLab) return;
+  labReturn.append(lessonButton('Zpět k rozečtené lekci',()=>setPage('lessons')),
+    lessonButton('Obnovit vlastní pokus',()=>{restoreOriginalLab();render();}));
+}
+function catalogTopics(box){
+  const mods=[...box.querySelectorAll('.lesmod')];
+  if (!mods.length) return;
+  const bar=document.createElement('div'); bar.className='lesson-topics';
+  const filter=()=>{
+    for(const d of mods) d.hidden=!!lessonTopic && topicOf(d.dataset.mod)!==lessonTopic;
+    for(const b of bar.children) b.setAttribute('aria-pressed', b.dataset.topic===lessonTopic);
+  };
+  for (const topic of ['','Volební systémy','Volební právo','Dějiny voleb']){
+    const b=lessonButton(topic||'Všechny lekce',()=>{lessonTopic=topic;filter(); if(topic) mods.filter(d=>!d.hidden).forEach(d=>d.open=true);});
+    b.dataset.topic=topic;bar.append(b);
+  }
+  mods[0].before(bar); filter();
+  const resume=LESSONS.find(l=>lastLesson.startsWith(l.id+':'));
+  if(resume){
+    const step=Number(lastLesson.split(':')[1]);
+    bar.before(lessonButton('Pokračovat: '+resume.t+' · krok '+(step+1),()=>lesGo(resume.id,step)));
+  }
+}
+function lessonExperiment(cur){
+  const {L,s}=cur, step=L.steps[s], key=state.les;
+  lastLesson=key;
+  if (!lessonBase.has(key) || LES.keys[key]===lesCmpKey()) lessonBase.set(key,{seats:{...RUN.res.R},post:post.slice()});
+  const base=lessonBase.get(key);
+  const panel=document.createElement('section'); panel.className='lesson-experiment';
+  const title=document.createElement('h3');
+  const controls=document.createElement('div'); controls.className='lesson-actions';
+  const threshold=!!step.set.thr && step.set.system==='pr';
+  title.textContent=threshold ? 'Co změní hranice pro vstup stran?' : L.lvl==='Historický modul' ? 'Prozkoumej tyto volby' : 'Vyzkoušej pravidla tohoto kroku';
+  panel.append(title,controls);
+  if(threshold){
+    const label=document.createElement('label'); label.textContent='Hranice pro jednotlivé strany ';
+    const select=document.createElement('select');
+    for(const value of [...new Set([0,1,2,3,4,5,8,10,state.thr.party])].sort((a,b)=>a-b)) select.add(new Option(value+' %',value));
+    select.value=String(state.thr.party);
+    select.onchange=()=>{restoreExperimentFocus=true;state.thrMode='custom';state.thr={...state.thr,party:Number(select.value)};render();};
+    label.append(select); controls.append(label);
+  } else if(L.lvl==='Historický modul'){
+    controls.append(lessonButton('Prozkoumat obvody na mapě',()=>goTo('mapCard')));
+  } else {
+    const label=document.createElement('label');label.textContent='Způsob přepočtu ';
+    const select=document.createElement('select');
+    const systems=[...new Set([step.set.system||'actual','actual','pr','fptp',state.system])];
+    for(const sys of systems) if(!sysOff(state.year,sys)) select.add(new Option(SYSN[sys],sys));
+    select.value=state.system;select.onchange=()=>{restoreExperimentFocus=true;state.system=select.value;state.preset='';render();};
+    label.append(select);controls.append(label);
+  }
+  const graph=document.createElement('div');graph.className='lesson-strips';
+  for(const [caption,seats] of [['Výchozí krok',base.seats],['Tvůj výsledek',RUN.res.R]]){
+    const row=document.createElement('div');const text=document.createElement('b');text.textContent=caption;row.append(text);row.insertAdjacentHTML('beforeend',stripHTML(seats));graph.append(row);
+  }
+  panel.append(graph);
+  const delta=document.createElement('p');
+  const ds=[...new Set([...Object.keys(base.seats),...Object.keys(RUN.res.R)])].map(p=>[p,(RUN.res.R[p]||0)-(base.seats[p]||0)]).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  if(ds.length){
+    const lead=document.createElement('strong');
+    const [party,change]=ds[0];
+    lead.textContent=party+' '+(change>0?'+':'−')+Math.abs(change)+' · největší změna';
+    graph.after(lead);
+  }
+  delta.textContent=ds.length?'Změna mandátů vůči výchozímu kroku: '+ds.map(([p,d])=>p+' '+(d>0?'+':'')+d).join(', ')+'.':'Rozdělení mandátů odpovídá výchozímu kroku.';
+  panel.append(delta);
+  const actions=document.createElement('div');actions.className='lesson-actions';
+  actions.append(lessonButton('Obnovit výchozí krok',()=>lesGo(L.id,s)),lessonButton('Pokračovat v laboratoři',openLessonLab));
+  panel.append(actions);return panel;
+}
+function refreshLessonExperience(){
+  lessonLabControls();applyOrtho($('quick'));
+  if(view!=='lessons') return;
+  const box=$('lesCard'),cur=lesCur();
+  if(cur && RUN?.res){
+    box.classList.add('reading');
+    const insert=box.querySelector('.lesnav');
+    if(insert){
+      const experiment=lessonExperiment(cur);
+      insert.before(experiment);
+      const jump=lessonButton('Vyzkoušet na hlasech ↓',()=>jumpToHeading(experiment.querySelector('h3')));
+      jump.classList.add('lesson-experiment-jump');
+      box.querySelector('.leshead')?.after(jump);
+      if(restoreExperimentFocus) experiment.querySelector('select')?.focus({preventScroll:true});
+    }
+    restoreExperimentFocus=false;
+  } else {
+    box.classList.remove('reading');catalogTopics(box);
+  }
+  applyOrtho(box);
+}
+const renderWorkspaceWithoutLessonUI=refreshWorkspace;
+refreshWorkspace=function(){renderWorkspaceWithoutLessonUI();refreshLessonExperience();};
 
 renderNow();
 setTimeout(wkInit, 50);
