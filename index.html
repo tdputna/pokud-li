@@ -474,7 +474,7 @@ svg.map path.sel{stroke-width:2.5px;vector-effect:non-scaling-stroke}svg.map pat
 @media(max-width:700px){#resCard #mzShow{width:100%}#resCard #mzShow i{margin-left:auto}}
 
 #quick .mobile-lab-jump,#resCard .mobile-lab-jump,.mobile-map-view{display:none}
-#resTitle,#quick h2,.lesson-experiment h3{scroll-margin-block-start:72px}
+#resTitle,#quick h2{scroll-margin-block-start:72px}
 #seatsPre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 #seatsPre button{min-height:44px;padding-inline:0;font-variant-numeric:tabular-nums}
 .rule-help,.map-layers{margin-block:8px;color:var(--ink)}
@@ -491,7 +491,6 @@ svg.map path.sel{stroke-width:2.5px;vector-effect:non-scaling-stroke}svg.map pat
   #marcela .mnav button{min-height:44px;min-width:44px}
 }
 .rule-help:has(p:empty){display:none}
-.lesson-experiment-jump{margin-block:8px;min-height:44px}
 </style><style>#quickYear:has(+ #yearFacts:not([hidden])){margin-bottom:4px}
 #yearFacts{font-size:.84rem;line-height:1.45;color:var(--muted);border-inline-start:3px solid var(--accent);padding-inline-start:9px;margin:6px 0 16px}
 #quick #editRules{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);display:block;width:100%;border-radius:10px;font-weight:700;min-height:44px}
@@ -506,14 +505,17 @@ svg.map path.sel{stroke-width:2.5px;vector-effect:non-scaling-stroke}svg.map pat
 #lesCard.reading>.lestext,#lesCard.reading>.lesq,#lesCard.reading>.lesne{max-width:72ch;margin-inline:auto}
 #lesCard .lestext{font:1.13rem/1.65 Georgia,serif}
 #lesCard .leshead h2{font:600 clamp(1.7rem,3vw,2.4rem)/1.15 Georgia,serif}
-.lesson-experiment{margin:1.25rem 0;padding:clamp(14px,2.4vw,26px);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--soft)}
-.lesson-experiment h3{margin:0 0 12px;font-size:1.18rem}.lesson-experiment select{margin:.25rem}
+.lesson-experiment{margin:0;padding:clamp(14px,2.4vw,26px);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--soft)}
+.lesson-experiment select{margin:.25rem}
 .lesson-strips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:1rem}
 .lesson-strips b{font-size:.88rem}.lesson-strips .strip{display:flex;height:1.25rem;overflow:hidden;border-radius:4px}
 .lesson-experiment .lesson-actions button:last-child{background:var(--accent);color:var(--on-accent)}
 #lesCard .lesmod{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
 @media(max-width:640px){.lesson-strips{grid-template-columns:1fr}.lesson-topics .chip{flex:1 1 43%}#lesCard.reading{padding:14px}}
 .lesson-strips{grid-template-columns:1fr;gap:12px}.lesson-strips>div{display:grid;grid-template-columns:minmax(7em,auto) 1fr;align-items:center;gap:12px}.lesson-strips .strip{height:20px}.lesson-experiment>p{font-variant-numeric:tabular-nums}
+.lesson-experiment-disclosure{margin-block-start:12px}
+.lesson-experiment-disclosure>summary{min-height:44px;padding-block:11px;font-weight:650;color:var(--ink)}
+.lesson-experiment-disclosure>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style></head>
 <body>
 <script>try{var t=localStorage.getItem('sim-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
@@ -6421,6 +6423,7 @@ mapLayers.append(layersTitle, landLayer);
 // are independent snapshots. Each uses the application's normal renderer.
 const lessonBase = new Map();
 let restoreExperimentFocus = false;
+let openExperimentStep = null;
 let previousLab = null;
 let lessonTopic = '', lastLesson = '';
 const topicOf = level => level === 'Historický modul' ? 'Dějiny voleb' : level === 'Právní modul' ? 'Volební právo' : 'Volební systémy';
@@ -6493,11 +6496,11 @@ function lessonExperiment(cur){
   if (!lessonBase.has(key) || LES.keys[key]===lesCmpKey()) lessonBase.set(key,{seats:{...RUN.res.R},post:post.slice()});
   const base=lessonBase.get(key);
   const panel=document.createElement('section'); panel.className='lesson-experiment';
-  const title=document.createElement('h3');
+  const title=document.createElement('summary');
   const controls=document.createElement('div'); controls.className='lesson-actions';
   const threshold=!!step.set.thr && step.set.system==='pr';
   title.textContent=threshold ? 'Co změní hranice pro vstup stran?' : L.lvl==='Historický modul' ? 'Prozkoumej tyto volby' : 'Vyzkoušej pravidla tohoto kroku';
-  panel.append(title,controls);
+  panel.append(controls);
   if(threshold){
     const label=document.createElement('label'); label.textContent='Hranice pro jednotlivé strany ';
     const select=document.createElement('select');
@@ -6532,7 +6535,15 @@ function lessonExperiment(cur){
   panel.append(delta);
   const actions=document.createElement('div');actions.className='lesson-actions';
   actions.append(lessonButton('Obnovit výchozí krok',()=>lesGo(L.id,s)),lessonButton('Pokračovat v laboratoři',openLessonLab));
-  panel.append(actions);return panel;
+  panel.append(actions);
+  const disclosure = document.createElement('details');
+  disclosure.className = 'lesson-experiment-disclosure';
+  disclosure.open = openExperimentStep === key || restoreExperimentFocus;
+  disclosure.append(title, panel);
+  disclosure.ontoggle = () => {
+    if (disclosure.isConnected && state.les === key) openExperimentStep = disclosure.open ? key : null;
+  };
+  return disclosure;
 }
 function refreshLessonExperience(){
   lessonLabControls();applyOrtho($('quick'));
@@ -6540,13 +6551,11 @@ function refreshLessonExperience(){
   const box=$('lesCard'),cur=lesCur();
   if(cur && RUN?.res){
     box.classList.add('reading');
-    const insert=box.querySelector('.lesnav');
-    if(insert){
-      const experiment=lessonExperiment(cur);
-      insert.before(experiment);
-      const jump=lessonButton('Vyzkoušet na hlasech ↓',()=>jumpToHeading(experiment.querySelector('h3')));
-      jump.classList.add('lesson-experiment-jump');
-      box.querySelector('.leshead')?.after(jump);
+    const navigation = box.querySelector('.lesnav');
+    if(navigation){
+      if(openExperimentStep !== state.les) openExperimentStep = null;
+      const experiment = lessonExperiment(cur);
+      navigation.after(experiment);
       if(restoreExperimentFocus) experiment.querySelector('select')?.focus({preventScroll:true});
     }
     restoreExperimentFocus=false;
