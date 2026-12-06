@@ -4560,13 +4560,13 @@ function mzMapScene(res, nv, T){
   const g = mzGeo(), R = res.R, N = g.order.length, gen = g.ds ? (g.isKr ? 'krajů' : 'obvodů') : 'krajů';
   const parties = g.seatsMode ? Object.keys(R).filter(p => R[p]).sort((a, b) => R[b] - R[a]).slice(0, 8) : Object.keys(nv).filter(p => nv[p] > 0).sort((a, b) => nv[b] - nv[a]).slice(0, 8);
   const rows = parties.map((p, i) => `<div class="mtrow" data-i="${i}"><span class="nm"><span class="sw" style="background:${mzCol(p)}"></span>${p}</span><div class="tr"><div class="fl" style="background:${mzCol(p)}"></div></div><b class="num">0</b></div>`).join('');
-  const lead = g.ds && g.majority ? 'Barva obvodu patří jeho vítězi.' : g.ds ? 'Barva obce patří straně s nejvíc hlasy v obci.' : 'Barva obce patří straně s nejvíc hlasy v obci.';
-  const what = g.seatsMode ? `Mandáty se přičítají, jak se rozsvěcují ${g.isKr ? 'kraje' : 'obvody'}.` : 'Podíl hlasů se přičítá po krajích.';
+  const lead = g.ds && g.majority ? 'Barva označuje vítěze obvodu.' : 'Barva ukazuje, která strana získala v obci nejvíce hlasů.';
+  const what = g.seatsMode ? `S každým zvýrazněným ${g.isKr ? 'krajem' : 'obvodem'} přibývají jeho mandáty.` : 'Po přičtení hlasů z každého kraje se podíly přepočítají.';
   const picks = g.majority && !g.isKr ? mzPicks(g.ds, g.Y) : [];
   const T0 = REDUCED() ? 0 : Math.min(6500, 2500 + 25 * N), tEnd = 600 + T0 + 900, per = 6200;
   const h = `<div class="mscene mzmap"><h1>Mapa</h1><div class="mmapwrap"><div class="mmapbox">${mzMapSvg(g, false)}<div class="mcall"></div></div>
     <div class="mtally"><div class="mprog">Sečteno <b class="k">0</b> z ${N} ${gen}</div>${rows}<div class="mfin">${g.seatsMode ? 'Konečný stav i s mandáty, které se nerozdělují v obvodech' : 'Konečný stav'}</div></div></div>
-    <p class="mcom">${lead} ${what} Pořadí rozsvěcování je jen pro efekt.</p></div>`;
+    <p class="mcom">${lead} ${what} Pořadí v animaci je ilustrativní.</p></div>`;
   const init = st => {
     const svg = st.querySelector('.mmap2'), gEls = [...svg.querySelectorAll('.mzg')], tr = [...st.querySelectorAll('.mtrow')], kEl = st.querySelector('.mprog .k');
     const fin = g.seatsMode ? parties.map(p => R[p] || 0) : parties.map(p => 100 * nv[p] / T), mx = Math.max(1e-9, ...fin) * (g.seatsMode ? 1 : 1.05);
@@ -4611,8 +4611,8 @@ function mzCartoScene(){
   g.ds.forEach((d, i) => { const G1 = g.G[i], seq = d.alloc && !d.w ? Object.keys(d.alloc).filter(p => d.alloc[p]).sort((a, b) => ord(a) - ord(b)).flatMap(p => Array(d.alloc[p]).fill(p)) : [];
     L.cells[i].map(([c, r]) => L.ctr(c, r)).sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([x, y], k) => { const p = seq.length ? seq[k % seq.length] : G1.w; nh++;
       hx += `<polygon class="mhex" data-g="${i}" points="${hexP(ox + x * s, oy + y * s)}" fill="${p ? mzCol(p) : 'rgba(255,255,255,.15)'}"/>`; }); });
-  const h = `<div class="mscene mzcarto"><h1>Každý mandát stejně velký</h1><div class="mmapbox solo">${mzMapSvg(g, true, `<g class="mhexes">${hx}</g>`)}</div>
-    <p class="mcom">Na mapě rozhoduje rozloha. Tady je každý mandát jeden šestiúhelník, takže velikost ${g.isKr ? 'kraje' : 'obvodu'} odpovídá počtu mandátů. Rozlehlé ${g.isKr ? 'kraje' : 'obvody'} se zmenší a města se zvětší.</p></div>`;
+  const h = `<div class="mscene mzcarto"><h1>Jeden šestiúhelník za každý mandát</h1><div class="mmapbox solo">${mzMapSvg(g, true, `<g class="mhexes">${hx}</g>`)}</div>
+    <p class="mcom">Velikost ${g.isKr ? 'kraje' : 'obvodu'} na tomto obrázku odpovídá počtu mandátů.</p></div>`;
   const init = st => {
     const svg = st.querySelector('.mmap2'), cen = [...svg.querySelectorAll('.mzg')].map(e => { const b = e.getBBox(); return [b.x + b.width / 2, b.y + b.height / 2]; });
     const hs = [...svg.querySelectorAll('.mhex')];
@@ -4658,7 +4658,7 @@ function mzHemi(R, nv, T){
   const rnd = i => { const v = Math.sin(i * 91.7 + 3.1) * 9973.1; return v - Math.floor(v); };
   const dots = pts.map((pt, i) => { const p = seq[i], [a, b] = seg[p] || [300, 300], lo = a + sr, hi = Math.max(lo, b - sr), sx = lo + (hi - lo) * rnd(i), sy = 324 - rnd(i + 999) * 14;
     return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${sr.toFixed(1)}" fill="${mzCol(p)}" style="transform:translate(${(sx - pt.x).toFixed(1)}px,${(sy - pt.y).toFixed(1)}px) scale(.7);transition-delay:${Math.round(i * 300 / total)}ms,${Math.round(i * 1400 / total)}ms"/>`; }).join('');
-  return `<svg class="mhemi" viewBox="0 0 600 372" role="img" aria-label="${ps.map(p => p + ' ' + R[p]).join(', ')}"><g class="mvbar">${bar}</g><text class="mvlab" x="20" y="368" font-size="14" fill="#cfd6e6">podíl hlasů</text>${dots}<g class="mhc"><text x="300" y="282" text-anchor="middle" font-size="54" font-weight="900" fill="#fff">${total}</text><text x="300" y="308" text-anchor="middle" font-size="16" fill="#cfd6e6">mandátů · většina ${Math.floor(total / 2) + 1}</text></g></svg>`;
+  return `<svg class="mhemi" viewBox="0 0 600 372" role="img" aria-label="${ps.map(p => p + ' ' + R[p]).join(', ')}"><g class="mvbar">${bar}</g><text class="mvlab" x="20" y="368" font-size="14" fill="#cfd6e6">podíl hlasů</text>${dots}<g class="mhc"><text x="300" y="282" text-anchor="middle" font-size="54" font-weight="900" fill="#fff">${total}</text><text x="300" y="308" text-anchor="middle" font-size="16" fill="#cfd6e6">${total === 1 ? 'mandát' : total >= 2 && total <= 4 ? 'mandáty' : 'mandátů'} · většina ${Math.floor(total / 2) + 1}</text></g></svg>`;
 }
 function mzDistCard(d, tag, Y){
   const v = d.v || {}, ks = Object.keys(v).sort((a, b) => v[b] - v[a]).slice(0, 4), u0 = Y.rr && d.m && d.m.length === 1 ? Y.units[d.m[0]] : null;
@@ -4699,25 +4699,29 @@ function mzPersCard(p){
   if (u.c2 && u.c2.length) h += `<div style="margin-top:6px;font-size:14px;opacity:.8">2. kolo</div>` + mzBars(rows(u.c2.slice().sort((a, b) => b[2] - a[2])), 100, r => mzFmt(r.v) + ' %');
   return h + `<p style="margin:8px 0 0;font-size:15px">${p.won == null ? 'Zvolení nelze z údajů o kandidátech ověřit' : p.won ? 'Zvolen' : 'Nezvolen'}</p></div>`;
 }
+function mzCount(n, one, few, many){
+  return n + ' ' + (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
+}
 function mzBuild(){
   const res = RUN.res, Y = RUN.DD.Y[state.year], R = res.R, nv = res.votes, T = res.T, S = res.total, need = Math.floor(S / 2) + 1;
   const ps = Object.keys(R).filter(p => R[p]).sort((a, b) => R[b] - R[a]), top = ps[0], vs = Object.keys(nv).filter(p => nv[p] > 0).sort((a, b) => nv[b] - nv[a]);
   const title = orthoOriginalText($('resTitle')), sub = orthoOriginalText($('resSub')), sc = [];
   const vlead = vs[0], vpct = 100 * nv[vlead] / T;
+  const second = vs[1] && nv[vs[1]] < nv[vlead] ? vs.filter(p => nv[p] === nv[vs[1]]) : [];
   const era = MZERA(state.year), org = mzOrgan(state.year), g0 = mzGeo(), sysTxt0 = describe(state, RUN), ry0 = refYear(state.year);
   // u skutečných pravidel krátký popis dobového systému (podle metodiky a textu „Jak to funguje“)
-  const actD = isRR(ry0) ? 'dvoukolový většinový systém, každý obvod volí jednoho poslance, bez nadpoloviční většiny rozhoduje užší volba' : ry0 === 1946 ? 'poměrný systém, Hareova kvóta ve volebních krajích, zbytky hlasů ve druhém skrutiniu' : isHist(ry0) ? 'poměrný systém, volební kraje a další skrutinia ze zbytků hlasů' : ry0 <= 1998 ? 'poměrný systém, Hagenbach-Bischoffova kvóta v osmi krajích, druhé skrutinium' : ry0 <= 2017 ? 'poměrný systém, D’Hondtova metoda ve 14 krajích' : 'poměrný systém, Imperialiho kvóta v krajích, celostátní dorovnání';
+  const actD = isRR(ry0) ? 'dvoukolový většinový systém v jednomandátových obvodech (pokud nikdo nezíská v prvním kole nadpoloviční většinu, rozhodne druhé kolo)' : ry0 === 1946 ? 'poměrný systém, Hareova kvóta ve volebních krajích, zbytky hlasů ve druhém skrutiniu' : isHist(ry0) ? 'poměrný systém, volební kraje a další skrutinia ze zbytků hlasů' : ry0 <= 1998 ? 'poměrný systém, Hagenbach-Bischoffova kvóta v osmi krajích, druhé skrutinium' : ry0 <= 2017 ? 'poměrný systém, D’Hondtova metoda ve 14 krajích' : 'poměrný systém, Imperialiho kvóta v krajích, celostátní dorovnání';
   const sysTxt = state.system === 'actual' && !state.law && !state.preset ? 'skutečná pravidla: ' + actD + sysTxt0.replace(/^skutečná pravidla/, '') : state.system === 'actual' && state.law ? title.replace(/^[^:]*:\s*/, '') : sysTxt0, sysCap = sysTxt.charAt(0).toUpperCase() + sysTxt.slice(1);
   const yLab = isCustomYear(state.year) ? `vlastní · podle ${refYear(state.year)}` : String(state.year);
-  sc.push({ dur: 9000, h: `<div class="mscene mtitle"><svg class="msil" viewBox="${VB0.x} ${VB0.y} ${VB0.w} ${VB0.h}" aria-hidden="true"><path d="${g0.dist}"/><path class="o" d="${g0.outline}"/></svg><div class="morg">${org[2]}</div><div class="myear">${yLab}</div><div class="msys"><span class="mlab">Volební systém</span>${sysCap}</div>${sub ? `<div class="msub" style="margin:.6em 0 0">${sub}</div>` : ''}<p class="mcom">${mzCnt(S)} mandátů, ${vs.length} ${plural(vs.length, 'strana', 'strany', 'stran')} s hlasy. Pojďme se podívat, jak by se z hlasů staly mandáty.</p></div>` });
+  sc.push({ dur: 9000, h: `<div class="mscene mtitle"><svg class="msil" viewBox="${VB0.x} ${VB0.y} ${VB0.w} ${VB0.h}" aria-hidden="true"><path d="${g0.dist}"/><path class="o" d="${g0.outline}"/></svg><div class="morg">${org[2]}</div><div class="myear">${yLab}</div><div class="msys"><span class="mlab">Volební systém</span>${sysCap}</div>${sub ? `<div class="msub" style="margin:.6em 0 0">${sub}</div>` : ''}<p class="mcom">Počet mandátů: ${mzCnt(S)}. Počet stran, které získaly hlasy: ${vs.length}. Jak se hlasy přepočítávají na mandáty?</p></div>` });
   const vrows = vs.slice(0, 9).map(p => ({ p, v: 100 * nv[p] / T }));
-  sc.push({ h: `<div class="mscene"><h1>Hlasy</h1>${mzBars(vrows, Math.max(...vrows.map(r => r.v)) * 1.05, r => mzFmt(r.v) + ' %')}<p class="mcom">Nejvíc hlasů má <b>${vlead}</b>: ${mzCnt(vpct, 1, 900)} %.${vs[1] ? ` Druhá skončila ${vs[1]} s ${mzFmt(100 * nv[vs[1]] / T)} %.` : ''}</p></div>` });
+  sc.push({ h: `<div class="mscene"><h1>Hlasy</h1>${mzBars(vrows, Math.max(...vrows.map(r => r.v)) * 1.05, r => mzFmt(r.v) + ' %')}<p class="mcom">Nejvyšší podíl hlasů: ${vs.filter(p => nv[p] === nv[vlead]).map(p => `<b>${p}</b>`).join(', ')} (${mzCnt(vpct, 1, 900)} %).${second.length ? ` Na druhém místě: ${second.join(', ')} (${mzFmt(100 * nv[second[0]] / T)} %).` : ''}</p></div>` });
   const maj = R[top] >= need, mins = (window.LAST_MINS && LAST_MINS.mins) || [];
   sc.push({ dur: 10000, init: st => { const sv = st.querySelector('.mhemi'); const rd = REDUCED(); mzLater(() => sv.classList.add('fly'), rd ? 0 : 1700); mzLater(() => sv.classList.add('done'), rd ? 0 : 3400); },
-    h: `<div class="mscene"><h1>${org[0]}</h1>${mzHemi(R, nv, T)}<p class="mcom" style="transition-delay:3.2s">${maj ? `<b>${top}</b> má s ${mzCnt(R[top], 0, 3400)} mandáty samostatnou většinu.` : `Nejsilnější je <b>${top}</b> s ${mzCnt(R[top], 0, 3400)} mandáty. K většině ${need} chybí ${need - R[top]} ${plural(need - R[top], 'mandát', 'mandáty', 'mandátů')}.`} ${org[1]} ${plural(ps.length, 'je', 'jsou', 'je')} ${ps.length} ${plural(ps.length, 'strana', 'strany', 'stran')}. Pruh dole ukazuje podíl hlasů, tečky jsou mandáty.</p></div>` });
+    h: `<div class="mscene"><h1>${org[0]}</h1>${mzHemi(R, nv, T)}<p class="mcom" style="transition-delay:3.2s">Nejvíce mandátů: ${ps.filter(p => R[p] === R[top]).map(p => `<b>${p}</b>`).join(', ')} (${mzCnt(R[top], 0, 3400)}). ${maj ? 'To stačí na samostatnou většinu.' : `K samostatné většině ${need - R[top] >= 2 && need - R[top] <= 4 ? 'chybějí' : 'chybí'} ${mzCount(need - R[top], 'mandát', 'mandáty', 'mandátů')}.`} Počet zastoupených stran: ${ps.length}. Pruh dole ukazuje podíl hlasů, tečky jsou mandáty.</p></div>` });
   const diff = vs.filter(p => R[p] || 100 * nv[p] / T >= 3).slice(0, 9).map(p => ({ p, v: 100 * (R[p] || 0) / S, v2: 100 * nv[p] / T }));
   const gain = diff.slice().sort((a, b) => (b.v - b.v2) - (a.v - a.v2)), gW = gain[0], gL = gain[gain.length - 1];
-  sc.push({ h: `<div class="mscene"><h1>Hlasy a mandáty</h1><p class="msub">Barevný pruh = podíl mandátů, bílá čára = podíl hlasů</p>${mzBars(diff, Math.max(...diff.map(r => Math.max(r.v, r.v2))) * 1.05, r => mzFmt(r.v) + ' %')}<p class="mcom">Systém nejvíc pomohl straně <b>${gW.p}</b> (${gW.v - gW.v2 >= 0 ? '+' : ''}${mzFmt(gW.v - gW.v2)} p. b.)${gL && gL.v - gL.v2 < -0.5 ? `, nejvíc ztratila ${gL.p} (${mzFmt(gL.v - gL.v2)} p. b.)` : ''}. Gallagherův index nepoměrnosti je ${mzCnt(+res.gallagher.toFixed(1), 1, 1200)}.</p></div>` });
+  sc.push({ h: `<div class="mscene"><h1>Hlasy a mandáty</h1><p class="msub">Barevný pruh = podíl mandátů, bílá čára = podíl hlasů</p>${mzBars(diff, Math.max(...diff.map(r => Math.max(r.v, r.v2))) * 1.05, r => mzFmt(r.v) + ' %')}<p class="mcom">Rozdíl mezi podílem mandátů a podílem hlasů u zobrazených stran: ${gain[0].v - gain[0].v2 === gL.v - gL.v2 ? `u všech stejně (${mzFmt(gW.v - gW.v2)} p. b.)` : `maximum – <b>${gW.p}</b> (${gW.v - gW.v2 > 0 ? '+' : ''}${mzFmt(gW.v - gW.v2)} p. b.), minimum – <b>${gL.p}</b> (${mzFmt(gL.v - gL.v2)} p. b.)`}. Gallagherův index nepoměrnosti je ${mzCnt(+res.gallagher.toFixed(1), 1, 1200)}.</p></div>` });
   // mapové scény
   try { sc.push(mzMapScene(res, nv, T)); const c = mzCartoScene(); if (c) sc.push(c); const b = mzStrongScene(nv); if (b) sc.push(b); } catch (e) { console.warn('Marcela mapa', e); }
   // nejzajímavější obvody u systémů s obvody
@@ -4732,17 +4736,17 @@ function mzBuild(){
     pick(ok.filter(d => !d.r2 && !d.av && d.v[d.w] / d.valid < 0.5).sort((a, b) => a.v[a.w] / a.valid - b.v[b.w] / b.valid)[0], 'Vítěz s nejmenším podílem');
     const nflip = ok.filter(d => lead1(d) !== d.w).length;
     const KC = mzPer(), nch = Math.ceil(cards.length / KC);
-    for (let c = 0; c < cards.length; c += KC) sc.push({ h: `<div class="mscene"><h1>Nejzajímavější obvody${nch > 1 ? ` (${c / KC + 1}/${nch})` : ''}</h1><div class="mcards">${cards.slice(c, c + KC).join('')}</div><p class="mcom">${ok.length} obvodů.${nflip ? ` V ${nflip} z nich vyhrál kandidát, který po 1. kole nebo v prvních preferencích nevedl.` : ''}</p></div>` });
+    for (let c = 0; c < cards.length; c += KC) sc.push({ h: `<div class="mscene"><h1>Nejzajímavější obvody${nch > 1 ? ` (${c / KC + 1}/${nch})` : ''}</h1><div class="mcards">${cards.slice(c, c + KC).join('')}</div><p class="mcom">Počet obvodů: ${ok.length}.${nflip ? ` Počet obvodů, kde se konečný vítěz lišil od původního lídra: ${nflip}.` : ''}</p></div>` });
   }
   if (isRR(state.year)) { const P = mzPersons(DATA.Y[state.year]);
-    const KP = mzPer(); for (let i = 0; i < P.length; i += KP) sc.push({ h: `<div class="mscene"><h1 style="font-size:clamp(24px,3vw,44px)">Osobnosti první republiky${P.length > KP ? ` (${i / KP + 1}/${Math.ceil(P.length / KP)})` : ''}</h1><p class="msub">Skutečné výsledky ${state.year}${i === 0 ? ' · kdo kandidoval víckrát, je tam, kde vyhrál' : ''}</p><div class="mcards">${P.slice(i, i + KP).map(mzPersCard).join('')}</div></div>` }); }
+    const KP = mzPer(); for (let i = 0; i < P.length; i += KP) sc.push({ h: `<div class="mscene"><h1 style="font-size:clamp(24px,3vw,44px)">Pozdější osobnosti první republiky${P.length > KP ? ` (${i / KP + 1}/${Math.ceil(P.length / KP)})` : ''}</h1><p class="msub">Skutečné výsledky ${state.year}${i === 0 ? ' · u opakovaných kandidatur má přednost obvod, v němž byl kandidát zvolen' : ''}</p><div class="mcards">${P.slice(i, i + KP).map(mzPersCard).join('')}</div></div>` }); }
   // koalice
   if (!maj && mins.length) { const best = mins.slice(0, 3).map(([g, sm]) => `<div class="mcard"><h3>${g.map(p => `<span class="sw" style="display:inline-block;width:.8em;height:.8em;border-radius:3px;background:${mzCol(p)};margin-right:.3em"></span>${p}`).join(' + ')}</h3><div class="mbig" style="font-size:56px;text-align:left">${sm}</div></div>`).join('');
-    sc.push({ h: `<div class="mscene"><h1>Možné většiny</h1><div class="mcards">${best}</div><p class="mcom">Nejmenší koalice, ve kterých by odchodem kterékoli strany zanikla většina ${need} hlasů.</p></div>` }); }
+    sc.push({ h: `<div class="mscene"><h1>Možné většiny</h1><div class="mcards">${best}</div><p class="mcom">Každá z těchto koalic by po odchodu kterékoli členské strany přišla o většinu. K většině je potřeba ${mzCount(need, 'mandát', 'mandáty', 'mandátů')}.</p></div>` }); }
   // srovnání se skutečností
   const act = Y.act;
   if (act && !(state.system === 'actual' && !auOn(state) && !state.law)) { const ks = Object.keys(Object.assign({}, act, R)).filter(p => (act[p] || 0) !== (R[p] || 0)).sort((a, b) => Math.abs((R[b] || 0) - (act[b] || 0)) - Math.abs((R[a] || 0) - (act[a] || 0))).slice(0, 8);
-    if (ks.length) sc.push({ h: `<div class="mscene"><h1>Oproti skutečnosti</h1>${mzBars(ks.map(p => ({ p, v: Math.abs((R[p] || 0) - (act[p] || 0)), d: (R[p] || 0) - (act[p] || 0) })), Math.max(...ks.map(p => Math.abs((R[p] || 0) - (act[p] || 0)))) * 1.1, r => (r.d > 0 ? '+' : '') + r.d)}<p class="mcom">Největší rozdíl proti skutečným volbám má <b>${ks[0]}</b>: ${(R[ks[0]] || 0)} místo ${(act[ks[0]] || 0)} mandátů.</p></div>` }); }
+    if (ks.length) sc.push({ h: `<div class="mscene"><h1>Oproti skutečnosti</h1>${mzBars(ks.map(p => ({ p, v: Math.abs((R[p] || 0) - (act[p] || 0)), d: (R[p] || 0) - (act[p] || 0) })), Math.max(...ks.map(p => Math.abs((R[p] || 0) - (act[p] || 0)))) * 1.1, r => (r.d > 0 ? '+' : '') + r.d)}<p class="mcom">Největší rozdíl v počtu mandátů: <b>${ks[0]}</b> (ve skutečnosti ${act[ks[0]] || 0}, v simulaci ${R[ks[0]] || 0}).</p></div>` }); }
   sc.push({ h: `<div class="mscene" style="text-align:center"><h1>To je pro tuto chvíli vše</h1><p class="mcom" style="margin:1em auto;border:0">Změň pravidla a pusť si prezentaci znovu.</p></div>` });
   return sc;
 }
