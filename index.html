@@ -489,7 +489,7 @@ body[data-view=coal] .results,.mapVisual{grid-template-columns:minmax(0,1fr)}
 #tbl tr:has(.party-choice){cursor:pointer}#tbl tr.coal-selected td,#tbl tr:has(.party-choice[aria-pressed=true]) td{background:var(--accent-soft)}
 .map-sheet summary{cursor:pointer;font-weight:600;line-height:1.4}#mapInfo:has(#mapUnsel)>.map-sheet>summary{padding-right:128px}.map-sheet[open] summary{margin-bottom:10px}
 svg.map path.sel{stroke-width:2.5px;vector-effect:non-scaling-stroke}svg.map path.selh{stroke-width:4.5px;vector-effect:non-scaling-stroke}
-@media(max-width:700px){.party-choice{min-height:44px}body[data-view=map] #mapInfo:has(.map-sheet){position:sticky;bottom:0;z-index:3;max-height:42vh;overflow:auto;background:var(--card);box-shadow:0 -4px 18px #0002}.map-sheet summary{padding:7px 0}}
+@media(max-width:700px){.party-choice{min-height:44px}#panel-map #mapInfo:has(.map-sheet){position:sticky;bottom:0;z-index:3;max-height:42vh;overflow:auto;background:var(--card);box-shadow:0 -4px 18px #0002}.map-sheet summary{padding:7px 0}}
 #marcela .mtop{opacity:1}
 #marcela .marcela-sign{display:flex;align-items:baseline;gap:.8em;flex:none;color:var(--mzacc)}
 #marcela .marcela-sign b{font:italic 700 clamp(28px,3vw,48px)/1.08 Georgia,serif;letter-spacing:-.065em}
@@ -618,6 +618,52 @@ body:is([data-view=comparison],[data-view=years],[data-view=compare],[data-view=
 .seat-share{display:block;color:var(--muted);font-size:.78rem;white-space:nowrap}
 #postPow .analysis-track{min-width:62px;margin-block:4px 0}
 #cmpBody{margin-block-start:12px}
+</style><style>
+#sections{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;margin-inline:auto}#sections button{font-size:16px}
+#rtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;background:var(--soft);border-radius:12px;margin:12px 0}
+#rtabs button{min-width:0;padding:4px 1px;min-height:40px;border:0;border-radius:8px;font-size:14px;line-height:1.1;font-family:inherit;font-weight:600;background:transparent;color:var(--ink)}
+#rtabs button[aria-selected=true]{background:var(--accent);color:var(--on-accent);box-shadow:0 1px 4px #0003}
+body:not([data-view=sim]) #rtabs,[role=tabpanel][hidden]{display:none!important}
+#resCard [role=tabpanel]>.card{box-shadow:none;border:0;padding:0;margin-top:12px}
+#resCard [role=tabpanel] :is(#landCard,#allocMore){display:block}#resCard #postMore>summary{display:none}#resCard #postMore{border:0}
+#mapCard:not(.map-full) .mapVisual{grid-template-columns:minmax(0,1fr)}
+#mapCard.map-full{position:fixed;inset:0;z-index:9999;background:var(--card);overflow:auto;width:100%;height:100%;box-sizing:border-box;padding:16px}
+.full-tools{display:flex;align-items:center;justify-content:flex-end;gap:12px}.map-full .full-tools{justify-content:space-between}
+@media(max-width:700px){#sections button{flex-direction:column}#rtabs button{font-size:13px}}
+</style><style>
+#mapCard.map-full{display:flex;flex-direction:column;gap:12px;padding:clamp(10px,2vw,24px);background:var(--card);border-radius:0;color:var(--ink);overscroll-behavior:contain}
+.map-full>h2,.map-full>.howto,.map-full>.textAction{display:none}
+.map-full .full-tools{flex-wrap:wrap;justify-content:flex-start;border-bottom:1px solid var(--line);padding-bottom:10px}
+.map-full .full-tools>strong{font:600 clamp(17px,2vw,24px)/1.15 Georgia,serif}
+.map-full .full-tools>.textAction:last-child{margin-inline-start:auto}
+.map-full .mobile-map-view{display:flex;align-items:center;gap:6px;margin:0}
+.map-full #mapMode{display:none}
+.map-full .mapVisual{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.map-full .mapVisual:has(#mapInfo :is(b,summary,select)){grid-template-columns:minmax(0,1fr) clamp(220px,24vw,340px)}
+.map-full #mapInfo:not(:has(b,summary,select)){display:none}
+.map-full #mapInfo{overflow:auto;align-self:start;max-height:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px}
+.map-full .mapDrawing{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.map-full .mapwrap{flex:1;display:grid;align-items:center;background:var(--soft);border-radius:12px;min-height:150px;overflow:hidden;container-type:size}
+.map-full .mapvp{width:min(100%,calc(100cqh * var(--map-ratio)));margin:auto}
+
+.map-full #mapLegend{flex:none;max-height:14vh;overflow:auto}
+.map-full .msearch{max-width:28rem;margin:0}
+.full-extra{position:relative}.full-extra>summary{cursor:pointer;color:var(--accent);font-weight:600}.full-extra>div{position:absolute;z-index:8;inset-inline-start:0;top:100%;width:min(320px,80vw);max-height:44vh;overflow:auto;background:var(--card);padding:12px;border:1px solid var(--line);border-radius:10px}
+@media(max-width:700px){.map-full .full-tools{gap:6px}.map-full .full-tools>strong{flex:1}.map-full .full-tools>.mobile-map-view,.map-full .full-extra{order:2}.map-full .full-tools>.mobile-map-view{flex:1 0 64%}.map-full .full-extra>div{inset-inline:auto 0}.map-full .mapVisual:has(#mapInfo :is(b,summary,select)){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.map-full #mapInfo{max-height:35dvh}.map-full .mapVisual{gap:6px}}
+</style><style>
+/* The map uses the same dialog surface and header as the laboratory settings. */
+#mapCard.map-full{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:0 14px 14px;margin:0}
+#mapCard.map-full .full-tools.dialogHead{gap:10px;padding:12px 0;border-bottom:1px solid var(--line);z-index:10}
+#mapCard.map-full .dialogHead>strong{font:inherit;font-weight:700}
+#mapCard.map-full .dialogHead>button:last-child{margin-inline-start:auto}
+#mapCard.map-full .mapVisual{position:relative;isolation:isolate;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:8px}
+#mapCard.map-full .mapwrap{margin-top:0!important;background:var(--card)}
+@media(min-width:1000px){
+ #mapCard.map-full{border:10px solid #121c22aa;padding:0 16px 16px;background-clip:padding-box}
+ #mapCard.map-full .mapVisual:has(#mapInfo :is(b,summary,select)){grid-template-columns:minmax(0,1fr)}
+ #mapCard.map-full #mapInfo{position:absolute;inset:12px 12px auto auto;z-index:2;width:clamp(235px,23%,330px);max-height:calc(100% - 24px);box-sizing:border-box;margin:0;background:var(--card);box-shadow:0 4px 18px #0002}
+}
+@media(max-width:700px){#mapCard.map-full{padding:0 8px 8px;border-radius:12px}.map-full .full-tools>strong{white-space:nowrap}}
 </style></head>
 <body>
 <script>try{var t=localStorage.getItem('sim-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
@@ -637,7 +683,7 @@ body:is([data-view=comparison],[data-view=years],[data-view=compare],[data-view=
   </div>
 </header>
 <nav id="sections" aria-label="Hlavní navigace">
-<button data-page="sim">Laboratoř</button><button data-page="map">Mapa</button><button data-page="coal">Koalice</button><button data-page="analysis">Analýzy</button><button data-page="lessons">Učebna</button></nav>
+<button data-page="sim">Laboratoř</button><button data-page="analysis">Analýzy</button><button data-page="lessons">Učebna</button></nav>
 <main>
 <section id="welcome" class="card" aria-labelledby="welcomeH" hidden><h2 id="welcomeH">Poprvé v Pokud-li?</h2><p>Pokud-li přepočítává skutečné hlasy z voleb v českých zemích podle jiných pravidel. Kde začít a co tu najdeš, ti ukáže prohlídka ovládání nebo úvodní série lekcí <b>Rychlý start</b>, které najdeš v Učebně.</p><div class="welbtns"><button class="chip act" id="welTour">Prohlídka ovládání</button><button class="chip" id="welStart">Rychlý start v Učebně →</button><button class="textAction" id="welHide">Skrýt</button></div></section>
 <section id="quick" class="card">
@@ -3668,6 +3714,10 @@ function renderMap(DD, res){
   const curK = regionSeats(res, RUN.cfg, year);
   const refK = REF ? regionSeats(REF.res, REF.cfg, year) : regionSeats(Engine.simulate(DATA, refYear(year), { system: 'actual', thrMode: 'dobove' }), { system: 'actual' }, refYear(year));
   const chg = !!(curK && refK), refName = REF ? 'uloženému nastavení' : isCustomYear(year) ? `výsledku voleb ${refYear(year)}` : 'skutečnosti';
+  const showNat = isRR(year) && refYear(year) <= 1918 && !!DATA.NAT10;
+  const natButton = $('mapMode').querySelector('[data-v="nat"]');
+  natButton.hidden = !showNat;
+  if (!showNat && state.mapMode === 'nat') state.mapMode = 'win';
   let mode = state.mapMode;
   const carto = mode === 'carto' && !!ds; if (mode === 'carto') mode = 'dist';
   if (mode === 'dist' && !ds) mode = 'win';
@@ -3678,6 +3728,9 @@ function renderMap(DD, res){
   $('mapPart').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === part));
   $('mapMode').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.v === (carto ? 'carto' : mode)); const off = ((b.dataset.v==='dist' || b.dataset.v==='carto') && !ds) || (b.dataset.v==='change' && !chg) || (b.dataset.v==='nat' && !(isRR(year) && DATA.NAT10)) ; b.disabled = off; b.style.opacity = off ? .45 : 1; });
   const mobileMapMode = $('mobileMapMode');
+  const natOption = mobileMapMode.querySelector('option[value="nat"]');
+  if (!showNat && natOption) natOption.remove();
+  if (showNat && !natOption) mobileMapMode.add(new Option(natButton.textContent, 'nat'));
   Array.from(mobileMapMode.options).forEach(option => {
     option.disabled = $('mapMode').querySelector('[data-v="' + option.value + '"]').disabled;
   });
@@ -6173,13 +6226,15 @@ const TOUR = [ // [cíl, nadpis, text, (nepoužito)]; cíle musí být v Laborat
   ['quickSystems', 'Jak rozdělit mandáty', 'Zvol pravidla, podle kterých se hlasy přepočtou na mandáty.', false],
   ['editRules', 'Další systémy a pravidla', 'Klauzuli, obvody, metodu přepočtu a další pravidla nastavíš tady.', false],
   ['featured', 'Pravidla podle země', 'Rychlá volba: pravidla jiné země nebo vzorový scénář.', false],
-  ['resCard', 'Výsledek', 'Rozložení sněmovny a tabulka stran se přepočítají po každé změně. Marcela ukáže výsledek jako prezentaci.', false],
-  ['sections', 'Další části', 'Mapa ukáže, kdo kde vyhrál. V Koalicích skládáš většinu, v Analýzách porovnáváš pravidla a v Učebně najdeš lekce, kvíz, časovou osu a prameny.', false],
+  ['resTitle', 'Výsledek', 'Rozložení sněmovny a tabulka stran se přepočítají po každé změně. Marcela ukáže výsledek jako prezentaci.', false],
+  ['rtabs','Pohledy na výsledek','Tady přepneš mezi sněmovnou, mapou, koalicemi a ukazateli.',false],
+  ['sections', 'Další části', 'V Analýzách porovnáváš pravidla a v Učebně najdeš lekce, kvíz, časovou osu a prameny.', false],
   ['hist', 'Zpět a znovu', 'Změnu nastavení vrátíš tlačítkem Zpět nebo zkratkou Ctrl+Z. Tady nahoře přepneš i vzhled, pravopis a barvy pro barvoslepé. Tlačítkem Prohlídka spustíš prohlídku znovu.', false],
 ];
 let TOUR_I = -1, TOUR_FOCUS = null;
 function tourShow(i){
-  if (view !== 'sim') setPage('sim');
+  if (view !== 'sim'||resultTab!=='sim') setPage('sim');
+  if(document.body.classList.contains('fixedYear') && ['quickSystems','editRules','featured'].includes(TOUR[i][0]))i=i<TOUR_I?0:4;
   TOUR_I = i; let [id, h, t, inCtl] = TOUR[i];
   if (id === 'hist' && $('tbToggle') && $('tbToggle').offsetParent && !$('tbToggle').closest('header').classList.contains('tbOpen')) { id = 'tbToggle'; h = 'Nastavení zobrazení'; t = 'Pod tímto tlačítkem najdeš Zpět a znovu, vzhled, pravopis, barvy pro barvoslepé a tlačítko Prohlídka, kterým spustíš prohlídku znovu.'; }
   let box = $('tour'), ring = $('tourRing');
@@ -6204,7 +6259,7 @@ function tourShow(i){
 function tourStep(d){ const j = TOUR_I + d; if (j < 0) return; if (j >= TOUR.length) return tourEnd(); tourShow(j); }
 function tourEnd(){ TOUR_I = -1; ['tour', 'tourRing'].forEach(id => { const e = $(id); if (e) e.remove(); }); try { localStorage.setItem('sim-tour', '1'); } catch(e) {} if (SHEET_MQ.matches) sheetSet(false); if (TOUR_FOCUS && TOUR_FOCUS.focus) TOUR_FOCUS.focus(); }
 window.addEventListener('resize', () => { if (TOUR_I >= 0) tourShow(TOUR_I); });
-window.addEventListener('scroll', () => { if (TOUR_I >= 0) { const r = $(TOUR[TOUR_I][0]).getBoundingClientRect(), ring = $('tourRing'); if (ring) { ring.style.top = r.top - 6 + 'px'; ring.style.left = r.left - 6 + 'px'; } } }, { passive: true, capture: true });
+window.addEventListener('scroll', () => { if (TOUR_I >= 0) { const target=$(TOUR[TOUR_I][0]); const r = (target.offsetWidth?target:$('tbToggle')).getBoundingClientRect(), ring = $('tourRing'); if (ring) { ring.style.top = r.top - 6 + 'px'; ring.style.left = r.left - 6 + 'px'; } } }, { passive: true, capture: true });
 $('tourBtn').onclick = () => { TOUR_FOCUS = document.activeElement; tourShow(0); };
 // Uvítání při první návštěvě Laboratoře: nabídne cestu Rychlý start; po skrytí nebo spuštění se už neukáže
 const WELKEY = 'pokudli-uvod';
@@ -6624,8 +6679,8 @@ coalitionAnalysis.append($('postMore'));
 resultsPane.append(coalitionAnalysis);
 const coalitionLink = document.createElement('button');
 coalitionLink.className = 'chip';
-coalitionLink.textContent = 'Podrobný rozbor koalic →';
-coalitionLink.onclick = () => setPage('coal');
+coalitionLink.textContent = 'Koalice a síla stran →';
+coalitionLink.onclick = () => {setPage('coal');$('tab-coal').focus();};
 $('resCard').append(coalitionLink, $('settingsSummary'));
 $('settingsSummary').append($('resSum'));
 partyResults.append($('allocMore'));
@@ -6855,7 +6910,7 @@ function qcDo(S, av, act){ // provede krok; u STV přenese přebytek zvoleného 
     if (!av) { const tot = T[c], sur = tot - S.q; S.G.forEach(g => { if (qcTop(S, g) === c) g.w = g.w * sur / tot; }); S.el.push(c); S.elv[c] = S.q;
       const T2 = qcTally(S), to = Object.keys(T2).filter(x => T2[x] - (T[x] || 0) > 1e-9).map(x => `${x} +${qcN(T2[x] - T[x])}`);
       S.log.push(`${c} má ${qcN(tot)} hlasů, dosáhl kvóty a je zvolen.` + (sur > 1e-9 && S.el.length < S.seats ? ` Přebytek ${qcN(sur)} ${to.length ? 'přešel: ' + to.join(', ') : 'nemá komu přejít'}.` : '')); }
-    else { S.el.push(c); S.elv[c] = T[c]; S.log.push(`${c} má ${qcN(T[c])} z ${qcN(Object.values(T).reduce((a, b) => a + b, 0))} hlasů, tedy nadpoloviční většinu, a je zvolen.`); }
+    else { S.finalTally = T; S.el.push(c); S.elv[c] = T[c]; S.log.push(`${c} má ${qcN(T[c])} z ${qcN(Object.values(T).reduce((a, b) => a + b, 0))} hlasů, tedy nadpoloviční většinu, a je zvolen.`); }
   } else { S.ex.push(c); const T2 = qcTally(S), to = Object.keys(T2).filter(x => T2[x] - (T[x] || 0) > 1e-9).map(x => `${x} +${qcN(T2[x] - T[x])}`);
     S.log.push(`${c} má nejméně hlasů (${qcN(T[c])}) a je vyřazen. Jeho hlasy ${to.length ? 'přešly: ' + to.join(', ') : 'nemají další preferenci'}.`); }
   S.done = av ? S.el.length >= 1 : S.el.length >= S.seats;
@@ -7081,11 +7136,11 @@ function qzGerryHtml(it){
     + `<p class="qzres" aria-live="polite">${R.valid ? `Strana B vyhrává ${R.wB} z 5 obvodů.` : 'Obvody zatím nejsou platné.'}</p>`;
 }
 function qzCountHtml(it){
-  const T = it.T, av = T.t === 'av', S = QZ.cs, Tl = qcTally(S), sum = Object.values(Tl).reduce((a, b) => a + b, 0), mx = Math.max(S.q, ...Object.values(Tl), ...Object.values(S.elv), 1);
+  const T = it.T, av = T.t === 'av', S = QZ.cs, Tl = S.finalTally || qcTally(S), sum = Object.values(Tl).reduce((a, b) => a + b, 0), mx = Math.max(S.q, ...Object.values(Tl), ...Object.values(S.elv), 1);
   const how = av ? [`Sloupce ukazují, kolik lístků má kandidát právě na prvním místě.`, `Kdo má víc než polovinu (${qcN(sum / 2)}), je zvolen automaticky.`, `Když ji nikdo nemá, klepni na kandidáta s nejméně hlasy. Vypadne a jeho lístky přejdou na další jméno v pořadí.`]
     : [`Kvóta = ${S.V} ÷ (${S.seats} + 1), zaokrouhleno dolů, + 1 = <b>${S.q}</b> hlasů.`, `Kdo má kvótu, toho klepnutím zvol. Hlasy nad kvótu (přebytek) přejdou poměrně na další jména na jeho lístcích.`, `Když kvótu nemá nikdo, klepni na kandidáta s nejméně hlasy. Vypadne a jeho lístky přejdou dál.`, `Pokračuj, dokud nejsou obsazena všechna místa.`];
-  const ball = `<div class="tablewrap"><table class="qztab qcball" aria-label="Hlasovací lístky"><thead><tr><th scope="col">Voliči</th><th scope="col">Pořadí na lístku (1. › 2. › 3.)</th></tr></thead><tbody>${T.g.map(x => `<tr><td class="num">${x[0]} ×</td><td>${(() => { const off = c => S.el.includes(c) || S.ex.includes(c), top = x[1].find(c => !off(c)); return x[1].map(c => off(c) ? `<s>${c}</s>` : c === top && !S.done ? `<span class="qctop">${c}</span>` : c).join(' › '); })()}</td></tr>`).join('')}</tbody></table></div>`;
-  const rows = S.C.map(c => { const el = S.el.includes(c), ex = S.ex.includes(c), v = el ? (S.elv[c] || 0) : ex ? 0 : (Tl[c] || 0), st = el ? 'zvolen ✓' : ex ? 'vyřazen' : qcN(v);
+  const ball = `<div class="tablewrap"><table class="qztab qcball" aria-label="Hlasovací lístky"><thead><tr><th scope="col">Voliči</th><th scope="col">Pořadí na lístku (1. › 2. › 3.)</th></tr></thead><tbody>${T.g.map(x => `<tr><td class="num">${x[0]} ×</td><td>${(() => { const off = c => (!av && S.el.includes(c)) || S.ex.includes(c), top = x[1].find(c => !off(c)); return x[1].map(c => off(c) ? `<s>${c}</s>` : c === top && (!S.done || av) ? `<span class="qctop">${c}</span>` : c).join(' › '); })()}</td></tr>`).join('')}</tbody></table></div>`;
+  const rows = S.C.map(c => { const el = S.el.includes(c), ex = S.ex.includes(c), v = el ? (S.elv[c] || 0) : ex ? 0 : (Tl[c] || 0), st = el ? qcN(v) + ' · zvolen ✓' : ex ? 'vyřazen' : qcN(v);
     return `<div class="qcrow${el ? ' el' : ex ? ' ex' : ''}" data-c="${c}" data-v="${v}"><button class="chip qccand" data-a="qcc" data-c="${c}"${el || ex || S.done ? ' disabled' : ''}>${c}</button><div class="qcbar"><i style="width:${100 * v / mx}%"></i>${av ? `<span class="qcq" style="left:${100 * sum / 2 / mx}%"></span>` : `<span class="qcq" style="left:${100 * S.q / mx}%"></span>`}</div><b>${st}</b></div>`; }).join('');
   const left = S.seats - S.el.length;
   return `<details class="qchow"${QZ.dif === 3 && !QZ.copen ? '' : ' open'}><summary><b>Jak sčítat</b></summary><ol>${how.map(t => `<li>${t}</li>`).join('')}</ol></details>${ball}<p class="qcstat">${S.done ? 'Sčítání je u konce.' : `Volí se ${S.seats} · zvoleno ${S.el.length} · zbývá ${left}. Klepni na kandidáta.`}</p><div class="qcount" aria-live="polite">${rows}<p class="note">Čárkovaná čára: ${av ? `polovina hlasů (${qcN(sum / 2)})` : `kvóta ${S.q}`}.</p></div>`
@@ -7269,7 +7324,7 @@ function actionButton(label,action){
   button.textContent=label; button.onclick=action; return button;
 }
 const resultsActions=document.createElement('div'); resultsActions.className='resultActions';
-resultsActions.append(actionButton('Podrobnosti a ukazatele',()=>setPage('parties')),actionButton('Stáhnout výsledek',()=>{setPage('export'); exportMenu.open=true;}));
+resultsActions.append(actionButton('Stáhnout výsledek',()=>{setPage('export'); exportMenu.open=true;}));
 partyResults.append(resultsActions);
 $('mapCard').append(actionButton('Stáhnout mapu (PNG)',()=>$('exMap').click()));
 document.querySelector('.project').before(actionButton('Metodika a export',()=>setPage('export')));
@@ -7322,11 +7377,63 @@ $('editRules').onclick = () => openRules('sysCard');
 $('doneRules').onclick = () => $('ruleDialog').close();
 $('ruleDialog').addEventListener('close', () => { if (view === 'sim') $('editRules').focus({preventScroll:true}); });
 let view = state.les ? 'lessons' : 'sim';
+const tabLabels={sim:'Sněmovna',map:'Mapa',coal:'Koalice',parties:'Ukazatele'};
+const tabUrls={map:'mapa',coal:'koalice',parties:'ukazatele'};
+let resultTab='sim';
+const tabs=document.createElement('div'); tabs.id='rtabs'; tabs.setAttribute('role','tablist'); tabs.setAttribute('aria-label','Výsledek');
+$('impact').after(tabs);
+const panels={};
+for(const [key,label] of Object.entries(tabLabels)){
+ const btn=document.createElement('button'), panel=document.createElement('section');
+ btn.id='tab-'+key; panel.id='panel-'+key; btn.textContent=label;
+ btn.setAttribute('role','tab'); btn.setAttribute('aria-controls',panel.id);
+ panel.setAttribute('role','tabpanel'); panel.setAttribute('aria-labelledby',btn.id);
+ btn.onclick=()=>setPage(key); tabs.append(btn); tabs.after(panel); panels[key]=panel;
+}
+tabs.onkeydown=e=>{
+ const buttons=[...tabs.children], i=buttons.indexOf(e.target);
+ if(i<0||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+ e.preventDefault(); const b=buttons[e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4]; b.click(); b.focus();
+};
+const sharedHemi=[document.querySelector('.hemi-wrap'),$('legend'),$('coalBar')];
+const tabContents={sim:[...sharedHemi,coalitionLink,$('settingsSummary'),partyResults],coal:[...sharedHemi,coalitionAnalysis],map:pageCards.map,parties:[$('metrics'),$('landCard'),$('allocMore')]};
+const places=new Map();
+for(const el of new Set(Object.values(tabContents).flat())){
+ const marker=document.createComment('result'); el.before(marker); places.set(el,marker);
+}
+function layoutTabs(){
+ for(const [key,panel] of Object.entries(panels)){
+  const on=view==='sim'&&key===resultTab,b=$('tab-'+key);
+  panel.hidden=!on; b.tabIndex=on?0:-1; b.setAttribute('aria-selected',String(on));
+ }
+ if(view==='sim'){
+  for(const [key,elements] of Object.entries(tabContents)){
+   const activeHemi=resultTab==='coal'?'coal':'sim';
+   const items=elements.filter(el=>!sharedHemi.includes(el)||key===activeHemi);
+   const panel=panels[key];
+   items.forEach((el,i)=>{if(panel.children[i]!==el)panel.insertBefore(el,panel.children[i]||null);el.classList.remove('offview');});
+  }
+ }else for(const [el,marker] of places)if(el.previousSibling!==marker)marker.after(el);
+}
+const fullTools=document.createElement('div'); fullTools.className='full-tools';
+const fullTitle=document.createElement('strong'), expand=actionButton('Na celou obrazovku',async()=>{
+ const card=$('mapCard'); enterMapLayout(); card.classList.add('map-full'); fullTools.classList.add('dialogHead'); fullTitle.textContent='Mapa · Volby '+refYear(state.year);applyOrtho(fullTitle);
+ expand.hidden=true; closeMap.hidden=false;
+ try{await card.requestFullscreen()}catch{} closeMap.focus();window.dispatchEvent(new Event('resize'));
+});
+function endFull(){if(!$('mapCard').classList.contains('map-full'))return;
+ $('mapCard').classList.remove('map-full');leaveMapLayout();fullTools.classList.remove('dialogHead');fullTitle.textContent='';expand.hidden=false;closeMap.hidden=true;expand.focus();window.dispatchEvent(new Event('resize'));}
+const closeMap=actionButton('Zavřít ×',()=>{if(document.fullscreenElement)document.exitFullscreen();endFull()}); closeMap.hidden=true;
+closeMap.className='chip';
+fullTools.append(fullTitle,expand,closeMap); $('mapCard').prepend(fullTools);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)endFull()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mapCard').classList.contains('map-full')){e.preventDefault();e.stopImmediatePropagation();closeMap.click();}},true);
 function requestedPage(){
   const page = new URLSearchParams(location.search).get('stranka');
+  if(!page||page==='sim')return Object.keys(tabUrls).find(k=>tabUrls[k]===new URLSearchParams(location.search).get('zalozka'))||'sim';
   return page === 'lessons' || Object.hasOwn(pageCards,page) ? page : 'sim';
 }
-if (!state.les) view = requestedPage();
+if (!state.les){view=requestedPage();if(Object.hasOwn(tabLabels,view)){resultTab=view;view='sim';}}
 if (view === 'lessons' && !state.les) { const u = new URLSearchParams(location.search).get('ucebna'); LES.open = u === 'lekce'; LES.src = u === 'prameny'; LES.tl = u === 'osa'; LES.qz = u === 'kviz'; }
 let simSession = null, lessonSession = null;
 const copySession = v => JSON.parse(JSON.stringify(v));
@@ -7340,7 +7447,9 @@ function resumeSession(snapshot){
   Object.assign(HIST, copySession(snapshot.hist)); Object.assign(UI, snapshot.ui);
 }
 function setPage(next, record = true){
-  if (next !== view) {
+  const tab=Object.hasOwn(tabLabels,next)?next:null, changed=tab && tab!==resultTab;
+  if(tab){next="sim";resultTab=tab;}
+  if (next !== view || changed) {
     if (next === 'lessons' && typeof restoreOriginalLab === 'function') restoreOriginalLab();
     if (view === 'lessons') {
       lessonSession = captureSession();
@@ -7358,6 +7467,7 @@ function setPage(next, record = true){
     if (record) {
       const url = new URL(location.href);
       url.searchParams.delete('ucebna'); url.searchParams.delete('lekce');
+      url.searchParams.delete('zalozka'); if(tabUrls[tab])url.searchParams.set('zalozka',tabUrls[tab]);
       if (next === 'sim') url.searchParams.delete('stranka');
       else url.searchParams.set('stranka', next);
       try { history.pushState(null, '', url.href); } catch {}
@@ -7365,10 +7475,11 @@ function setPage(next, record = true){
   }
   updateSections();
   if (view === 'compare') { bwTargets(); if (post.length>1) $('bwT').value='coal:'+post.join('|'); }
-  window.scrollTo(0,0);
+  if(!changed)window.scrollTo(0,0);
 }
 function updateSections(){
   document.body.dataset.view = view;
+  layoutTabs();
   const primary = document.querySelector('#sections [data-page="' + view + '"]') ? view : 'analysis';
   document.querySelectorAll('#sections [data-page]').forEach(b => {
     if (b.dataset.page === primary) b.setAttribute('aria-current','page');
@@ -7377,7 +7488,7 @@ function updateSections(){
   const lesson = view === 'lessons', activeLesson = lesson && !!state.les;
   const shown = new Set(lesson ? (typeof lessonVisibleCards === 'function' ? lessonVisibleCards() :
     [$('lesCard'), ...(activeLesson ? [$('resCard'),$('mapCard'),coalitionAnalysis,$('mcCard'),$('svCard')] : [])]) : pageCards[view]);
-  if (view === 'coal') $('postMore').open = true;
+  if (view === 'sim' && resultTab==='coal') $('postMore').open = true;
   coalitionLink.hidden = lesson || view === 'coal';
   for (const card of resultsPane.children) card.classList.toggle('offview',!shown.has(card));
   $('quick').hidden = view !== 'sim';
@@ -7538,6 +7649,25 @@ layersTitle.textContent = 'Vrstvy mapy';
 const landLayer = $('mapLands').closest('label');
 mapVisual.after(mapLayers);
 mapLayers.append(layersTitle, landLayer);
+const fullExtra=document.createElement('details'), extraLabel=document.createElement('summary'), extraBody=document.createElement('div');
+fullExtra.className='full-extra';extraLabel.textContent='Možnosti';fullExtra.append(extraLabel,extraBody);
+const fullHomes=new Map();
+let savedDetailOpen;
+function moveMapControl(el,parent,before=null){
+ const mark=document.createComment('map-control');el.before(mark);fullHomes.set(el,mark);parent.insertBefore(el,before);
+}
+function enterMapLayout(){
+ savedDetailOpen=MAP_SHEET_OPEN;
+ const detail=$('mapInfo').querySelector('.map-sheet');MAP_SHEET_OPEN=!matchMedia('(max-width:700px)').matches;if(detail)detail.open=MAP_SHEET_OPEN;
+ $('mapCard').style.setProperty('--map-ratio',VB0.w/VB0.h);
+ fullTools.insertBefore(fullExtra,closeMap);moveMapControl(mapView,fullTools,fullExtra);
+ for(const el of [$('mapCard').querySelector('.maprow'),$('rrLayer'),$('mapParty'),mapLayers,$('insets')])moveMapControl(el,extraBody);
+ applyOrtho(fullTools);
+}
+function leaveMapLayout(){
+ for(const [el,mark] of fullHomes)mark.replaceWith(el);fullHomes.clear();fullExtra.open=false;fullExtra.remove();
+ MAP_SHEET_OPEN=savedDetailOpen;const detail=$('mapInfo').querySelector('.map-sheet');if(detail)detail.open=savedDetailOpen;
+}
 
 // The guided example, temporary laboratory experiment and original laboratory
 // are independent snapshots. Each uses the application's normal renderer.
