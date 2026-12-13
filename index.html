@@ -2827,6 +2827,10 @@ $('mixTrs').querySelectorAll('button').forEach(b => b.onclick = () => { state.mi
 $('basic').querySelectorAll('button').forEach(b => b.onclick = () => { state.basic = b.dataset.v === 'yes'; render(); });
 let picked = [];
 let post = [];
+try { const saved=JSON.parse(decodeURIComponent(HASH0)).post; if(Array.isArray(saved))post=saved.filter(p=>typeof p==='string').map(clean); } catch{}
+function shareResult(){
+  try {history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify({...state,post})));} catch{}
+}
 $('coalAdd').onclick = () => { if (picked.length < 2) return; const v = Engine.national(DATA.Y[state.year]).v; const g = picked.slice().sort((a,b)=>v[b]-v[a]); state.coal = state.coal || {}; (state.coal[state.year] = state.coal[state.year] || []).push(g); picked = []; render(); };
 [['t_party','party'],['t_c2','c2'],['t_c3','c3'],['t_c4','c4']].forEach(([id,k]) => $(id).oninput = e => { state.thr[k] = +e.target.value; render(); });
 $('bonusSeats').oninput = e => { state.bonusSeats = +e.target.value; render(); };
@@ -2997,6 +3001,51 @@ function hemicycle(list, total, hl){
   svg.setAttribute('aria-label', 'Rozložení mandátů ve sněmovně: ' + list.filter(([, n]) => n).map(([p, n]) => p + ' ' + n).join(', ') + (hs ? `. Vybraná koalice ${hl.join(' + ')} má ${hsum} mandátů` : ''));
 }
 // Povolební koalice: strany se vybírají klepnutím na křeslo v půlkruhu nebo na stranu v legendě; bez nového přepočtu.
+function coalitionStats(parties, seats, need){
+  const weights=parties.map(p=>seats[p]), n=weights.length;
+  const bz=[], ss=[], mins=[], group=[];
+  // Count losing subsets by size and seat total, excluding the tested party.
+  const cache=new Map();
+  for(const weight of weights){
+    if(!cache.has(weight)){
+      const ways=Array.from({length:n},()=>new Float64Array(need));
+      ways[0][0]=1;
+      let used=0, skipped=false;
+      for(const w of weights){
+        if(!skipped && w===weight){skipped=true;continue;}
+        for(let k=used;k>=0;k--)for(let s=w;s<need;s++)ways[k+1][s]+=ways[k][s-w];
+        used++;
+      }
+      let swings=0, power=0, choose=1;
+      for(let k=0;k<n;k++){
+        let pivots=0;
+        for(let s=Math.max(0,need-weight);s<need;s++)pivots+=ways[k][s];
+        swings+=pivots;power+=pivots/(n*choose);
+        choose*= (n-1-k)/(k+1);
+      }
+      cache.set(weight,[swings,power]);
+    }
+    const [swings,power]=cache.get(weight);bz.push(swings);ss.push(power);
+  }
+  // Descending weights: removing the last member gives the largest proper subset.
+  function visit(start,left,sum){
+    if(!left){
+      if(sum>=need && sum-weights[group[group.length-1]]<need){
+        mins.push([group.map(i=>parties[i]),sum]);
+        mins.sort((a,b)=>a[0].length-b[0].length || a[1]-b[1]);
+        if(mins.length>20)mins.pop();
+      }
+      return;
+    }
+    if(sum>=need || start+left>n || sum+left*weights[start]<need)return;
+    for(let i=start;i<=n-left;i++){
+      group.push(i);visit(i+1,left-1,sum+weights[i]);group.pop();
+    }
+  }
+  for(let size=1;size<=n && mins.length<20;size++)visit(0,size,0);
+  return {mins,bz,ss};
+}
+
 function coalRefresh(noHemi){ if (typeof bwTargets === 'function') try { bwTargets(); } catch(e) {}
   if (!RUN || !RUN.res) return; const R = RUN.res.R, total = RUN.res.total; if (!total) { $('coalBar').innerHTML = ''; return; }
   post = post.filter(p => R[p]);
@@ -3010,10 +3059,10 @@ function coalRefresh(noHemi){ if (typeof bwTargets === 'function') try { bwTarge
   });
   const mand = n => n + ' ' + plural(n, 'mandát', 'mandáty', 'mandátů');
   $('coalBar').innerHTML = post.length
-    ? `<span><b>${post.slice().sort((a, b) => R[b] - R[a]).join(' + ')}</b>: ${mand(sm)}</span><span class="${sm >= need ? 'ok' : 'no'}">${sm >= need ? '✓ většina' : '✗ chybí ' + mand(need - sm) + ' do většiny'} (${need})</span><span class="${sm >= ust ? 'ok' : 'no'}">${sm >= ust ? '✓' : '✗'} ústavní většina (${ust})</span><button id="coalClr">Zrušit výběr</button>`
+    ? `<span><b>${post.slice().sort((a, b) => R[b] - R[a]).join(' + ')}</b>: ${mand(sm)}</span><span class="${sm >= need ? 'ok' : 'no'}">${sm >= need ? '✓ většina' : '✗ chybí ' + mand(need - sm) + ' do většiny'} (${need})</span><span class="${sm >= ust ? 'ok' : 'no'}">${sm >= ust ? '✓' : '✗'} tři pětiny mandátů (${ust})</span><button id="coalClr">Zrušit výběr</button>`
     : '<span class="note">Klepnutím na křeslo nebo na stranu v legendě skládáš koalici.</span>';
   if (post.length) $('coalClr').onclick = () => { post = []; coalRefresh(); $('legend').querySelector('.lg') && $('legend').querySelector('.lg').focus(); };
-  if (!noHemi) applyOrtho($('resCard'));
+  if (!noHemi) {applyOrtho($('resCard'));shareResult();}
 }
 const coalToggle = p => { if (!p) return; post = post.includes(p) ? post.filter(x => x !== p) : post.concat([p]); coalRefresh(); };
 $('hemi').addEventListener('click', e => { const c = e.target.closest('circle'); if (c) coalToggle(c.dataset.p); });
@@ -4134,6 +4183,7 @@ function cleanMap(clone){
   clone.querySelectorAll('path.u').forEach(p => { const f = p.getAttribute('fill'); if (f) p.setAttribute('stroke', f); });
   return clone;
 }
+function exportMapSvg(){return $('carto').classList.contains('hidden')?mapEl:$('carto');}
 function svgPng(svgEl, W, title, legendEl, name){
   const vbb = svgEl.viewBox.baseVal, H = Math.round(W * vbb.height / vbb.width);
   const clone = cleanMap(svgEl.cloneNode(true)); clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); clone.setAttribute('width', W); clone.setAttribute('height', H); clone.setAttribute('style', 'font-family:' + getComputedStyle(document.body).fontFamily.replace(/"/g, "'"));
@@ -4185,7 +4235,7 @@ async function buildReport(){
     leg = [...$('mapLegend').querySelectorAll(':scope > span')].map(sp => { const sw = sp.querySelector('.sw'); return { c: sw ? (sw.classList.contains('hatch-sw') ? 'hatch' : sw.style.background) : '', t: sp.textContent.replace(/\s+/g, ' ').trim() }; });
     legParties = [...$('legend').querySelectorAll(':scope > span, :scope > button')].map(sp => { const sw = sp.querySelector('.sw'); return { c: sw ? sw.style.background : '', t: sp.textContent.replace(/\s+/g, ' ').trim() }; });
     const ins = [...document.querySelectorAll('#insets svg')];
-    snaps = { hemi: snapSvg($('hemi'), 560), map: snapSvg(mapEl, REP.W - 2 * REP.M, { vb: { x: VB0.x, y: VB0.y, width: VB0.w, height: VB0.h } }),
+    snaps = { hemi: snapSvg($('hemi'), 560), map: snapSvg(exportMapSvg(), REP.W - 2 * REP.M, exportMapSvg()!==mapEl ? {} : { vb: { x: VB0.x, y: VB0.y, width: VB0.w, height: VB0.h } }),
       ins: refYear(state.year) >= 2002 ? ins.map(sv => snapSvg(sv, Math.floor((REP.W - 2 * REP.M - 3 * 16) / 4))) : [], insNames: IN };
   } finally { if (dark) { state.theme = wasTheme; render(); } }
   const imgs = { hemi: await loadImg(snaps.hemi), map: await loadImg(snaps.map), ins: await Promise.all(snaps.ins.map(loadImg)) };
@@ -4390,7 +4440,7 @@ $('exRepCsv').onclick = () => {
 $('exRepPdf').onclick = () => exportReport(true);
 $('exRepPng').onclick = () => exportReport(false);
 
-$('exMap').onclick = () => { const m = $('mapMode').querySelector('[aria-pressed="true"]'); svgPng(mapEl, 1400, $('resTitle').textContent + ' · ' + (m ? m.textContent : ''), $('mapLegend'), fileBase() + '-mapa.png'); };
+$('exMap').onclick = () => { const m = $('mapMode').querySelector('[aria-pressed="true"]'); svgPng(exportMapSvg(), 1400, $('resTitle').textContent + ' · ' + (m ? m.textContent : ''), $('mapLegend'), fileBase() + '-mapa.png'); };
 $('exHemi').onclick = () => svgPng($('hemi'), 1000, $('resTitle').textContent, $('legend'), fileBase() + '-snemovna.png');
 
 
@@ -5720,7 +5770,7 @@ const LESSONS = [
       x: '<p>Skutečná pravidla jsou ale jiná. Funkcí volebního systému totiž není jen prosté přerozdělení mandátů stranám. Tvůrci volebních systémů mohou sledovat i další záměry. Pro někoho je prioritou co nejvíce rovnoměrné zastoupení všech názorových proudů. Někdo jiný zase chce, aby byly reprezentovány všechny regiony. A pro někoho může být nejdůležitější akceschopnost zákonodárného sboru a snadné hledání vládní většiny.</p><p>Podle současného českého systému se mandáty dělí ve 14 krajích Imperialiho kvótou, zbylé mandáty celostátně, a strana potřebuje celostátně aspoň 5 % hlasů.<sup>[2][3]</sup> Této hranici se říká uzavírací klauzule.</p><p>Se stejnými hlasy má teď ANO <b>80 křesel</b>, o 10 víc. Stačilo! a Přísaha nemají nic, protože klauzuli nepřekročily. Hlasy pro strany bez mandátu tvoří <b>7,4 %</b> všech hlasů.</p><p>Tohle je hlavní myšlenka celého Pokud-li: <b>stejné hlasy, jiná pravidla, jiná sněmovna</b>. Jak moc se sněmovna liší od výsledku voleb, měří Gallagherův index pod půlkruhem: v prvním kroku byl 1,5, teď je 5,5.</p>' } ] },
   { id: 'klauzule', ot: ['Je lepší, když se do sněmovny dostane víc malých stran, nebo když se v ní snáz najde většina?', 'Jak vysoká klauzule by podle tebe byla spravedlivá a proč?'], lvl: 'Základy', t: 'Uzavírací klauzule', d: 'Proč hlasy pro malé strany propadnou a co to udělá s většinou.', src: [SRC.mv2021, SRC.volby, SRC.us2596], steps: [
     { n: 'S klauzulí 5 %', set: { year: 2021, system: 'pr', area: 'nat', method: 'hare', thrMode: 'custom', thr: L5 }, coal: ['SPOLU', 'Piráti + STAN'],
-      x: '<p>Uzavírací klauzule je hranice, kterou musí strana překročit, aby získala mandáty. V Česku je to 5 % hlasů, pro koalice dvou stran 8 % a větších koalic 11 %.<sup>[1]</sup> Klauzule má zabránit tomu, aby se sněmovna rozdrobila na mnoho malých stran. Pro názornost se v této lekci mandáty dělí celostátně.</p><p>Ve volbách 2021 skončily pod hranicí Přísaha (4,7 %)<sup>[2]</sup>, ČSSD (4,7 %), KSČM (3,6 %) a další strany. Dohromady to byl <b>skoro každý pátý hlas</b> (19,9 %). Tyto hlasy nikoho nezvolily.</p><p>Vybraná koalice SPOLU a Pirátů se STAN má <b>108 mandátů</b>, tedy většinu.</p>' },
+      x: '<p>Uzavírací klauzule je hranice, které musí strana dosáhnout, aby postoupila do přidělování mandátů. V Česku je to 5 % hlasů, pro koalice dvou stran 8 % a větších koalic 11 %.<sup>[1]</sup> Klauzule má zabránit tomu, aby se sněmovna rozdrobila na mnoho malých stran. Pro názornost se v této lekci mandáty dělí celostátně.</p><p>Ve volbách 2021 skončily pod hranicí Přísaha (4,7 %)<sup>[2]</sup>, ČSSD (4,7 %), KSČM (3,6 %) a další strany. Dohromady to byl <b>skoro každý pátý hlas</b> (19,9 %). Tyto hlasy nikoho nezvolily.</p><p>Vybraná koalice SPOLU a Pirátů se STAN má <b>108 mandátů</b>, tedy většinu.</p>' },
     { n: 'Bez klauzule', set: { year: 2021, system: 'pr', area: 'nat', method: 'hare', thrMode: 'custom', thr: LZ }, coal: ['SPOLU', 'Piráti + STAN'],
       x: '<p>Teď klauzuli zrušíme. Do sněmovny se dostane devět stran místo čtyř: Přísaha s 10 poslanci, ČSSD s 9, KSČM se 7 a další.</p><p>Stejná koalice SPOLU a Pirátů se STAN má jen <b>89 mandátů</b> a většinu nemá. Vládu by musela skládat z více stran. Klauzule tedy nepřidává hlasy, ale <b>mění, kdo má většinu</b>.</p><p>Uzavírací klauzuli využívá mnoho států, které volí podle poměrného zastoupení. Je tomu tak proto, že nechtějí, aby strany zastupující malý počet lidí komplikovaly vznik stabilní většiny.</p><p>Ústavní soud pětiprocentní klauzuli uznal za přípustnou; podrobnosti jsou v lekci Klauzule před Ústavním soudem.<sup>[3]</sup></p><p><b>Vyzkoušej si:</b> v Laboratoři v kartě Hranice pro vstup stran zvol vlastní hodnotu a posouvej ji od 0 do 10 %.</p>' } ] },
   { id: 'vetsinovy', ot: ['Je v pořádku, když strana s menšinou hlasů získá většinu křesel?', 'Co volič získá tím, že má v obvodu „svého“ poslance, a co tím ztrácí?'], lvl: 'Základy', t: 'Většinový systém', d: 'Vítěz bere vše: jak 30 % hlasů může stačit na skoro všechna křesla.', steps: [
@@ -6599,23 +6649,14 @@ function renderCore(pre){
     post = post.filter(p => R[p]);
     coalRefresh(true);
     // minimální vítězné koalice
-    const mins = []; const n = Math.min(ps.length, 14);
-    for (let mask = 1; mask < (1<<n); mask++) {
-      const g = ps.filter((_,i)=>mask & (1<<i)); const sm = g.reduce((a,p)=>a+R[p],0);
-      if (sm < need) continue;
-      if (g.every(p => sm - R[p] < need)) mins.push([g, sm]);
-    }
-    mins.sort((x,y)=> x[0].length - y[0].length || x[1] - y[1]);
+    const P=ps.filter(p=>R[p]>0);
+    const {mins,bz,ss}=coalitionStats(P,R,need);
     window.LAST_MINS = { mins, need, total };
     if ($('allocMore').open) renderAlloc();
     $('postMin').innerHTML = mins.slice(0,10).map(([g,sm],i)=>`<button class="chip" data-i="${i}" style="text-align:left;border-radius:10px;display:flex;justify-content:space-between;gap:8px"><span>${g.map(p=>`<span class="sw" style="background:${col(p)}"></span>${p}`).join(' + ')}</span><b>${sm}</b></button>`).join('') || '<p class="note">Většinu nemá žádná kombinace.</p>';
     $('postMin').querySelectorAll('button').forEach(b => b.onclick = () => { post = mins[+b.dataset.i][0].slice(); coalRefresh(); });
     // indexy síly (Banzhaf, Shapley–Shubik) pro hlasování prostou většinou
-    { const P = ps.slice(0, 14), N = P.length, w = P.map(p => R[p]), fact = [1]; for (let i = 1; i <= N; i++) fact[i] = fact[i - 1] * i;
-      const bz = new Array(N).fill(0), ss = new Array(N).fill(0);
-      for (let mask = 0; mask < (1 << N); mask++) { let sm = 0, k = 0; for (let i = 0; i < N; i++) if (mask & (1 << i)) { sm += w[i]; k++; }
-        if (sm < need) continue;
-        for (let i = 0; i < N; i++) if ((mask & (1 << i)) && sm - w[i] < need) { bz[i]++; ss[i] += fact[k - 1] * fact[N - k] / fact[N]; } }
+    {
       const bt = bz.reduce((a, b) => a + b, 0) || 1, f1 = x => (100 * x).toLocaleString('cs-CZ', { maximumFractionDigits: 1 }) + ' %';
       $('postPow').innerHTML = `<table><tr><th>${PLAB()}</th><th>Mandáty</th><th>Podíl mandátů</th><th>Banzhaf</th><th>Shapley–Shubik</th></tr>` + P.map((p, i) => `<tr><td><span class="sw" style="background:${col(p)}"></span>${p}</td><td>${R[p]}</td><td>${f1(R[p] / total)}${analysisBar(R[p] / total, 1)}</td><td><b>${f1(bz[i] / bt)}</b>${analysisBar(bz[i] / bt || 0, 1)}</td><td><b>${f1(ss[i])}</b></td></tr>`).join('') + '</table>'; }
   }
@@ -6663,7 +6704,7 @@ function renderCore(pre){
   renderLessons();
   histPush();
   applyOrtho();
-  try { history.replaceState(null, '', '#' + encodeURIComponent(JSON.stringify(state))); } catch(e) {}
+  shareResult();
 }
 const quickTools = document.createElement('div');
 quickTools.className = 'quickTools';
@@ -6821,7 +6862,7 @@ $('tlCard').addEventListener('click', e => { const b = e.target.closest('button[
   else if (b.dataset.a === 'tlgo') { const y = +b.dataset.y; LES.tl = false; setPage('sim'); goYear(y); render(); window.scrollTo(0, 0); } });
 // ===== Učebna: Kvíz =====
 // Vědomostní otázky (jen z obsahu lekcí; první možnost je správná) a výpočtové úlohy na modelových příkladech s pomocnou tabulkou.
-const QZ_A = [["Co je uzavírací klauzule?", ["Podíl hlasů, který musí strana překročit, aby získala mandáty", "Počet mandátů, které se volí v jednom obvodu", "Nejnižší účast, při které jsou volby platné", "Počet podpisů potřebných ke kandidatuře"], "Klauzule má zabránit tomu, aby se sněmovna rozdrobila na mnoho malých stran.", "klauzule"], ["Jakou klauzuli musí dnes ve volbách do Poslanecké sněmovny překonat samostatně kandidující strana?", ["5 %", "3 %", "7 %", "10 %"], "Strana potřebuje celostátně aspoň 5 % hlasů.", "klauzule"], ["Jakou klauzuli musí dnes překonat koalice dvou stran?", ["8 %", "5 %", "10 %", "15 %"], "Pro koalice dvou stran platí 8 %, pro větší koalice 11 %.", "klauzule"], ["Jak dělí hlasy stran D’Hondtova metoda?", ["Čísly 1, 2, 3, 4…", "Čísly 1, 3, 5, 7…", "Počtem mandátů zvětšeným o dvě", "Počtem všech platných hlasů"], "Křesla dostanou největší výsledky dělení.", "metoda"], ["Která metoda přepočtu mírně zvýhodňuje velké strany?", ["D’Hondtova", "Sainte-Laguëho", "Žádná, obě dávají stejný výsledek"], "Sainte-Laguëho metoda dělí čísly 1, 3, 5, 7…, takže velké strany dostávají další křesla pomaleji.", "metoda"], ["Jak se jmenuje systém, ve kterém obvod volí jednoho poslance a zvolen je ten, kdo má nejvíc hlasů?", ["Většinový systém", "Poměrný systém", "Jednoduchý přenosný hlas", "Smíšený systém"], "Zvolen je kandidát s nejvíc hlasy, i když nemá většinu.", "vetsinovy"], ["Jak se v Česku volí do Senátu?", ["Dvoukolovým většinovým systémem", "Poměrně ve 14 krajích", "Alternativním hlasováním", "Smíšeným systémem"], "Kdo nezíská nadpoloviční většinu, utká se ve druhém kole s druhým nejsilnějším.", "pol-uvod"], ["V kolika obvodech se volí Senát?", ["81", "14", "100", "200"], "Senát se volí v 81 jednomandátových obvodech.", "us-senat"], ["Co dělá volič při alternativním hlasování?", ["Seřadí kandidáty podle toho, koho chce nejvíc", "Označí jen jednoho kandidáta", "Má dva hlasy, pro kandidáta a pro stranu", "Volí dvakrát, ve dvou kolech"], "Když nikdo nemá většinu prvních preferencí, vyřadí se nejslabší kandidát a jeho hlasy přejdou na další v pořadí.", "av"], ["Ve které zemi se volí jednoduchým přenosným hlasem?", ["Irsko", "Německo", "Francie", "Česko"], "Volič řadí kandidáty jako u alternativního hlasování, ale obvod volí více poslanců.", "stv"], ["Jak se říká úmyslnému kreslení hranic obvodů ve prospěch jedné strany?", ["Gerrymandering", "Převislé mandáty", "Uzavírací klauzule", "Skrutinium"], "Název pochází od amerického politika Elbridge Gerryho.", "gerry"], ["Kolik hlasů má volič ve volbách do německého Spolkového sněmu?", ["Dva", "Jeden", "Tři"], "Prvním hlasem volí kandidáta v obvodu, druhým kandidátní listinu strany.", "us-de"], ["Co jsou převislé mandáty?", ["Mandáty z obvodů, které strana vyhrála navíc nad svůj nárok podle druhých hlasů", "Mandáty, které zůstaly volné po úmrtí poslance", "Mandáty rozdělené až ve druhém skrutiniu", "Mandáty pro strany pod klauzulí"], "Strana si je v Německu do roku 2009 ponechala bez vyrovnání pro ostatní.", "us-de"], ["Co měří Gallagherův index?", ["Jak moc se rozdělení mandátů liší od rozdělení hlasů", "Kolik stran je ve sněmovně", "Jakou má strana sílu při skládání většiny", "Jaká byla volební účast"], "Je to odmocnina z poloviny součtu čtverců rozdílů mezi podílem hlasů a mandátů.", "mechanika"], ["Co měří Banzhafův index?", ["Sílu strany při skládání většiny", "Nepoměrnost výsledku", "Efektivní počet stran", "Podíl propadlých hlasů"], "Počítá, v kolika většinových koalicích by odchodem strany většina zanikla.", "sila"], ["Co se stane, když se během volebního období uprázdní mandát poslance Poslanecké sněmovny?", ["Nastoupí náhradník z kandidátky téže strany", "Konají se doplňovací volby v kraji", "Mandát zůstane vždy prázdný", "Nového poslance jmenuje prezident"], "Náhradník přichází nejdřív ze stejného kraje, jinak z jiného kraje.", "jav1908"], ["Co se stane, když zanikne mandát senátora?", ["V jeho obvodu se konají doplňovací volby", "Nastoupí náhradník z kandidátky", "Mandát připadne kandidátovi, který skončil druhý", "Nového senátora zvolí Senát"], "Doplňovací volby se konají do 90 dnů, v posledním roce období se nekonají.", "jav1908"], ["Jak se jmenoval italský zákon z roku 1923, který dával straně s nejvíc hlasy dvě třetiny křesel?", ["Zákon Acerbo", "Zákon Gerry", "Zákon d’Hondt", "Zákon Imperiali"], "Strana musela získat aspoň 25 % hlasů.", "nedem"], ["Podle jaké zásady se podle Ústavy volí Poslanecká sněmovna?", ["Poměrného zastoupení", "Většinového systému", "Smíšeného systému"], "Do Senátu se volí podle zásady většinového systému.", "pr-uvod"], ["Jak Ústavní soud v roce 1997 rozhodl o pětiprocentní klauzuli?", ["Uznal ji za přípustnou", "Zrušil ji", "Snížil ji na 3 %"], "Soud zamítl návrh Demokratické unie, ale stanovil, že klauzuli lze ospravedlnit jen závažnými důvody.", "us-klauzule"], ["Kolik volebních krajů zavedla reforma z roku 2000, kterou Ústavní soud v roce 2001 zčásti zrušil?", ["35", "14", "8", "23"], "Reforma zavedla i upravený D’Hondtův dělitel s prvním dělitelem 1,42.", "us-2000"], ["Ve kterém roce Ústavní soud zrušil dělení mandátů D’Hondtovou metodou zvlášť ve 14 krajích?", ["2021", "2001", "1997", "2017"], "Soud rozhodl 2. února 2021, že poměrnost se musí měřit za sněmovnu jako celek.", "us-2021"], ["Jak se dnes dělí mandáty ve volbách do Poslanecké sněmovny?", ["V krajích Imperialiho kvótou, zbylé mandáty celostátně Hagenbach-Bischoffovou kvótou", "D’Hondtovou metodou ve 14 krajích, bez celostátního dorovnání", "Sainte-Laguëho metodou celostátně", "Ve 200 jednomandátových obvodech"], "Pravidla zavedl zákon č. 189/2021 Sb.", "us-2021"], ["Kdy přinesla volební reforma rovné hlasovací právo pro muže do Poslanecké sněmovny Říšské rady?", ["1907", "1873", "1896", "1920"], "Od té doby se v Čechách, na Moravě a ve Slezsku volilo ve 194 obvodech.", "h-uvod"], ["V kolika kuriích se volilo do Říšské rady na přelomu let 1900 a 1901?", ["V pěti", "Ve třech", "Ve čtyřech", "Ve dvou"], "Velkostatek, města, obchodní a živnostenské komory, venkovské obce a všeobecná kurie.", "h-kurie"], ["Jak se volilo ve venkovských obcích v roce 1901?", ["Nepřímo: voliči zvolili volitele a ti poslance", "Přímo, jedním kolem", "Hlasováním v zemském sněmu"], "Stejně se volilo ve 25 z 27 obvodů všeobecné kurie.", "h-kurie"], ["Jak se na Moravě volilo do Říšské rady v roce 1907?", ["Zvlášť v českých a v německých obvodech", "Zvlášť ve městech a na venkově", "V jednom společném obvodu za celou Moravu"], "Voliči byli rozdělení do dvou národnostních katastrů podle moravského vyrovnání.", "h-morava"], ["Jak se jmenovaly kroky, ve kterých se za první republiky dělily mandáty?", ["Skrutinia", "Kurie", "Katastry", "Kola"], "První skrutinium proběhlo v krajích, další dvě za celou republiku.", "h-skrutinia"], ["Kolik poslanců měla Poslanecká sněmovna Národního shromáždění v roce 1935?", ["300", "200", "230", "194"], "Volilo se poměrně ve 23 volebních krajích.", "h-skrutinia"], ["Kdo směl kandidovat ve volbách 1946?", ["Jen strany, které vyvíjely činnost k 30. dubnu 1946", "Všechny registrované strany", "Jen jedna kandidátka Národní fronty"], "V českých zemích to byly čtyři strany Národní fronty.", "h-1946"], ["Jak mohl volič v roce 1948 vyjádřit nesouhlas?", ["Odevzdáním prázdného lístku", "Volbou jiné kandidátky", "Hlasováním ve druhém kole"], "Kandidovala jediná kandidátka Národní fronty; v českých zemích bylo 9,3 % prázdných lístků.", "h-1948"], ["Kdy se Česká národní rada stala Poslaneckou sněmovnou?", ["V lednu 1993", "V červnu 1990", "V červnu 1992", "V červnu 1996"], "Stalo se tak se vznikem samostatné České republiky.", "h-po89"]];
+const QZ_A = [["Co je uzavírací klauzule?", ["Nejnižší podíl hlasů potřebný k postupu do přidělování mandátů", "Počet mandátů, které se volí v jednom obvodu", "Nejnižší účast, při které jsou volby platné", "Počet podpisů potřebných ke kandidatuře"], "Klauzule má zabránit tomu, aby se sněmovna rozdrobila na mnoho malých stran.", "klauzule"], ["Jakou klauzuli musí dnes ve volbách do Poslanecké sněmovny překonat samostatně kandidující strana?", ["5 %", "3 %", "7 %", "10 %"], "Strana potřebuje celostátně aspoň 5 % hlasů.", "klauzule"], ["Jakou klauzuli musí dnes překonat koalice dvou stran?", ["8 %", "5 %", "10 %", "15 %"], "Pro koalice dvou stran platí 8 %, pro větší koalice 11 %.", "klauzule"], ["Jak dělí hlasy stran D’Hondtova metoda?", ["Čísly 1, 2, 3, 4…", "Čísly 1, 3, 5, 7…", "Počtem mandátů zvětšeným o dvě", "Počtem všech platných hlasů"], "Křesla dostanou největší výsledky dělení.", "metoda"], ["Která metoda přepočtu mírně zvýhodňuje velké strany?", ["D’Hondtova", "Sainte-Laguëho", "Žádná, obě dávají stejný výsledek"], "Sainte-Laguëho metoda dělí čísly 1, 3, 5, 7…, takže velké strany dostávají další křesla pomaleji.", "metoda"], ["Jak se jmenuje systém, ve kterém obvod volí jednoho poslance a zvolen je ten, kdo má nejvíc hlasů?", ["Většinový systém", "Poměrný systém", "Jednoduchý přenosný hlas", "Smíšený systém"], "Zvolen je kandidát s nejvíc hlasy, i když nemá většinu.", "vetsinovy"], ["Jak se v Česku volí do Senátu?", ["Dvoukolovým většinovým systémem", "Poměrně ve 14 krajích", "Alternativním hlasováním", "Smíšeným systémem"], "Kdo nezíská nadpoloviční většinu, utká se ve druhém kole s druhým nejsilnějším.", "pol-uvod"], ["V kolika obvodech se volí Senát?", ["81", "14", "100", "200"], "Senát se volí v 81 jednomandátových obvodech.", "us-senat"], ["Co dělá volič při alternativním hlasování?", ["Seřadí kandidáty podle toho, koho chce nejvíc", "Označí jen jednoho kandidáta", "Má dva hlasy, pro kandidáta a pro stranu", "Volí dvakrát, ve dvou kolech"], "Když nikdo nemá většinu prvních preferencí, vyřadí se nejslabší kandidát a jeho hlasy přejdou na další v pořadí.", "av"], ["Ve které zemi se volí jednoduchým přenosným hlasem?", ["Irsko", "Německo", "Francie", "Česko"], "Volič řadí kandidáty jako u alternativního hlasování, ale obvod volí více poslanců.", "stv"], ["Jak se říká úmyslnému kreslení hranic obvodů ve prospěch jedné strany?", ["Gerrymandering", "Převislé mandáty", "Uzavírací klauzule", "Skrutinium"], "Název pochází od amerického politika Elbridge Gerryho.", "gerry"], ["Kolik hlasů má volič ve volbách do německého Spolkového sněmu?", ["Dva", "Jeden", "Tři"], "Prvním hlasem volí kandidáta v obvodu, druhým kandidátní listinu strany.", "us-de"], ["Co jsou převislé mandáty?", ["Mandáty z obvodů, které strana vyhrála navíc nad svůj nárok podle druhých hlasů", "Mandáty, které zůstaly volné po úmrtí poslance", "Mandáty rozdělené až ve druhém skrutiniu", "Mandáty pro strany pod klauzulí"], "Strana si je v Německu do roku 2009 ponechala bez vyrovnání pro ostatní.", "us-de"], ["Co měří Gallagherův index?", ["Jak moc se rozdělení mandátů liší od rozdělení hlasů", "Kolik stran je ve sněmovně", "Jakou má strana sílu při skládání většiny", "Jaká byla volební účast"], "Je to odmocnina z poloviny součtu čtverců rozdílů mezi podílem hlasů a mandátů.", "mechanika"], ["Co měří Banzhafův index?", ["Sílu strany při skládání většiny", "Nepoměrnost výsledku", "Efektivní počet stran", "Podíl propadlých hlasů"], "Počítá, v kolika většinových koalicích by odchodem strany většina zanikla.", "sila"], ["Co se stane, když se během volebního období uprázdní mandát poslance Poslanecké sněmovny?", ["Nastoupí náhradník z kandidátky téže strany", "Konají se doplňovací volby v kraji", "Mandát zůstane vždy prázdný", "Nového poslance jmenuje prezident"], "Náhradník přichází nejdřív ze stejného kraje, jinak z jiného kraje.", "jav1908"], ["Co se stane, když zanikne mandát senátora?", ["V jeho obvodu se konají doplňovací volby", "Nastoupí náhradník z kandidátky", "Mandát připadne kandidátovi, který skončil druhý", "Nového senátora zvolí Senát"], "Doplňovací volby se konají do 90 dnů, v posledním roce období se nekonají.", "jav1908"], ["Jak se jmenoval italský zákon z roku 1923, který dával straně s nejvíc hlasy dvě třetiny křesel?", ["Zákon Acerbo", "Zákon Gerry", "Zákon d’Hondt", "Zákon Imperiali"], "Strana musela získat aspoň 25 % hlasů.", "nedem"], ["Podle jaké zásady se podle Ústavy volí Poslanecká sněmovna?", ["Poměrného zastoupení", "Většinového systému", "Smíšeného systému"], "Do Senátu se volí podle zásady většinového systému.", "pr-uvod"], ["Jak Ústavní soud v roce 1997 rozhodl o pětiprocentní klauzuli?", ["Uznal ji za přípustnou", "Zrušil ji", "Snížil ji na 3 %"], "Soud zamítl návrh Demokratické unie, ale stanovil, že klauzuli lze ospravedlnit jen závažnými důvody.", "us-klauzule"], ["Kolik volebních krajů zavedla reforma z roku 2000, kterou Ústavní soud v roce 2001 zčásti zrušil?", ["35", "14", "8", "23"], "Reforma zavedla i upravený D’Hondtův dělitel s prvním dělitelem 1,42.", "us-2000"], ["Ve kterém roce Ústavní soud zrušil dělení mandátů D’Hondtovou metodou zvlášť ve 14 krajích?", ["2021", "2001", "1997", "2017"], "Soud rozhodl 2. února 2021, že poměrnost se musí měřit za sněmovnu jako celek.", "us-2021"], ["Jak se dnes dělí mandáty ve volbách do Poslanecké sněmovny?", ["V krajích Imperialiho kvótou, zbylé mandáty celostátně Hagenbach-Bischoffovou kvótou", "D’Hondtovou metodou ve 14 krajích, bez celostátního dorovnání", "Sainte-Laguëho metodou celostátně", "Ve 200 jednomandátových obvodech"], "Pravidla zavedl zákon č. 189/2021 Sb.", "us-2021"], ["Kdy přinesla volební reforma rovné hlasovací právo pro muže do Poslanecké sněmovny Říšské rady?", ["1907", "1873", "1896", "1920"], "Od té doby se v Čechách, na Moravě a ve Slezsku volilo ve 194 obvodech.", "h-uvod"], ["V kolika kuriích se volilo do Říšské rady na přelomu let 1900 a 1901?", ["V pěti", "Ve třech", "Ve čtyřech", "Ve dvou"], "Velkostatek, města, obchodní a živnostenské komory, venkovské obce a všeobecná kurie.", "h-kurie"], ["Jak se volilo ve venkovských obcích v roce 1901?", ["Nepřímo: voliči zvolili volitele a ti poslance", "Přímo, jedním kolem", "Hlasováním v zemském sněmu"], "Stejně se volilo ve 25 z 27 obvodů všeobecné kurie.", "h-kurie"], ["Jak se na Moravě volilo do Říšské rady v roce 1907?", ["Zvlášť v českých a v německých obvodech", "Zvlášť ve městech a na venkově", "V jednom společném obvodu za celou Moravu"], "Voliči byli rozdělení do dvou národnostních katastrů podle moravského vyrovnání.", "h-morava"], ["Jak se jmenovaly kroky, ve kterých se za první republiky dělily mandáty?", ["Skrutinia", "Kurie", "Katastry", "Kola"], "První skrutinium proběhlo v krajích, další dvě za celou republiku.", "h-skrutinia"], ["Kolik poslanců měla Poslanecká sněmovna Národního shromáždění v roce 1935?", ["300", "200", "230", "194"], "Volilo se poměrně ve 23 volebních krajích.", "h-skrutinia"], ["Kdo směl kandidovat ve volbách 1946?", ["Jen strany, které vyvíjely činnost k 30. dubnu 1946", "Všechny registrované strany", "Jen jedna kandidátka Národní fronty"], "V českých zemích to byly čtyři strany Národní fronty.", "h-1946"], ["Jak mohl volič v roce 1948 vyjádřit nesouhlas?", ["Odevzdáním prázdného lístku", "Volbou jiné kandidátky", "Hlasováním ve druhém kole"], "Kandidovala jediná kandidátka Národní fronty; v českých zemích bylo 9,3 % prázdných lístků.", "h-1948"], ["Kdy se Česká národní rada stala Poslaneckou sněmovnou?", ["V lednu 1993", "V červnu 1990", "V červnu 1992", "V červnu 1996"], "Stalo se tak se vznikem samostatné České republiky.", "h-po89"]];
 const QZ_MV = { A: 4800, B: 2600, C: 1700, D: 900 }, QZ_MS = 10;
 const QZ_MODEL = 'Modelový obvod: 10 mandátů; strany A 4 800, B 2 600, C 1 700 a D 900 hlasů (celkem 10 000).';
 const QZ_MV2 = { A: 4600, B: 2900, C: 1500, D: 1000 }, QZ_MS2 = 5;
@@ -7020,17 +7061,96 @@ function qzPick(pool, lv, n, filt){
   return qzShuf(idx.slice(0, n)).map(i => pool[i]);
 }
 // Kolo: 10 položek (5 vědomostních, 2 výpočtové, sčítání, Laboratoř, gerrymandering), nebo 20 (dvojnásobek)
-function qzPrep(it){ if (!it) return; QZ.ans = -1; QZ.mark = {}; QZ.mv = false; QZ.hopen = false; QZ.copen = false;
+function qzPrep(it){ if (!it) return;
+  if(it.topic && !it.seen){it.seen=true;markVariant(it.topic,it.variant,variantBank[it.topic].length);const keys=Object.keys(variantBank);markVariant('temata',keys.indexOf(it.topic),keys.length);}
+ QZ.ans = -1; QZ.mark = {}; QZ.mv = false; QZ.hopen = false; QZ.copen = false;
   if (it.k === 'c') QZ.cs = qcState(it.T);
   if (it.k === 'l') QZ.lab = qlState(it.L);
   if (it.k === 'g') Object.assign(QZ, { g: it.G.s0.split('').map(Number), gd: 1, gdone: false, gshow: false });
   if (it.h && it.h.t === 'diff') QZ.lab = qlState({ s0: ['kraje', 'dhondt', 5] });
   if (it.k === 'x') { const X = it.X; QZ.xs = { pick: [], sel: null, wrong: 0, done: false, show: false, step: 0, bad: {}, ok: {},
     order: X.t === 'ord' ? qzShuf(X.s.map((t, i) => i)) : X.t === 'match' ? qzShuf(X.p.map((t, i) => i)) : X.t === 'tree' ? X.n.map(st => qzShuf(st[1].map((t, i) => i))) : null }; } }
+// Modelové úlohy mají samostatný los tématu a samostatný los zadání.
+const variantBank = {};
+function addVariant(topic, q, answer, choices, x, l, h) {
+  const o = [...new Set([answer, ...choices].map(String))];
+  (variantBank[topic] ||= []).push({k:'b', q, o, x, l, h});
+}
+for (const [votes,seats] of [[[4600,2900,1500,1000],5],[[4400,3200,1500,900],5],[[4800,2700,1400,1100],6],[[4200,2800,1800,1200],6]]) {
+  const v=Object.fromEntries(votes.map((n,i)=>['ABCD'[i],n]));
+  const d=Array.from({length:seats},(_,i)=>i+1);
+  const ranks=Object.entries(v).flatMap(([p,n])=>d.map(k=>({p,n,k}))).sort((a,b)=>b.n*a.k-a.n*b.k);
+  for(const [place,question] of [[seats,'poslední'],[seats-1,'předposlední']]){
+    const w=ranks[place-1];
+    addVariant('mandaty', 'Obvod má '+seats+' mandátů. Kdo získá '+question+' mandát podle D’Hondtovy metody?',w.p,[...'ABCD'],
+      'Na '+place+'. místě je podíl strany '+w.p+': '+w.n+' ÷ '+w.k+'.','metoda',{t:'div',v,ms:seats,d:[d,'D’Hondtova metoda']});
+  }
+}
+for(const [a,b,x,y] of [[46,34,3,17],[43,37,9,11],[46,34,1,13],[45,35,3,11],[44,36,2,14],[42,38,7,9]]){
+  const prefix='První kolo: X '+a+', Y '+b+', Z 20. Původní voliči X a Y hlasují stejně. ';
+  const end='Ve druhém kole má X '+(a+x)+' a Y '+(b+y)+' hlasů. ';
+  const exp='Od Z přešlo '+x+' hlasů k X a '+y+' k Y. Zbývajících '+(20-x-y)+' voličů Z nepřišlo.';
+  addVariant('presuny',prefix+end+'Kolik voličů Z přešlo k Y?',y,[x,20-x,20,0],exp,'dvekola');
+  addVariant('presuny',prefix+end+'Kolik voličů Z nepřišlo?',20-x-y,[x,y,20],exp,'dvekola');
+}
+for(const a of [[51,52,30],[65,49,48],[70,60,55,45,40],[58,57,42,41,44],[51,51,51,51,20,20,20]]){
+  const wins=a.filter(n=>n>50).length, total=a.reduce((s,n)=>s+n,0);
+  const h={t:'districtVotes',a};
+  addVariant('obvody','Každý obvod volí jednoho poslance. Kolik křesel získá A?',wins,[0,1,2,3,4,5].filter(n=>n<=a.length),'A vyhrává v '+wins+' z '+a.length+' obvodů.','vetsinovy',h);
+  addVariant('obvody','V každém obvodu vyhrává jeden poslanec. Kdo má více hlasů celkem a kdo více mandátů? Vyber dvojici v tomto pořadí.',(total>50*a.length?'A':'B')+' / '+(wins>a.length/2?'A':'B'),['A / A','A / B','B / A','B / B'],'A má '+total+' z '+(100*a.length)+' hlasů a '+wins+' z '+a.length+' mandátů.','obvody',h);
+}
+for(const [e,f,g] of [[4.5,4,3],[4,3.5,2],[4.5,3.5,2.5],[4,3,2.5]]){
+ const q='E má '+qcN(e)+' %, F '+qcN(f)+' % a G '+qcN(g)+' %. ';
+ addVariant('klauzule',q+'Jakou nejvyšší klauzuli mohou překonat E i F? Počítá se i přesná shoda.',qcN(f)+' %',[e,g,5].map(x=>qcN(x)+' %'),'Rozhoduje podíl slabší z obou stran, tedy F.','klauzule');
+}
+for(const n of [16,17,18,19]){
+ addVariant('skrutinium','V každém ze čtyř krajů má strana '+n+' tisíc hlasů. Volební čísla jsou nad 20 000. Kolik hlasů stačí v roce 1920 přesunout mezi kraji, aby strana splnila podmínku 20 000 v jednom kraji?',qcN((20-n)*1000),[0,1000,2000,3000,4000,5000].map(qcN),'Stačí doplnit jeden kraj do 20 000. Celostátní součet se nezmění.','h-podminka');
+}
+for(const [a,b,c,stop] of [[38,22,40,12],[35,25,40,22],[37,20,43,9],[39,19,42,18]]){
+ const q='První preference: A '+a+', B '+b+', C '+c+'. Z lístků pro vyřazeného B jich '+stop+' končí u B, ostatní mají druhou preferenci A. ';
+ const x='Po vyřazení B má A '+(a+b-stop)+' a C '+c+' hlasů. Pokračuje '+(100-stop)+' lístků.';
+ addVariant('preference',q+'Z kolika hlasů se určí většina?',100-stop,[100,a+c,b+c],x,'av');
+ addVariant('preference',q+'Kdo vyhraje a s kolika hlasy?',a+b-stop>c?'A · '+(a+b-stop):'C · '+c,['A · '+a,'C · '+c,'A · '+(a+b-stop),'C · '+(c+stop)],x,'av');
+}
+for(const [a,b,c] of [[38,22,40],[43,26,31],[34,23,43],[45,19,36]]){
+ QZ_C.push({t:'av',g:[[a,['A','C','B']],[b,['B','C']],[c,['C','A']]],x:'Po vyřazení B přejdou jeho hlasy k C. C získá '+(b+c)+' hlasů.',l:'av'}); QZ_LV.c.push(2);
+}
+const quizKnowledge=[
+ ['Proč samotný počet mandátů nestačí k určení Banzhafovy síly strany?',['Záleží i na tom, v kterých většinách je nezbytná.','Počítají se jen hlasy pro vítěze voleb.','Mandáty se váží podle kraje.'],'Rozhoduje, kolikrát by odchod strany změnil většinu v menšinu nebo remízu.','sila'],
+ ['Co zachycuje mapa Národnosti 1910?',['Obcovací řeč zaznamenanou při sčítání.','Stranu, které obyvatelé dali hlas.','Mateřský jazyk každého voliče podle volebního lístku.'],'Vrstva pracuje s údajem o obcovací řeči. Volební preference jednotlivce z ní přímo nevyčteš.','h-rr'],
+ ['Jak může změna hranic obvodů ovlivnit vítěze voleb, i když všichni hlasují stejně?',['Změní se, které hlasy se při přidělování mandátu sčítají spolu.','Každý přesunutý volič automaticky přijde o hlas.','Změní se počet platných lístků v celé zemi.'],'V jednomandátových obvodech rozhoduje pořadí uvnitř každého obvodu.','gerry']
+];
+QZ_A.push(...quizKnowledge); QZ_LV.a.push(2,1,2);
+const quizHistory={};
+function seenVariants(key){
+  if(!quizHistory[key]){
+    try{const a=JSON.parse(localStorage.getItem('pokudli-kviz-varianty-'+key));if(Array.isArray(a))quizHistory[key]=a;}catch{}
+  }
+  return quizHistory[key] ||= [];
+}
+function markVariant(key,i,count){
+  const seen=seenVariants(key);if(seen.length>=count)seen.length=0;
+  if(!seen.includes(i))seen.push(i);
+  try{localStorage.setItem('pokudli-kviz-varianty-'+key,JSON.stringify(seen));}catch{}
+}
+function chooseVariant(topics,excluded){
+  const topic=topics.filter(t=>!excluded.includes(t));
+  const order=seenVariants('temata');
+  const unseen=topic.filter(t=>!order.includes(topics.indexOf(t)));
+  const key=qzShuf(unseen.length?unseen:topic)[0], bank=variantBank[key], seen=seenVariants(key);
+  let options=bank.map((_,i)=>i).filter(i=>!seen.includes(i));
+  if(!options.length)options=bank.map((_,i)=>i).filter(i=>i!==seen[seen.length-1]);
+  const level=i=>({mandaty: i%2?3:2,presuny:i%2?3:2,obvody:i%2?2:1,klauzule:1,skrutinium:2,preference:i%2?3:2})[key];
+  options=qzShuf(options);
+  if(QZ.dif!==2)options.sort((a,b)=>Math.abs(level(a)-QZ.dif)-Math.abs(level(b)-QZ.dif));
+  const i=options[0];return {...bank[i],topic:key,variant:i};
+}
 function qzNew(){
   const L = QZ.len === 20 ? 2 : 1, ins = (arr, x) => arr.splice(Math.floor(Math.random() * (arr.length + 1)), 0, x);
   const a = qzPick(QZ_A, QZ_LV.a, 4 * L).map(q => ({ k: 'a', q: q[0], o: q[1], x: q[2], l: q[3] }));
-  const b = qzPick(QZ_B, QZ_LV.b, 2 * L).map(q => Object.assign({ k: 'b' }, q));
+  const b = qzPick(QZ_B, QZ_LV.b, L).map(q => Object.assign({ k: 'b' }, q));
+  const topics=Object.keys(variantBank);
+  for(let i=0;i<L;i++)b.push(chooseVariant(topics,b.map(q=>q.topic)));
   const xb = [], xs = []; qzPick(QZ_X, QZ_LV.x, L).forEach(X => {
     if (X.t === 'diff') xb.push({ k: 'b', L: { y: X.y }, q: QZ_DQ(X.y), o: QZ_DO.slice(X.c).concat(QZ_DO.slice(0, X.c)), h: { t: 'diff', X }, x: X.x, l: X.l });
     else if (X.t === 'tf') xb.push({ k: 'b', q: X.q, o: ['Ne, neplatí vždy', 'Ano, platí vždy'], x: X.x, l: X.l });
@@ -7059,7 +7179,7 @@ function qzHelper(it){
   const h = it.h; if (!h) return '';
   let out = '';
   const MV = h.v || QZ_MV, MS = h.ms || QZ_MS;
-  if (h.t === 'div') {
+  if(h.t==='districtVotes'){out='<div class="tablewrap"><table class="qztab"><tr><th>Obvod</th><th>A</th><th>B</th></tr>'+h.a.map((n,i)=>'<tr><th>'+ (i+1) +'.</th><td>'+n+'</td><td>'+(100-n)+'</td></tr>').join('')+'</table></div>';} else if (h.t === 'div') {
     const tab = (d, cap, key) => { const P = Object.keys(MV), qs = [];
       P.forEach(p => d.forEach(k => qs.push(MV[p] / k)));
       const top = qs.slice().sort((a, b) => b - a)[MS - 1];
@@ -7419,10 +7539,16 @@ const fullTools=document.createElement('div'); fullTools.className='full-tools';
 const fullTitle=document.createElement('strong'), expand=actionButton('Na celou obrazovku',async()=>{
  const card=$('mapCard'); enterMapLayout(); card.classList.add('map-full'); fullTools.classList.add('dialogHead'); fullTitle.textContent='Mapa · Volby '+refYear(state.year);applyOrtho(fullTitle);
  expand.hidden=true; closeMap.hidden=false;
- try{await card.requestFullscreen()}catch{} closeMap.focus();window.dispatchEvent(new Event('resize'));
+ try{await card.requestFullscreen()}catch{if(card.classList.contains('map-full'))isolateMap(card);} closeMap.focus();window.dispatchEvent(new Event('resize'));
 });
+const inertMapSiblings=[];
+function isolateMap(card){
+ for(let node=card;node && node!==document.body;node=node.parentElement){
+   for(const sibling of node.parentElement.children)if(sibling!==node && !sibling.inert){sibling.inert=true;inertMapSiblings.push(sibling);}
+ }
+}
 function endFull(){if(!$('mapCard').classList.contains('map-full'))return;
- $('mapCard').classList.remove('map-full');leaveMapLayout();fullTools.classList.remove('dialogHead');fullTitle.textContent='';expand.hidden=false;closeMap.hidden=true;expand.focus();window.dispatchEvent(new Event('resize'));}
+ $('mapCard').classList.remove('map-full');for(const el of inertMapSiblings.splice(0))el.inert=false;leaveMapLayout();fullTools.classList.remove('dialogHead');fullTitle.textContent='';expand.hidden=false;closeMap.hidden=true;expand.focus();window.dispatchEvent(new Event('resize'));}
 const closeMap=actionButton('Zavřít ×',()=>{if(document.fullscreenElement)document.exitFullscreen();endFull()}); closeMap.hidden=true;
 closeMap.className='chip';
 fullTools.append(fullTitle,expand,closeMap); $('mapCard').prepend(fullTools);
