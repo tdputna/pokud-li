@@ -2430,8 +2430,8 @@ html[data-motion=reduce] :is(#film21,#mapCard,.map-full) *{animation:none!import
 #qzCard .qztab:has(tbody th[scope=row]) thead th:first-child{text-align:left}
 
 /* 189–198 · Laboratoř */
-#quick :is(#start189,#editVotes195){font-weight:600;min-height:44px;margin-bottom:8px}
-#quick #editVotes195{color:var(--ochre)}
+#era85 #editVotes195{font-weight:600;min-height:44px;color:#f4f1ea;text-decoration-color:#c7951b;text-underline-offset:4px}
+@media(max-width:760px){#era85 #editVotes195{grid-column:1/-1;grid-row:3;justify-self:center}}
 #quick #featured .chip,#presetCard .presets .chip{min-height:44px;white-space:normal;line-height:1.35;text-align:left;overflow-wrap:anywhere;max-width:100%;padding-block:8px}
 #featuredCountries,#featuredScenarios{align-items:flex-start}
 #movement190,#adjust195{font:500 15px/1.5 var(--fb);white-space:pre-line;overflow-wrap:anywhere;margin:10px 0 16px}
@@ -9964,7 +9964,7 @@ if (SHEET_MQ.addEventListener) SHEET_MQ.addEventListener('change', () => sheetSe
 sheetSet(false);
 // ===== Prohlídka: krátké představení ovládání =====
 const TOUR = [ // [cíl, nadpis, text, (nepoužito)]; cíle musí být v Laboratoři vidět
-  ['quickYear', 'Volby', 'Vyber rok voleb. Pokud-li vezme skutečné hlasy z těchto voleb.', false],
+  ['quickYear', 'Volby', 'Vyber rok voleb nebo zvol „Vlastní výsledek“ a zadej procenta stran.', false],
   ['quickSystems', 'Jak rozdělit mandáty', 'Zvol pravidla, podle kterých se hlasy přepočtou na mandáty.', false],
   ['editRules', 'Upravit pravidla', 'Klauzuli, obvody, metodu přepočtu a další pravidla nastavíš tady.', false],
   ['more85', 'Pravidla podle země', 'Rychlá volba: pravidla jiné země nebo vzorový scénář.', false],
@@ -11696,13 +11696,11 @@ const exportMenu = document.createElement('details');
 exportMenu.innerHTML = '<summary>Stáhnout výsledek</summary>';
 exportMenu.append(...Array.from($('exportCard').children).slice(1));
 $('exportCard').replaceChildren(exportMenu);
-$('quickYear').replaceChildren(...Array.from(yearsEl.querySelectorAll('button[data-y]')).reverse().map(b => new Option(b.textContent, b.dataset.y)), new Option('Vlastní výsledek', 'custom'));
-const start189=actionButton('Vlastní výsledek',startProjection189);
-start189.id='start189';start189.className='textAction';
-$('quick').prepend(start189);
+$('quickYear').replaceChildren(new Option('Vlastní výsledek','custom'),
+  ...Array.from(yearsEl.querySelectorAll('button[data-y]')).reverse().map(b=>new Option(b.textContent,b.dataset.y)));
 const editVotes195=actionButton('Upravit vlastní hlasy',startProjection189);
 editVotes195.id='editVotes195';editVotes195.className='textAction';editVotes195.hidden=true;
-start189.after(editVotes195);
+$('quickYear').after(editVotes195);
 const era85 = $('era85'), pick85=era85.querySelector('select');
 function electionEra(y){
  return y<1918?['predlitavsko-1901-1911','Království a země na říšské radě zastoupené']:y<1990?['csr-1920-1960-stit','Československá republika']:y<1993?['csfr-1990-1992','Česká a Slovenská Federativní Republika']:['cr-1996-2025','Česká republika'];
@@ -12300,8 +12298,6 @@ function refreshWorkspace(){
   $('compare194').textContent=state.cmp?'Porovnat s uloženými pravidly →':'Porovnat dvě nastavení →';
   $('editVotes195').hidden=!custom;
   $('quickReset').textContent=custom?'Obnovit pravidla voleb '+refYear(state.year):'Původní nastavení';
-  $('start189').hidden=custom;
-  $('quickYear').querySelector('[value=custom]').hidden=!custom;
   syncRules102();
   for (const {shortcut, original} of countryShortcuts) {
     shortcut.disabled = original.disabled;
